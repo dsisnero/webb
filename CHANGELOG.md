@@ -14,6 +14,14 @@ documented [differences](README.md#differences-from-rodney).
 
 ### Changed
 
+- Returned the `rod` pin to tag tracking: `shard.yml` now pins `version: 0.8.1`
+  (`shards update rod`), which covers the `select_all_text` and `wait_stable`
+  fixes the port needed. Seven commits since `0b42a3a`, no CLI change needed:
+  `Browser#must_page` joins variadic URL parts with `/`, the default logger
+  renders Go's `[rod]` timestamped format, and element/mouse input trace spans
+  match go's ordering and formats (webb calls no `must_*` method and has no
+  trace flag). The lock also picked up `ameba` 1.7.1. Pin history:
+  [plans/history-shard.md](plans/history-shard.md).
 - Moved the `rod` pin from `04403b0` to `0b42a3a` (`shards update rod`). Three
   additive upstream commits, no CLI change needed. The shard gains the last `!`
   aliases (`Rod::Util::Launcher.resolve_url!` / `new_managed!`,

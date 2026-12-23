@@ -31,8 +31,8 @@ bin/webb stop
 ## Dependency: `rod` Crystal Shard
 
 This project depends on the `rod` Crystal shard (`github: dsisnero/rod`, tracked
-on `branch: main`), a port of `go-rod/rod`. The shard is declared in `shard.yml`
-and installed under `lib/rod/`.
+on release tag `version: 0.8.1`), a port of `go-rod/rod`. The shard is declared
+in `shard.yml` and installed under `lib/rod/`.
 
 The shard source at `lib/rod/` may contain patches that fix parity issues. Any
 deliberate divergence from upstream rod is documented in the shard's own

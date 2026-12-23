@@ -1,7 +1,7 @@
 # History — `dsisnero/rod` pin and shard fixes
 
-> webb tracks rod `branch: main` and moves the pin when a fix it needs lands.
-> Current pin: `0b42a3a` (see `shard.lock`). This file records why each pin
+> webb tracks the latest `rod` release tag and moves the pin when a fix it needs
+> lands. Current pin: `0.8.1` (see `shard.lock`). This file records why each pin
 > mattered; `plans/parity.md` has the current pin and gotchas.
 
 ## `waitstable` and `start` gaps (closed)
@@ -90,7 +90,39 @@
   old pin both fail (`hello therehi`, and the untouched `hi`).
 - Ledger: `cmdInput` and `cmdClear` → `ported`.
 
-## Latest pin adoption (`0b42a3a`)
+## Latest pin adoption (v0.8.1)
+
+- Returned `rod` to tag tracking: `shard.yml` now pins `version: 0.8.1` (locked
+  as `0.8.1`), and `shards update rod` installed the release. The tag points at
+  `2232313` and contains both fixes this repo had been tracking `main` for:
+  `35d540d` (`select_all_text`) and `c459108` (`wait_stable`), plus the
+  `5e6a630` exFAT download shim and `7356dd8` `IdleCounter` cancellation fix.
+- Seven commits since `0b42a3a`, no webb code change needed (suite stayed green
+  at 239 examples):
+  - `36736da` joins the variadic `Browser#must_page` URL parts with `/` and
+    gives the zero-arg overload an empty URL, matching go's
+    `Browser.MustPage(url ...string)` (`must.go:69-73`). webb calls no `must_*`
+    method (it uses the non-bang API and renders Go's messages from rescued
+    errors), so this is unused here.
+  - `4aad8e3` renders `Rod::Util::Defaults::LoggerBackend` in Go's
+    `DefaultLogger` shape (`<YYYY/MM/DD> <HH:MM:SS> [rod] <message>`,
+    `utils.go:67`) while preserving custom `Log.setup` backends and keeping
+    bracketed trace labels. webb creates browsers with tracing off and never
+    configures rod's logger, so CLI output is unchanged.
+  - `1d01b2f` aligns input trace spans with go: `click`/`tap` trace after
+    hover/enabled/interactable preconditions, `select*`/`input_*` focus before
+    tracing, `set_files` formats paths as Go's `[a b]`, and `Mouse#scroll` uses
+    `%.2f` under the mouse lock. webb has no trace flag, and the preconditions
+    still run in the same order, so this is inert here.
+  - The rest is shard-only: `a0fd885` and `56e34ef` migrate the shard's parity
+    ledger/tooling, `96badc1` refreshes shard docs, and `2232313` bumps the
+    version to `0.8.1`. The lock also picked up `ameba` 1.7.1 from the update.
+- Verification: `make format`, `make lint` (5 files, 0 failures), `make test`
+  (239 examples, 0 failures, 0 pending), `make build`, `make inventory`
+  (tree-sitter, chiasmus v0.3.7), `make parity-verify`, and `make docs-lint` all
+  pass on the new pin.
+
+## Previous pin adoption (`0b42a3a`)
 
 - Moved from `04403b0` to `0b42a3a` with `shards update rod`. Three upstream
   commits, no webb code change needed: the whole suite stayed green (239

@@ -14,17 +14,16 @@ described there.
 
 - **Current focus:** the port is feature-complete against the pin — every
   curated row is `ported` or an intentional divergence, and `cmdOpen`'s ignored
-  errors now match upstream. The rod pin advanced to `0b42a3a` (three additive
-  upstream commits: the remaining `!` aliases, the shard's examples spelled with
-  them, and tighter example rebuild triggers) with no webb code change needed.
-  The curated ledger now covers `type` too, so every discovered source
-  declaration has a row and there is no unblocked port work left: what remains
-  waits on a rod tag or a rodney release.
+  errors now match upstream. `rod` now tracks release tag **v0.8.1**, which
+  covers all the shard fixes this repo needed; the seven commits since `0b42a3a`
+  need no webb code change (`must_page` URL joining, Go's default logger
+  format, and input trace-span ordering/formats — webb calls no `must_*`
+  methods and has no trace flag). The curated ledger covers `type` too, so every
+  discovered source declaration has a row and there is no unblocked port work
+  left: what remains waits on a rodney release.
 - **Next up (in order)** — details and commands in **Open work** below:
-  1. Return `rod` to tag tracking once a release tag covers our fixes (v0.8.0
-     is the newest tag and still predates all of them).
-  2. Ledger re-base when `vendor/rodney` moves off `v0.4.0` (blocked upstream).
-  3. Optional: a Chrome-through-the-proxy example against a real HTTPS origin
+  1. Ledger re-base when `vendor/rodney` moves off `v0.4.0` (blocked upstream).
+  2. Optional: a Chrome-through-the-proxy example against a real HTTPS origin
      (`_proxy` is proven at the socket level today); do it only if someone asks
      — it is not parity work.
 - **Status by area:**
@@ -78,9 +77,9 @@ described there.
     CONNECT (`main.go:1930-1943`) and Crystal's server cannot hand a connection
     back. Do not "simplify" it into `HTTP::Server`; that is what produced the
     old 501.
-  - `shard.yml` tracks rod `branch: main` (locked at `0b42a3a`) because the
-    fixes this repo needs are not tagged yet. Go back to tag tracking when a
-    release contains them; the pin history is in `plans/history-shard.md`.
+  - `shard.yml` tracks rod tag `0.8.1` (locked at `0.8.1`), which covers the
+    `select_all_text` and `wait_stable` fixes this repo needed; the pin history
+    is in `plans/history-shard.md`.
   - `webb axtree`/`axfind`/`axnode` still work as unadvertised aliases (Go
     rejects them as unknown commands); the usage text uses Go's hyphenated
     names.
@@ -94,9 +93,9 @@ described there.
     debug-URL race under load.
 - **Last port commit:** `port: match cmdOpen's ignored upstream errors`
   (`1ad7a6e`).
-- **Gates (2026-11-23, rod `0b42a3a`):** `make format`, `make lint` (5
+- **Gates (2026-12-23, rod v0.8.1):** `make format`, `make lint` (5
   files), `make test` (239 examples), `make build` (CLI), `make inventory`
-  (83 curated / 83 source / 63 tests on `chiasmus-tree-sitter` v0.3.4),
+  (83 curated / 83 source / 63 tests on `chiasmus-tree-sitter` v0.3.7),
   `make parity-verify` (`PARITY_SKILL_VERIFIED=1`), and `make docs-lint` all
   passed on the latest shard pin.
 
@@ -117,11 +116,10 @@ Do not batch items: a commit that closes two checkboxes is two features.
 
 No per-row porting work is queued: every curated row is `ported` or an
 intentional divergence, `type` included. What remains is the **Open work** list
-below — one pin item gated on a rod release, one item blocked on a rodney
-release (plus one optional, non-parity idea). Nothing there is actionable until
-the shard is tagged or upstream rodney moves. New port work only appears when
-`vendor/rodney` moves off `v0.4.0`; `plans/history-cli.md` records how each
-closed block got there.
+below — one item blocked on a rodney release plus one optional, non-parity
+idea. Nothing there is actionable until upstream rodney moves. New port work
+only appears when `vendor/rodney` moves off `v0.4.0`; `plans/history-cli.md`
+records how each closed block got there.
 
 Gates first, always:
 
@@ -140,28 +138,9 @@ red.
 ## Open work
 
 Ordered; take the first unchecked item. Each is one commit with its gates.
-Nothing here is actionable today: item 1 waits on a rod tag that covers our
-fixes, item 2 on `vendor/rodney` moving off `v0.4.0`, and item 3 is optional,
-non-parity work.
+Nothing here is actionable today: item 1 waits on `vendor/rodney` moving off
+`v0.4.0`, and item 2 is optional, non-parity work.
 
-- [ ] **Return `rod` to tag tracking when a release covers our fixes** —
-      `shard.yml` pins `branch: main` (locked `0b42a3a`) because no tag has the
-      fixes this repo needs. `v0.8.0` is the newest tag and still lacks both
-      `35d540d` (`select_all_text`) and `c459108` (`wait_stable`); it is 87
-      commits behind the pin. Re-check with:
-
-      ```bash
-      ROD_REPO=~/.cache/shards/github.com/dsisnero/rod.git
-      git -C "$ROD_REPO" fetch --tags -q
-      TAG=$(git -C "$ROD_REPO" tag --sort=-v:refname | head -1)
-      git -C "$ROD_REPO" merge-base --is-ancestor 35d540d "$TAG" &&
-        git -C "$ROD_REPO" merge-base --is-ancestor c459108 "$TAG" &&
-        echo "$TAG covers our fixes"
-      ```
-
-      When a tag passes, replace `branch: main` with that `version:` in
-      `shard.yml`, run `shards update rod`, and record the move in
-      `plans/history-shard.md` plus the pin gotcha above.
 - [ ] **Re-base the ledger on a pin change** — blocked until `vendor/rodney`
       moves off `v0.4.0`: rewrite the `# baseline=` header and rows for the new
       tag in one commit; never append across releases.
@@ -182,7 +161,7 @@ Completed work, split by area. Read only what you are changing:
   gates got their current shape.
 - [`history-shard.md`](history-shard.md) — why each `dsisnero/rod` pin mattered
   (`wait_stable`, `strip_first_dir`, `IdleCounter`, the event hub, manager
-  logging).
+  logging) and the return to tag tracking on v0.8.1.
 
 ## Done (no action)
 
