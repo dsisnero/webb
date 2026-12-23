@@ -1,0 +1,1766 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "id": "main.go::type::scopeMode",
+      "name": "scopeMode",
+      "kind": "type",
+      "file": "main.go",
+      "qualified_name": "scopeMode",
+      "signature": null
+    },
+    {
+      "id": "main.go::constant::scopeAuto",
+      "name": "scopeAuto",
+      "kind": "constant",
+      "file": "main.go",
+      "qualified_name": "scopeAuto",
+      "signature": null
+    },
+    {
+      "id": "main.go::constant::scopeLocal",
+      "name": "scopeLocal",
+      "kind": "constant",
+      "file": "main.go",
+      "qualified_name": "scopeLocal",
+      "signature": null
+    },
+    {
+      "id": "main.go::constant::scopeGlobal",
+      "name": "scopeGlobal",
+      "kind": "constant",
+      "file": "main.go",
+      "qualified_name": "scopeGlobal",
+      "signature": null
+    },
+    {
+      "id": "main.go::function::extractScopeArgs",
+      "name": "extractScopeArgs",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "extractScopeArgs",
+      "signature": "([]string args) -> (scopeMode, []string)"
+    },
+    {
+      "id": "main.go::function::resolveStateDir",
+      "name": "resolveStateDir",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "resolveStateDir",
+      "signature": "(scopeMode mode, string workingDir) -> string"
+    },
+    {
+      "id": "main.go::type::State",
+      "name": "State",
+      "kind": "type",
+      "file": "main.go",
+      "qualified_name": "State",
+      "signature": null
+    },
+    {
+      "id": "main.go::function::stateDir",
+      "name": "stateDir",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "stateDir",
+      "signature": "() -> string"
+    },
+    {
+      "id": "main.go::function::statePath",
+      "name": "statePath",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "statePath",
+      "signature": "() -> string"
+    },
+    {
+      "id": "main.go::function::loadState",
+      "name": "loadState",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "loadState",
+      "signature": "() -> (*State, error)"
+    },
+    {
+      "id": "main.go::function::saveState",
+      "name": "saveState",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "saveState",
+      "signature": "(*State s) -> error"
+    },
+    {
+      "id": "main.go::function::removeState",
+      "name": "removeState",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "removeState",
+      "signature": "()"
+    },
+    {
+      "id": "main.go::function::connectBrowser",
+      "name": "connectBrowser",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "connectBrowser",
+      "signature": "(*State s) -> (*rod.Browser, error)"
+    },
+    {
+      "id": "main.go::function::getActivePage",
+      "name": "getActivePage",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "getActivePage",
+      "signature": "(*rod.Browser browser, *State s) -> (*rod.Page, error)"
+    },
+    {
+      "id": "main.go::function::printUsage",
+      "name": "printUsage",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "printUsage",
+      "signature": "()"
+    },
+    {
+      "id": "main.go::function::fatal",
+      "name": "fatal",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "fatal",
+      "signature": "(string format, interface{} args)"
+    },
+    {
+      "id": "main.go::function::main",
+      "name": "main",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "main",
+      "signature": "()"
+    },
+    {
+      "id": "main.go::function::init#occ:v1:78a3001f8944e2c8eca90c7632b9bd45dade36c25ffa4309314e385b779b3bda",
+      "name": "init",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "init",
+      "signature": "()"
+    },
+    {
+      "id": "main.go::function::withPage",
+      "name": "withPage",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "withPage",
+      "signature": "() -> (*State, *rod.Browser, *rod.Page)"
+    },
+    {
+      "id": "main.go::function::cmdStart",
+      "name": "cmdStart",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdStart",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdConnect",
+      "name": "cmdConnect",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdConnect",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdStop",
+      "name": "cmdStop",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdStop",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdStatus",
+      "name": "cmdStatus",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdStatus",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdOpen",
+      "name": "cmdOpen",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdOpen",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdBack",
+      "name": "cmdBack",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdBack",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdForward",
+      "name": "cmdForward",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdForward",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdReload",
+      "name": "cmdReload",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdReload",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdClearCache",
+      "name": "cmdClearCache",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdClearCache",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdURL",
+      "name": "cmdURL",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdURL",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdTitle",
+      "name": "cmdTitle",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdTitle",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdHTML",
+      "name": "cmdHTML",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdHTML",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdText",
+      "name": "cmdText",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdText",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdAttr",
+      "name": "cmdAttr",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdAttr",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdPDF",
+      "name": "cmdPDF",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdPDF",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdJS",
+      "name": "cmdJS",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdJS",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdClick",
+      "name": "cmdClick",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdClick",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdInput",
+      "name": "cmdInput",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdInput",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdClear",
+      "name": "cmdClear",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdClear",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdFile",
+      "name": "cmdFile",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdFile",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdDownload",
+      "name": "cmdDownload",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdDownload",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::decodeDataURL",
+      "name": "decodeDataURL",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "decodeDataURL",
+      "signature": "(string dataURL) -> ([]byte, error)"
+    },
+    {
+      "id": "main.go::function::inferDownloadFilename",
+      "name": "inferDownloadFilename",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "inferDownloadFilename",
+      "signature": "(string urlStr) -> string"
+    },
+    {
+      "id": "main.go::function::mimeToExt",
+      "name": "mimeToExt",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "mimeToExt",
+      "signature": "(string mime) -> string"
+    },
+    {
+      "id": "main.go::function::cmdSelect",
+      "name": "cmdSelect",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdSelect",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdSubmit",
+      "name": "cmdSubmit",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdSubmit",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdHover",
+      "name": "cmdHover",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdHover",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdFocus",
+      "name": "cmdFocus",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdFocus",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdWait",
+      "name": "cmdWait",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdWait",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdWaitLoad",
+      "name": "cmdWaitLoad",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdWaitLoad",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdWaitStable",
+      "name": "cmdWaitStable",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdWaitStable",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdWaitIdle",
+      "name": "cmdWaitIdle",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdWaitIdle",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdSleep",
+      "name": "cmdSleep",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdSleep",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::nextAvailableFile",
+      "name": "nextAvailableFile",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "nextAvailableFile",
+      "signature": "(string base, string ext) -> string"
+    },
+    {
+      "id": "main.go::function::cmdScreenshot",
+      "name": "cmdScreenshot",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdScreenshot",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdScreenshotEl",
+      "name": "cmdScreenshotEl",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdScreenshotEl",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdPages",
+      "name": "cmdPages",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdPages",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdPage",
+      "name": "cmdPage",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdPage",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdNewPage",
+      "name": "cmdNewPage",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdNewPage",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdClosePage",
+      "name": "cmdClosePage",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdClosePage",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdExists",
+      "name": "cmdExists",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdExists",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdCount",
+      "name": "cmdCount",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdCount",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdVisible",
+      "name": "cmdVisible",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdVisible",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::parseAssertArgs",
+      "name": "parseAssertArgs",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "parseAssertArgs",
+      "signature": "([]string args) -> (expr string, expected *string, message string)"
+    },
+    {
+      "id": "main.go::function::formatAssertFail",
+      "name": "formatAssertFail",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "formatAssertFail",
+      "signature": "(string actual, *string expected, string message) -> string"
+    },
+    {
+      "id": "main.go::function::cmdAssert",
+      "name": "cmdAssert",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdAssert",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::init#occ:v1:51480baf1073339a45003e1473abd5ff3d3924e225b7ea42bd2939fb9b54dae9",
+      "name": "init",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "init",
+      "signature": "()"
+    },
+    {
+      "id": "main.go::function::cmdAXTree",
+      "name": "cmdAXTree",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdAXTree",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdAXFind",
+      "name": "cmdAXFind",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdAXFind",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::cmdAXNode",
+      "name": "cmdAXNode",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdAXNode",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::queryAXNodes",
+      "name": "queryAXNodes",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "queryAXNodes",
+      "signature": "(*rod.Page page, string name, string role) -> ([]*proto.AccessibilityAXNode, error)"
+    },
+    {
+      "id": "main.go::function::getAXNode",
+      "name": "getAXNode",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "getAXNode",
+      "signature": "(*rod.Page page, string selector) -> (*proto.AccessibilityAXNode, error)"
+    },
+    {
+      "id": "main.go::function::axValueStr",
+      "name": "axValueStr",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "axValueStr",
+      "signature": "(*proto.AccessibilityAXValue v) -> string"
+    },
+    {
+      "id": "main.go::function::formatAXTree",
+      "name": "formatAXTree",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "formatAXTree",
+      "signature": "([]*proto.AccessibilityAXNode nodes) -> string"
+    },
+    {
+      "id": "main.go::function::formatProperties",
+      "name": "formatProperties",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "formatProperties",
+      "signature": "([]*proto.AccessibilityAXProperty props) -> string"
+    },
+    {
+      "id": "main.go::function::formatAXTreeJSON",
+      "name": "formatAXTreeJSON",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "formatAXTreeJSON",
+      "signature": "([]*proto.AccessibilityAXNode nodes) -> string"
+    },
+    {
+      "id": "main.go::function::formatAXNodeList",
+      "name": "formatAXNodeList",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "formatAXNodeList",
+      "signature": "([]*proto.AccessibilityAXNode nodes) -> string"
+    },
+    {
+      "id": "main.go::function::formatAXNodeDetail",
+      "name": "formatAXNodeDetail",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "formatAXNodeDetail",
+      "signature": "(*proto.AccessibilityAXNode node) -> string"
+    },
+    {
+      "id": "main.go::function::formatAXNodeDetailJSON",
+      "name": "formatAXNodeDetailJSON",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "formatAXNodeDetailJSON",
+      "signature": "(*proto.AccessibilityAXNode node) -> string"
+    },
+    {
+      "id": "main.go::function::detectProxy",
+      "name": "detectProxy",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "detectProxy",
+      "signature": "() -> (server, user, pass string, needed bool)"
+    },
+    {
+      "id": "main.go::function::cmdInternalProxy",
+      "name": "cmdInternalProxy",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "cmdInternalProxy",
+      "signature": "([]string args)"
+    },
+    {
+      "id": "main.go::function::proxyConnect",
+      "name": "proxyConnect",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "proxyConnect",
+      "signature": "(http.ResponseWriter w, *http.Request r, string upstream, string authHeader)"
+    },
+    {
+      "id": "main.go::function::proxyHTTP",
+      "name": "proxyHTTP",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "proxyHTTP",
+      "signature": "(http.ResponseWriter w, *http.Request r, string upstream, string authHeader)"
+    },
+    {
+      "id": "main_test.go::type::testEnv",
+      "name": "testEnv",
+      "kind": "type",
+      "file": "main_test.go",
+      "qualified_name": "testEnv",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::function::TestMain",
+      "name": "TestMain",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestMain",
+      "signature": "(*testing.M m)"
+    },
+    {
+      "id": "main_test.go::function::handleIndex",
+      "name": "handleIndex",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "handleIndex",
+      "signature": "(http.ResponseWriter w, *http.Request r)"
+    },
+    {
+      "id": "main_test.go::function::handleForm",
+      "name": "handleForm",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "handleForm",
+      "signature": "(http.ResponseWriter w, *http.Request r)"
+    },
+    {
+      "id": "main_test.go::function::handleUpload",
+      "name": "handleUpload",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "handleUpload",
+      "signature": "(http.ResponseWriter w, *http.Request r)"
+    },
+    {
+      "id": "main_test.go::function::handleDownload",
+      "name": "handleDownload",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "handleDownload",
+      "signature": "(http.ResponseWriter w, *http.Request r)"
+    },
+    {
+      "id": "main_test.go::function::handleTestFile",
+      "name": "handleTestFile",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "handleTestFile",
+      "signature": "(http.ResponseWriter w, *http.Request r)"
+    },
+    {
+      "id": "main_test.go::function::handleEmpty",
+      "name": "handleEmpty",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "handleEmpty",
+      "signature": "(http.ResponseWriter w, *http.Request r)"
+    },
+    {
+      "id": "main_test.go::function::navigateTo",
+      "name": "navigateTo",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "navigateTo",
+      "signature": "(*testing.T t, string path) -> *rod.Page"
+    },
+    {
+      "id": "main_test.go::function::TestAXTree_ReturnsNodes",
+      "name": "TestAXTree_ReturnsNodes",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAXTree_ReturnsNodes",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAXTree_Indentation",
+      "name": "TestAXTree_Indentation",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAXTree_Indentation",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAXTree_SkipsIgnoredNodes",
+      "name": "TestAXTree_SkipsIgnoredNodes",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAXTree_SkipsIgnoredNodes",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAXTree_DepthLimit",
+      "name": "TestAXTree_DepthLimit",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAXTree_DepthLimit",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAXTree_JSONOutput",
+      "name": "TestAXTree_JSONOutput",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAXTree_JSONOutput",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAXFind_ByRole",
+      "name": "TestAXFind_ByRole",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAXFind_ByRole",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAXFind_ByName",
+      "name": "TestAXFind_ByName",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAXFind_ByName",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAXFind_ByNameAndRoleExact",
+      "name": "TestAXFind_ByNameAndRoleExact",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAXFind_ByNameAndRoleExact",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAXFind_ByNameAndRole",
+      "name": "TestAXFind_ByNameAndRole",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAXFind_ByNameAndRole",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAXFind_NoResults",
+      "name": "TestAXFind_NoResults",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAXFind_NoResults",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAXFind_FormPage",
+      "name": "TestAXFind_FormPage",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAXFind_FormPage",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAXNode_ButtonBySelector",
+      "name": "TestAXNode_ButtonBySelector",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAXNode_ButtonBySelector",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAXNode_DisabledButton",
+      "name": "TestAXNode_DisabledButton",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAXNode_DisabledButton",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAXNode_InputWithLabel",
+      "name": "TestAXNode_InputWithLabel",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAXNode_InputWithLabel",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAXNode_HeadingLevel",
+      "name": "TestAXNode_HeadingLevel",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAXNode_HeadingLevel",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAXNode_JSONOutput",
+      "name": "TestAXNode_JSONOutput",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAXNode_JSONOutput",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAXNode_SelectorNotFound",
+      "name": "TestAXNode_SelectorNotFound",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAXNode_SelectorNotFound",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestFile_SetFileOnInput",
+      "name": "TestFile_SetFileOnInput",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestFile_SetFileOnInput",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestFile_MultipleFiles",
+      "name": "TestFile_MultipleFiles",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestFile_MultipleFiles",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestDownload_DataURL",
+      "name": "TestDownload_DataURL",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestDownload_DataURL",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestDownload_DataURL_URLEncoded",
+      "name": "TestDownload_DataURL_URLEncoded",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestDownload_DataURL_URLEncoded",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestDownload_InferFilename_URL",
+      "name": "TestDownload_InferFilename_URL",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestDownload_InferFilename_URL",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestDownload_InferFilename_DataURL",
+      "name": "TestDownload_InferFilename_DataURL",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestDownload_InferFilename_DataURL",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestDownload_FetchLink",
+      "name": "TestDownload_FetchLink",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestDownload_FetchLink",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestDownload_DataLinkElement",
+      "name": "TestDownload_DataLinkElement",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestDownload_DataLinkElement",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestDownload_ImgSrc",
+      "name": "TestDownload_ImgSrc",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestDownload_ImgSrc",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestExtractScopeArgs_NoFlags",
+      "name": "TestExtractScopeArgs_NoFlags",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestExtractScopeArgs_NoFlags",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestExtractScopeArgs_LocalFlag",
+      "name": "TestExtractScopeArgs_LocalFlag",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestExtractScopeArgs_LocalFlag",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestExtractScopeArgs_GlobalFlag",
+      "name": "TestExtractScopeArgs_GlobalFlag",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestExtractScopeArgs_GlobalFlag",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestExtractScopeArgs_LocalFlagAfterCommand",
+      "name": "TestExtractScopeArgs_LocalFlagAfterCommand",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestExtractScopeArgs_LocalFlagAfterCommand",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestExtractScopeArgs_LastFlagWins",
+      "name": "TestExtractScopeArgs_LastFlagWins",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestExtractScopeArgs_LastFlagWins",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestResolveStateDir_Global",
+      "name": "TestResolveStateDir_Global",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestResolveStateDir_Global",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestResolveStateDir_Local",
+      "name": "TestResolveStateDir_Local",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestResolveStateDir_Local",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestResolveStateDir_AutoPrefersLocal",
+      "name": "TestResolveStateDir_AutoPrefersLocal",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestResolveStateDir_AutoPrefersLocal",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestResolveStateDir_AutoFallsBackToGlobal",
+      "name": "TestResolveStateDir_AutoFallsBackToGlobal",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestResolveStateDir_AutoFallsBackToGlobal",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestResolveStateDir_LocalUsesWorkingDir",
+      "name": "TestResolveStateDir_LocalUsesWorkingDir",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestResolveStateDir_LocalUsesWorkingDir",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestStateDir_Default",
+      "name": "TestStateDir_Default",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestStateDir_Default",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestStateDir_EnvVar",
+      "name": "TestStateDir_EnvVar",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestStateDir_EnvVar",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestMimeToExt",
+      "name": "TestMimeToExt",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestMimeToExt",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAssert_TruthyPass_String",
+      "name": "TestAssert_TruthyPass_String",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_TruthyPass_String",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAssert_TruthyPass_True",
+      "name": "TestAssert_TruthyPass_True",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_TruthyPass_True",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAssert_TruthyPass_Number",
+      "name": "TestAssert_TruthyPass_Number",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_TruthyPass_Number",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAssert_TruthyFail_Null",
+      "name": "TestAssert_TruthyFail_Null",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_TruthyFail_Null",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAssert_TruthyFail_False",
+      "name": "TestAssert_TruthyFail_False",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_TruthyFail_False",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAssert_TruthyFail_Zero",
+      "name": "TestAssert_TruthyFail_Zero",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_TruthyFail_Zero",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAssert_TruthyFail_EmptyString",
+      "name": "TestAssert_TruthyFail_EmptyString",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_TruthyFail_EmptyString",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAssert_EqualityPass_Title",
+      "name": "TestAssert_EqualityPass_Title",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_EqualityPass_Title",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAssert_EqualityPass_Count",
+      "name": "TestAssert_EqualityPass_Count",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_EqualityPass_Count",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAssert_EqualityFail_WrongTitle",
+      "name": "TestAssert_EqualityFail_WrongTitle",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_EqualityFail_WrongTitle",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAssert_EqualityPass_BoolString",
+      "name": "TestAssert_EqualityPass_BoolString",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_EqualityPass_BoolString",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestAssert_ValueFormatting_MatchesJSCommand",
+      "name": "TestAssert_ValueFormatting_MatchesJSCommand",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_ValueFormatting_MatchesJSCommand",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestParseAssertArgs_ExprOnly",
+      "name": "TestParseAssertArgs_ExprOnly",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestParseAssertArgs_ExprOnly",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestParseAssertArgs_ExprAndExpected",
+      "name": "TestParseAssertArgs_ExprAndExpected",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestParseAssertArgs_ExprAndExpected",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestParseAssertArgs_MessageLong",
+      "name": "TestParseAssertArgs_MessageLong",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestParseAssertArgs_MessageLong",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestParseAssertArgs_MessageShort",
+      "name": "TestParseAssertArgs_MessageShort",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestParseAssertArgs_MessageShort",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestParseAssertArgs_EqualityWithMessage",
+      "name": "TestParseAssertArgs_EqualityWithMessage",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestParseAssertArgs_EqualityWithMessage",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestParseAssertArgs_MessageBeforeExpr",
+      "name": "TestParseAssertArgs_MessageBeforeExpr",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestParseAssertArgs_MessageBeforeExpr",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestFormatAssertFail_TruthyNoMessage",
+      "name": "TestFormatAssertFail_TruthyNoMessage",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestFormatAssertFail_TruthyNoMessage",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestFormatAssertFail_TruthyWithMessage",
+      "name": "TestFormatAssertFail_TruthyWithMessage",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestFormatAssertFail_TruthyWithMessage",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestFormatAssertFail_EqualityNoMessage",
+      "name": "TestFormatAssertFail_EqualityNoMessage",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestFormatAssertFail_EqualityNoMessage",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestFormatAssertFail_EqualityWithMessage",
+      "name": "TestFormatAssertFail_EqualityWithMessage",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestFormatAssertFail_EqualityWithMessage",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestInsecureFlag_WithSelfSignedCert",
+      "name": "TestInsecureFlag_WithSelfSignedCert",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestInsecureFlag_WithSelfSignedCert",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "notes/gvisor-screenshots/screenshot_test.go::function::main",
+      "name": "main",
+      "kind": "function",
+      "file": "notes/gvisor-screenshots/screenshot_test.go",
+      "qualified_name": "main",
+      "signature": "()"
+    },
+    {
+      "id": "notes/gvisor-screenshots/screenshot_test.go::function::tryScreenshot",
+      "name": "tryScreenshot",
+      "kind": "function",
+      "file": "notes/gvisor-screenshots/screenshot_test.go",
+      "qualified_name": "tryScreenshot",
+      "signature": "(string bin, func(*launcher.Launcher) *launcher.Launcher configure) -> (string, time.Duration)"
+    },
+    {
+      "id": "proc_unix.go::function::setSysProcAttr",
+      "name": "setSysProcAttr",
+      "kind": "function",
+      "file": "proc_unix.go",
+      "qualified_name": "setSysProcAttr",
+      "signature": "(*exec.Cmd cmd)"
+    },
+    {
+      "id": "proc_windows.go::function::setSysProcAttr",
+      "name": "setSysProcAttr",
+      "kind": "function",
+      "file": "proc_windows.go",
+      "qualified_name": "setSysProcAttr",
+      "signature": "(*exec.Cmd cmd)"
+    },
+    {
+      "id": "main_test.go::test::TestAXFind_ByName",
+      "name": "TestAXFind_ByName",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAXFind_ByName",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAXFind_ByNameAndRole",
+      "name": "TestAXFind_ByNameAndRole",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAXFind_ByNameAndRole",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAXFind_ByNameAndRoleExact",
+      "name": "TestAXFind_ByNameAndRoleExact",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAXFind_ByNameAndRoleExact",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAXFind_ByRole",
+      "name": "TestAXFind_ByRole",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAXFind_ByRole",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAXFind_FormPage",
+      "name": "TestAXFind_FormPage",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAXFind_FormPage",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAXFind_NoResults",
+      "name": "TestAXFind_NoResults",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAXFind_NoResults",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAXNode_ButtonBySelector",
+      "name": "TestAXNode_ButtonBySelector",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAXNode_ButtonBySelector",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAXNode_DisabledButton",
+      "name": "TestAXNode_DisabledButton",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAXNode_DisabledButton",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAXNode_HeadingLevel",
+      "name": "TestAXNode_HeadingLevel",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAXNode_HeadingLevel",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAXNode_InputWithLabel",
+      "name": "TestAXNode_InputWithLabel",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAXNode_InputWithLabel",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAXNode_JSONOutput",
+      "name": "TestAXNode_JSONOutput",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAXNode_JSONOutput",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAXNode_SelectorNotFound",
+      "name": "TestAXNode_SelectorNotFound",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAXNode_SelectorNotFound",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAXTree_DepthLimit",
+      "name": "TestAXTree_DepthLimit",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAXTree_DepthLimit",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAXTree_Indentation",
+      "name": "TestAXTree_Indentation",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAXTree_Indentation",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAXTree_JSONOutput",
+      "name": "TestAXTree_JSONOutput",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAXTree_JSONOutput",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAXTree_ReturnsNodes",
+      "name": "TestAXTree_ReturnsNodes",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAXTree_ReturnsNodes",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAXTree_SkipsIgnoredNodes",
+      "name": "TestAXTree_SkipsIgnoredNodes",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAXTree_SkipsIgnoredNodes",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAssert_EqualityFail_WrongTitle",
+      "name": "TestAssert_EqualityFail_WrongTitle",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_EqualityFail_WrongTitle",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAssert_EqualityPass_BoolString",
+      "name": "TestAssert_EqualityPass_BoolString",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_EqualityPass_BoolString",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAssert_EqualityPass_Count",
+      "name": "TestAssert_EqualityPass_Count",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_EqualityPass_Count",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAssert_EqualityPass_Title",
+      "name": "TestAssert_EqualityPass_Title",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_EqualityPass_Title",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAssert_TruthyFail_EmptyString",
+      "name": "TestAssert_TruthyFail_EmptyString",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_TruthyFail_EmptyString",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAssert_TruthyFail_False",
+      "name": "TestAssert_TruthyFail_False",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_TruthyFail_False",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAssert_TruthyFail_Null",
+      "name": "TestAssert_TruthyFail_Null",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_TruthyFail_Null",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAssert_TruthyFail_Zero",
+      "name": "TestAssert_TruthyFail_Zero",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_TruthyFail_Zero",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAssert_TruthyPass_Number",
+      "name": "TestAssert_TruthyPass_Number",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_TruthyPass_Number",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAssert_TruthyPass_String",
+      "name": "TestAssert_TruthyPass_String",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_TruthyPass_String",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAssert_TruthyPass_True",
+      "name": "TestAssert_TruthyPass_True",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_TruthyPass_True",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestAssert_ValueFormatting_MatchesJSCommand",
+      "name": "TestAssert_ValueFormatting_MatchesJSCommand",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestAssert_ValueFormatting_MatchesJSCommand",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestDownload_DataLinkElement",
+      "name": "TestDownload_DataLinkElement",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestDownload_DataLinkElement",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestDownload_DataURL",
+      "name": "TestDownload_DataURL",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestDownload_DataURL",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestDownload_DataURL_URLEncoded",
+      "name": "TestDownload_DataURL_URLEncoded",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestDownload_DataURL_URLEncoded",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestDownload_FetchLink",
+      "name": "TestDownload_FetchLink",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestDownload_FetchLink",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestDownload_ImgSrc",
+      "name": "TestDownload_ImgSrc",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestDownload_ImgSrc",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestDownload_InferFilename_DataURL",
+      "name": "TestDownload_InferFilename_DataURL",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestDownload_InferFilename_DataURL",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestDownload_InferFilename_URL",
+      "name": "TestDownload_InferFilename_URL",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestDownload_InferFilename_URL",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestExtractScopeArgs_GlobalFlag",
+      "name": "TestExtractScopeArgs_GlobalFlag",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestExtractScopeArgs_GlobalFlag",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestExtractScopeArgs_LastFlagWins",
+      "name": "TestExtractScopeArgs_LastFlagWins",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestExtractScopeArgs_LastFlagWins",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestExtractScopeArgs_LocalFlag",
+      "name": "TestExtractScopeArgs_LocalFlag",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestExtractScopeArgs_LocalFlag",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestExtractScopeArgs_LocalFlagAfterCommand",
+      "name": "TestExtractScopeArgs_LocalFlagAfterCommand",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestExtractScopeArgs_LocalFlagAfterCommand",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestExtractScopeArgs_NoFlags",
+      "name": "TestExtractScopeArgs_NoFlags",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestExtractScopeArgs_NoFlags",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestFile_MultipleFiles",
+      "name": "TestFile_MultipleFiles",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestFile_MultipleFiles",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestFile_SetFileOnInput",
+      "name": "TestFile_SetFileOnInput",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestFile_SetFileOnInput",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestFormatAssertFail_EqualityNoMessage",
+      "name": "TestFormatAssertFail_EqualityNoMessage",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestFormatAssertFail_EqualityNoMessage",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestFormatAssertFail_EqualityWithMessage",
+      "name": "TestFormatAssertFail_EqualityWithMessage",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestFormatAssertFail_EqualityWithMessage",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestFormatAssertFail_TruthyNoMessage",
+      "name": "TestFormatAssertFail_TruthyNoMessage",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestFormatAssertFail_TruthyNoMessage",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestFormatAssertFail_TruthyWithMessage",
+      "name": "TestFormatAssertFail_TruthyWithMessage",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestFormatAssertFail_TruthyWithMessage",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestInsecureFlag_WithSelfSignedCert",
+      "name": "TestInsecureFlag_WithSelfSignedCert",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestInsecureFlag_WithSelfSignedCert",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestMain",
+      "name": "TestMain",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestMain",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestMimeToExt",
+      "name": "TestMimeToExt",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestMimeToExt",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestParseAssertArgs_EqualityWithMessage",
+      "name": "TestParseAssertArgs_EqualityWithMessage",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestParseAssertArgs_EqualityWithMessage",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestParseAssertArgs_ExprAndExpected",
+      "name": "TestParseAssertArgs_ExprAndExpected",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestParseAssertArgs_ExprAndExpected",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestParseAssertArgs_ExprOnly",
+      "name": "TestParseAssertArgs_ExprOnly",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestParseAssertArgs_ExprOnly",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestParseAssertArgs_MessageBeforeExpr",
+      "name": "TestParseAssertArgs_MessageBeforeExpr",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestParseAssertArgs_MessageBeforeExpr",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestParseAssertArgs_MessageLong",
+      "name": "TestParseAssertArgs_MessageLong",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestParseAssertArgs_MessageLong",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestParseAssertArgs_MessageShort",
+      "name": "TestParseAssertArgs_MessageShort",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestParseAssertArgs_MessageShort",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestResolveStateDir_AutoFallsBackToGlobal",
+      "name": "TestResolveStateDir_AutoFallsBackToGlobal",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestResolveStateDir_AutoFallsBackToGlobal",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestResolveStateDir_AutoPrefersLocal",
+      "name": "TestResolveStateDir_AutoPrefersLocal",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestResolveStateDir_AutoPrefersLocal",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestResolveStateDir_Global",
+      "name": "TestResolveStateDir_Global",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestResolveStateDir_Global",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestResolveStateDir_Local",
+      "name": "TestResolveStateDir_Local",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestResolveStateDir_Local",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestResolveStateDir_LocalUsesWorkingDir",
+      "name": "TestResolveStateDir_LocalUsesWorkingDir",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestResolveStateDir_LocalUsesWorkingDir",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestStateDir_Default",
+      "name": "TestStateDir_Default",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestStateDir_Default",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestStateDir_EnvVar",
+      "name": "TestStateDir_EnvVar",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestStateDir_EnvVar",
+      "signature": null
+    }
+  ],
+  "contains": []
+}

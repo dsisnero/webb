@@ -1,9 +1,11 @@
 # webb
 
+<!-- crystal-forge: parity-workflow=porting-parity source=dsisnero/porting -->
+
 > **How to resume:** read `plans/parity.md` first and use its **Where we are**
-> block (current focus + ordered "Next up"), then run `make lint` and
-> `make test`. Details: [docs/resuming.md](docs/resuming.md). Do not re-derive
-> state from git.
+> block (current focus + ordered "Next up"), then run `make lint`, `make test`,
+> and the porting gates. Details: [docs/resuming.md](docs/resuming.md). Do not
+> re-derive state from git.
 
 Crystal port of rodney (Go) from
 [simonw/rodney](https://github.com/simonw/rodney), vendored at `vendor/rodney`
@@ -15,16 +17,21 @@ differing only in Crystal idioms and libraries. Port all Go code and Go tests.
 ## Commands
 
 ```bash
-make install        # shards install
-make update         # shards update
-make format         # crystal tool format --check
-make lint           # ameba --fix, then ameba
-make test           # crystal spec
-make build          # compile the CLI entry point to bin/webb
-make inventory      # tree-sitter parity gates against vendor/rodney
-make parity-verify  # verify the installed parity skill + discovery backend
-make docs-lint      # rumdl check README.md docs/ (skipped when rumdl is absent)
-make clean          # remove temp/ contents and AppleDouble sidecars
+make install          # shards install
+make update           # shards update
+make format           # crystal tool format --check
+make lint             # ameba --fix, then ameba
+make test             # crystal spec
+make build            # compile the CLI entry point to bin/webb
+make porting-inventory   # list the Porting SQLite ledger
+make porting-audit       # audit ledger vs vendor/rodney discovery (tests included)
+make porting-reconcile   # typed reconciliation against src/ (advisory)
+make porting-export      # refresh plans/inventory/go_baseline.json from the store
+make porting-worklist    # structural gaps (missing/ambiguous)
+make porting-init        # seed plans/project/ from the committed manifest
+make porting-baseline    # fresh discovery baseline to temp/ only
+make docs-lint        # rumdl check README.md docs/ (skipped when rumdl is absent)
+make clean            # remove temp/ contents and AppleDouble sidecars
 ```
 
 ## Docs
@@ -45,46 +52,79 @@ make clean          # remove temp/ contents and AppleDouble sidecars
    preference.
 2. Port behavior, not style.
 3. Port upstream tests early and never weaken assertions.
-4. Track parity in `plans/parity.md` and `plans/inventory/`.
+4. Track parity in `plans/parity.md` and the Porting ledger.
 5. Commit one completed feature at a time.
+
+## Work tracking
+
+There is no external issue tracker. `plans/parity.md` is the work queue:
+its **Where we are** block holds the current focus and the ordered "Next up"
+list. Per-symbol state lives in the SQLite store `plans/project/` (gitignored)
+and its reviewable export `plans/inventory/go_baseline.json`; the frozen legacy
+`plans/inventory/go_port_inventory.tsv` is retained only as pre-adoption
+provenance.
+
+- Add follow-up work to **Next up** as you discover it, instead of silently
+  widening scope.
+- Do not create ledger rows for Go-only tooling as `ported`; use `update` with
+  `intentional_divergence` (notes + documentation reference) or `skipped`
+  (notes).
+- Change the ledger through the CLI, not by editing the exported manifest; run
+  `make porting-export` after a workflow batch.
+- Keep documented divergences in `plans/parity/divergences.md` and pinned by
+  specs.
 
 ## Parity tooling
 
-The active cross-language parity skill is
-`/Users/dominic/.agents/skills/crystal_forge/skills/cross-language-crystal-parity`.
-Run its current `scripts/` directly; `make inventory` must invoke those scripts
-or a thin forwarding wrapper, never a copied parity implementation. The scripts
-in `scripts/` are forwarding wrappers (see `scripts/parity_skill_lib.sh`) and
-resolve the skill from `PARITY_SKILL_DIR` (default: the path above). Check the
-command's target when first adopting this skill or when inventory behavior
-changes. Updating the installed skill does not update copied repository scripts.
+Parity runs through the [`porting-parity` skill](https://github.com/dsisnero/porting/tree/main/skills/porting-parity)
+and the versioned `porting` CLI. `porting.json` names the roots (`vendor/rodney`
+to `.`), the SQLite store (`plans/project/`, gitignored), and the planning scope
+(inline; mirrored in `plans/inventory/go_scope.json`). The JSON manifest at
+`plans/inventory/go_baseline.json` is the seed and reviewable export;
+`plans/parity_rules.yml` holds normalization rules; generated reconcile
+snapshots live under `plans/generated/parity/go/`.
 
-The parity gates use **tree-sitter** (`PARITY_PARSER=tree-sitter` in the
-`Makefile`). Require `PARITY_DISCOVERY_BACKEND=chiasmus-tree-sitter` in the
-output. Treat a reported `regex` backend as a failed gate. Before relying on
-discovery, run:
+Resolve the CLI from the installed skill (or set `PORTING_BIN` to a verified
+binary whose `capabilities` report `native_discovery`, `typed_extraction`,
+`sqlite`, `typed_reconcile` and `process_verification` as true):
 
 ```bash
-PARITY_SKILL_DIR="${HOME}/.agents/skills/crystal_forge/skills/cross-language-crystal-parity"
-"${PARITY_SKILL_DIR}/scripts/install_chiasmus_toolchain.sh" --version v0.3.4
-export CHIASMUS_VERSION=v0.3.4
-"${PARITY_SKILL_DIR}/scripts/verify_skill_install.sh" . go tree-sitter
-PORT_PARSER=tree-sitter make inventory
+export SKILL_DIR="$HOME/.config/opencode/skills/porting-parity"
+export PORTING_BIN="$(sh "$SKILL_DIR/scripts/resolve.sh")"
+"$PORTING_BIN" capabilities
 ```
 
-`go_source_parity.tsv` records the pinned source declarations discovered under
-its `# kinds=` scope. The scope includes `function`, `method`, `interface`, and
-`type`. Chiasmus `v0.3.4` emits the `type` ID for `scopeMode`.
-The curated `go_port_inventory.tsv` declares
-`# kinds=class,const,function,method,test,type` and records Crystal port status
-for that scope. When signing off a function or method, update its status and
-`crystal_refs` with evidence from the implementation and specs. The generated
-source manifest records discovery separately.
+Parity gates (run from the repository root; the Makefile resolves the same CLI
+and accepts `PORTING_BIN`):
 
-Check `PARITY_DISCOVERY_BACKEND` in the gate output and `backend` in the
-committed `plans/inventory/*.metadata.json` files. A requested parser mode or an
-installed Ruby gem does not prove tree-sitter ran. Chiasmus binary releases are
-resolved by the installed skill; they are distinct from the skill scripts.
+```bash
+make porting-inventory
+make porting-audit
+make porting-reconcile
+```
+
+After a workflow batch, export the ledger for review:
+
+```bash
+make porting-export
+```
+
+Fresh clone only (the store is ignored in Git): `plans/porting_init.json` seeds
+the store from `plans/inventory/go_baseline.json`:
+
+```bash
+make porting-init
+```
+
+Record the CLI capability list, audit result, reconcile status, and store
+revision in the **Where we are** block. Never copy parity logic into this
+repository, and never run the retired legacy TSV workflow alongside it; its old
+wrappers and snapshots were removed after the reviewed migration. If the skill
+is absent, install it for the active agent and scope:
+
+```bash
+gh skill install dsisnero/porting porting-parity --agent codex --scope user
+```
 
 ## Session continuity (read this first)
 
@@ -92,28 +132,36 @@ resolved by the installed skill; they are distinct from the skill scripts.
 of every session:
 
 1. Read `plans/parity.md` and use its **Where we are** block to find the current
-   focus, the ordered "Next up" list, and per-area chunk status. Do not
-   re-derive state from git history.
+   focus and the ordered "Next up" list. Only load the linked detail page(s)
+   needed for the task (`plans/parity/baseline-and-tooling.md`,
+   `plans/parity/divergences.md`, or `plans/history-*.md`) — do not load all
+   history to resume.
 2. Skim `git log --oneline -10` and `git status` to confirm the working tree.
-3. Confirm the **Parity tooling** command uses the installed skill scripts and
-   the ledger's parser mode, then run `make lint`, `make test`, and
-   `make inventory` before changes.
+3. Confirm `PORTING_BIN` resolves through the installed `porting-parity` skill,
+   then run `make lint`, `make test`, and the porting gates
+   (`make porting-inventory`, `make porting-audit`, `make porting-reconcile`)
+   before changes.
 
 See [docs/resuming.md](docs/resuming.md) for the full resume checklist.
 
 ### Keeping `plans/parity.md` resumable
 
 - `plans/parity.md` starts with a **Where we are** block (`Current focus`,
-  `Next up`, chunk status by area). Keep it accurate after every feature.
+  `Next up`, gate counts by area). Keep it accurate after every feature.
 - Work items are feature-sized (roughly one branch/commit). Per-symbol state
-  lives in `plans/inventory/go_port_inventory.tsv`, not in the plan.
-- The ledger is a **current-state** artifact of the pinned baseline (say so in
-  its leading `# baseline=` comment). Re-base it when the target release
-  changes; never append across versions. Keep its `# kinds=` declaration
-  explicit so losing the final row of a kind still fails the gate.
-- If `plans/parity.md` grows too large, split it into `plans/<area>.md` files,
-  link each from `plans/parity.md`, and mark each split file
-  complete/in-progress plus the file being worked on next.
+  lives in the SQLite store (`plans/project/`, ignored) and the reviewable
+  export `plans/inventory/go_baseline.json`, not in the plan.
+- The baseline manifest is a **current-state** artifact for the pinned upstream
+  revision (`vendor/rodney` `9e7ae93`); re-base it with the skill's reviewed
+  `refresh`/`migrate` workflow instead of appending across versions.
+- Keep the live entrypoint within **200 lines / 16,000 UTF-8 bytes** — check
+  with `wc -l -c plans/parity.md`. It holds only the handoff, next feature, gate
+  counts and links.
+- Detailed checklists, references and completed history live in linked pages
+  under `plans/parity/` and `plans/history-*.md`; mark each page's status, name
+  the file/feature being worked on next, label archived snapshots, and rebase
+  relative links when moving content. Never truncate history to meet the
+  budget; read only the page needed for the current task.
 
 ### Definition of done for every feature (required)
 
@@ -123,19 +171,18 @@ must be committed as **one** atomic commit before starting the next feature:
 1. the API surface is implemented;
 2. upstream tests (or equivalent characterization specs) exist and pass;
 3. gates pass: `make format`, `make lint`, `make test`, `make build`,
-   `make inventory`, and `make parity-verify`;
-4. parity inventory rows for the feature are updated
-   (`plans/inventory/go_port_inventory.tsv`) and `make inventory` passes — it
-   checks every row against the pinned tree *and* that each `crystal_refs` file
-   still exists, which is the half that rots when this repo's own files move;
+   `make porting-inventory`, `make porting-audit`, and `make porting-reconcile`;
+4. relevant ledger rows are updated through the porting CLI (or kept as
+   reviewed by `update`/`complete`), `make porting-export` refreshes
+   `plans/inventory/go_baseline.json`, and the porting gates pass;
 5. `plans/parity.md` status is updated and the **Where we are** block refreshed
    (current focus + next up);
-6. any intentional divergence is documented (in `plans/parity.md` and/or the
-   commit message);
+6. any intentional divergence is documented in `plans/parity/divergences.md`
+   (and pinned by a spec / the commit message);
 7. user-facing docs keep up: when output, flags, or behavior change, update the
    examples in `README.md` and the affected `docs/*.md`, add an entry to
    `CHANGELOG.md`, and keep them verified against the built CLI
-   (`rumdl check README.md docs/` is clean).
+   (`make docs-lint` is clean).
 
 ### Commit message
 
@@ -152,7 +199,9 @@ until `git push` succeeds.
 1. **Record remaining work** — add unchecked items to `plans/parity.md` for
    anything that needs follow-up.
 2. **Run quality gates** — `make format`, `make lint`, `make test`,
-   `make build`, `make inventory`. No formatting issues, no ameba failures, all specs green.
+   `make build`, and the porting gates (`make porting-inventory`,
+   `make porting-audit`, `make porting-reconcile`), plus `make docs-lint` when
+   docs changed. No formatting issues, no ameba failures, all specs green.
 3. **Update plan status** — tick finished items and refresh **Where we are**.
 4. **Push to remote** — mandatory:
 

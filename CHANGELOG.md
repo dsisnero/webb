@@ -14,6 +14,24 @@ documented [differences](README.md#differences-from-rodney).
 
 ### Changed
 
+- Migrated the parity ledger from the legacy Forge/TSV workflow to the
+  canonical `dsisnero/porting` (`porting-parity`) CLI. `porting.json` now
+  configures the SQLite store `plans/project/` (gitignored), the committed
+  seed/export `plans/inventory/go_baseline.json`, `plans/parity_rules.yml`, and
+  the generated snapshots under `plans/generated/parity/go/`. The 146 legacy
+  curated decisions transferred strictly through the reviewed import workflow
+  (the combined `main.go::function::init` row was split into its two occurrence
+  IDs in `plans/inventory/go_port_inventory.reviewed.tsv`; report at
+  `plans/inventory/go_import_report.json`). The ledger has 220 rows: 145
+  `ported`, 2 `intentional_divergence` (now carrying the documentation
+  reference `plans/parity/divergences.md`), and 73 `missing` newly discovered
+  test-file helpers/notes examples. The old `scripts/` wrappers and
+  `go_source_parity.tsv` / `go_test_parity.tsv` snapshots were retired; the
+  frozen legacy TSV remains as provenance. New Makefile targets:
+  `porting-inventory`, `porting-audit`, `porting-reconcile`, `porting-export`,
+  `porting-worklist`, `porting-init`, `porting-baseline`. Docs/plans updated
+  for the Porting workflow (the live plan is now under 200 lines, with
+  references split into `plans/parity/`).
 - Returned the `rod` pin to tag tracking: `shard.yml` now pins `version: 0.8.1`
   (`shards update rod`), which covers the `select_all_text` and `wait_stable`
   fixes the port needed. Seven commits since `0b42a3a`, no CLI change needed:

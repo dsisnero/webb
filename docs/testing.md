@@ -133,39 +133,44 @@ spec that pins the Go contract from the source; start red where a real
 divergence exists (`exit 1` where Go prints `error: ...` and exits 2, a message
 that does not match, a wrong rod primitive) and only then change product code.
 
-## Parity Manifests
+## Porting Ledger
 
-Test coverage is tracked in `plans/inventory/go_test_parity.tsv`. Each row maps
-a Go test function to its Crystal port status:
+Test coverage lives in the Porting ledger: the SQLite store `plans/project/`
+(gitignored live ledger) and its committed seed/export
+`plans/inventory/go_baseline.json`. The 63 upstream tests are `test` rows with
+a `crystal_refs`-equivalent implementation reference to `spec/webb_spec.cr` and
+the example name in `notes`; the 63 `main_test.go::function::Test*` rows that
+the Porting CLI also discovers are outside the legacy curated scope and remain
+`missing` (see
+[plans/parity/baseline-and-tooling.md](../plans/parity/baseline-and-tooling.md)).
 
-- **Column `status`**: `ported` (implemented and passing), `partial`
-  (incomplete), or `intentional_divergence` (documented in `plans/parity.md`)
-- **Column `crystal_refs`**: Crystal file/spec anchors (a file must exist; the
-  gate fails when a referenced file is missing)
-- **Column `notes`**: Evidence and any divergence
+- **`recorded_status`**: `ported` (implemented and passing), `partial`
+  (incomplete), `intentional_divergence` (documented in
+  `plans/parity/divergences.md`), `skipped`, or `missing`
+- **References**: path/symbol implementation and documentation references (the
+  audit fails when a referenced file is missing)
+- **`notes`**: Evidence and any divergence
 
-The first line of every manifest is a `# baseline=` comment naming the pinned
-upstream release and the discovery parser. The ledger is a current-state
-artifact: re-base it when the pin moves, never append across versions.
+The baseline header records the pinned upstream revision
+(`vendor/rodney` `9e7ae93`) and parser mode. The ledger is a current-state
+artifact: migrate it with the Porting skill's reviewed workflow when the pin
+moves, never append across versions.
 
 The suite has **no `pending` examples**: a behavior that cannot run yet is
 either closed with a structural note in the ledger or blocked by a shard fix
 first.
 
-## Regenerating Parity Reports
+## Checking Parity
 
-The scripts in `scripts/` are thin forwarding wrappers around the installed
-cross-language parity skill (`PARITY_SKILL_DIR`, default
-`~/.agents/skills/crystal_forge/skills/cross-language-crystal-parity`). Never
-copy the skill's Ruby helpers into this repo.
+Parity runs through the installed `porting-parity` skill and versioned
+`porting` CLI; this repo contains no parity scripts. Resolve the CLI (the
+Makefile does this automatically) and run the gates:
 
 ```bash
-# Regeneration refuses to overwrite a curated manifest unless forced; prefer the
-# gate. For a reviewed reset of the test manifest only:
-PORT_PARSER=tree-sitter PORT_FORCE_OVERWRITE=1 \
-  ./scripts/generate_go_test_parity_manifest.sh \
-  . plans/inventory/go_test_parity.tsv vendor/rodney go
-
-make inventory     # Drift/gap gate across all three manifests
-make parity-verify # Verify the installed skill + discovery backend
+make porting-inventory # read the store
+make porting-audit     # audit --include-tests against vendor/rodney discovery
+make porting-reconcile # typed reconciliation against src/ (advisory)
+make porting-export    # refresh plans/inventory/go_baseline.json after changes
+make porting-init      # fresh clone only: seed plans/project/
+make porting-baseline  # fresh discovery baseline into temp/ only
 ```

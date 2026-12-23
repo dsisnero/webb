@@ -1,28 +1,25 @@
 # Parity Plan — webb
 
 <!--
-Curated feature roadmap for the Crystal port of simonw/rodney. Per-symbol state
-lives in `plans/inventory/`; keep this file human-curated. Every checklist item
-is one feature: one branch, one commit, one ledger update.
-
-This file is the session entry point. Completed work lives in `plans/history-*.md`
-(see **History** at the bottom); it is only needed when changing behavior
-described there.
+Curated roadmap for the Crystal port of simonw/rodney. The live per-symbol
+ledger is the Porting SQLite store `plans/project/` (gitignored) and its
+committed seed/export `plans/inventory/go_baseline.json`; keep this file a
+<=200-line handoff. Completed work lives in `plans/history-*.md` (see
+**History** below) and is only needed when changing behavior described there.
 -->
 
 ## Where we are
 
 - **Current focus:** the port is feature-complete against the pin — every
-  curated row is `ported` or an intentional divergence, and `cmdOpen`'s ignored
-  errors now match upstream. `rod` now tracks release tag **v0.8.1**, which
-  covers all the shard fixes this repo needed; the seven commits since `0b42a3a`
-  need no webb code change (`must_page` URL joining, Go's default logger
-  format, and input trace-span ordering/formats — webb calls no `must_*`
-  methods and has no trace flag). The curated ledger covers `type` too, so every
-  discovered source declaration has a row and there is no unblocked port work
-  left: what remains waits on a rodney release.
+  legacy curated row is `ported` or an intentional divergence, and `cmdOpen`'s
+  ignored errors now match upstream. `rod` tracks release tag **v0.8.1** with no
+  webb code change needed. The parity ledger now runs on the canonical
+  **Porting CLI / SQLite** workflow (`porting.json`, store `plans/project/`,
+  export `plans/inventory/go_baseline.json`). What remains waits on a rodney
+  release.
 - **Next up (in order)** — details and commands in **Open work** below:
-  1. Ledger re-base when `vendor/rodney` moves off `v0.4.0` (blocked upstream).
+  1. Re-base / migrate the Porting ledger when `vendor/rodney` moves off
+     `v0.4.0` (blocked upstream).
   2. Optional: a Chrome-through-the-proxy example against a real HTTPS origin
      (`_proxy` is proven at the socket level today); do it only if someone asks
      — it is not parity work.
@@ -33,39 +30,34 @@ described there.
   - `spec/webb_spec.cr`: 100 examples. `spec/cli_spec.cr`: 139 examples (22
     process-contract, 3 `_proxy`, 4 `start` session, 110 live-browser). Suite
     total: 239 examples, 0 pending, 0 failures.
-  - Curated ledger: 146 rows across 83 source declarations and 63 upstream
-    tests. All 78 function IDs have Crystal references: **76 `ported`, 0
-    `partial`, 2 `intentional_divergence`**. The pin has no receiver method IDs.
-    All 63 upstream test rows are `ported`; no test row is `partial`. The single
-    `type` row (`scopeMode` → `src/webb.cr::enum::ScopeMode`) is `ported`.
-  - Source manifest: 83 declarations at `v0.4.0` (1 class, 3 constants, 78
-    functions, 1 type). Implementation statuses live in the curated ledger, and
-    both sides now agree on all 83 IDs: no `missing` or stale row remains.
-  - Docs: `README.md` and `docs/*.md` re-verified against the built CLI on
+  - **Porting ledger:** 220 rows — 145 `ported` (82 declarations + all 63
+    upstream tests), 2 `intentional_divergence`, 73 `missing` (test-file
+    helpers and notes examples newly discovered outside the legacy scope; see
+    [baseline and tooling](parity/baseline-and-tooling.md)). All legacy
+    decisions transferred strictly (147 reviewed rows).
+  - **Porting store:** `plans/project/`, project
+    `ba372b3e26d6bc048521ef1f01c464ef`, revision 0; seed/export
+    `plans/inventory/go_baseline.json`; planning scope inline in `porting.json`
+    (mirrored in `plans/inventory/go_scope.json`).
+  - **Porting gates (2026-12-23, CLI v0.1.6):** `inventory` 220 rows ·
+    `audit --include-tests` ok (220 rows / 220 discovered / 0 errors) ·
+    `reconcile --typed --include-tests` `analyzed` (220 mappings, 151 surfaces,
+    0 diagnostics; one warning for 4 failed test-provider reports).
+  - **Other gates (2026-12-23, rod v0.8.1):** `make format`, `make lint` (5
+    files), `make test` (239 examples), `make build` (CLI), and `make docs-lint`
+    all pass.
+  - **Docs:** `README.md` and `docs/*.md` re-verified against the built CLI on
     2026-11-20 (every example captured from a live session; README borrows the
-    upstream README's wording and adds the verified sample output). `rumdl
-    check README.md docs/` is clean. `CHANGELOG.md` carries release notes for
-    user-visible changes and shard pin moves; per-symbol state stays in the
-    ledgers.
-  - CLI harness: `spec/cli_spec.cr` builds `src/main.cr` into
+    upstream README's wording and adds verified sample output).
+    `rumdl check README.md docs/` is clean. `CHANGELOG.md` carries release notes
+    for user-visible changes and shard pin moves.
+  - **CLI harness:** `spec/cli_spec.cr` builds `src/main.cr` into
     `temp/cli_spec/webb` once. `run_cli` uses an empty `RODNEY_HOME`;
     `run_cli_live` points at `browser_home/state.json`; `state_home`,
     `raw_state_home`, `session_home`, and `owned_browser` set up `stop`,
     `start`, and status scenarios. Chrome runs with `--no-startup-window`, so a
     fresh browser has **zero pages**.
-- **Scoping notes / gotchas:**
-  - Discovery runs through the verified Chiasmus **tree-sitter** toolchain.
-    Require `PARITY_DISCOVERY_BACKEND=chiasmus-tree-sitter` in each gate; treat
-    a reported `regex` backend as a failed gate.
-  - The source manifest and curated ledger declare their kind scopes with
-    `# kinds=`. The curated scope is `class,const,function,method,test,type`;
-    the source manifest includes `main.go::type::scopeMode` from Chiasmus
-    `v0.3.4`.
-  - Curated `crystal_refs` use the skill's `path::kind::symbol` form (a Chiasmus
-    Crystal declaration id, e.g. `src/webb.cr::method::Webb.fatal`), which the
-    gate validates for syntax and checks that the file exists. Chiasmus
-    discovers no `it` blocks, so a ported upstream test names the spec file and
-    keeps the example name in `notes`.
+- **Gotchas:**
   - The repo lives on an exFAT volume that grows AppleDouble `._*` sidecars;
     `._foo_spec.cr` breaks spec discovery. `make format|lint|test` and
     `make clean` strip them first.
@@ -73,40 +65,25 @@ described there.
     instead of downloading a ~130 MB snapshot. Timeouts that need to expire in a
     spec are shortened with `ROD_TIMEOUT` (e.g. `"0.5"`), the same variable
     rodney reads; pass it through `CLISpecHarness#run(..., env: ...)`.
-  - `_proxy` is a raw `TCPServer`, not an `HTTP::Server`, because Go hijacks
-    CONNECT (`main.go:1930-1943`) and Crystal's server cannot hand a connection
-    back. Do not "simplify" it into `HTTP::Server`; that is what produced the
-    old 501.
-  - `shard.yml` tracks rod tag `0.8.1` (locked at `0.8.1`), which covers the
-    `select_all_text` and `wait_stable` fixes this repo needed; the pin history
-    is in `plans/history-shard.md`.
-  - `webb axtree`/`axfind`/`axnode` still work as unadvertised aliases (Go
-    rejects them as unknown commands); the usage text uses Go's hyphenated
-    names.
-  - OS-error fatals (cmdFile's stat branch and the wrapped `File.write` fatals
-    in `pdf`, `download`, and `screenshot`) print Go's `*PathError` text through
-    `Webb.go_path_error` (`stat <path>: no such file or directory`). Do not
-    revert to `ex.message` there: Crystal's phrasing is
-    `Unable to get file info: '<path>': No such file or directory`.
+  - `_proxy` is a raw `TCPServer`, not an `HTTP::Server`; see
+    [baseline and tooling](parity/baseline-and-tooling.md) for why.
+  - `shard.yml` tracks rod tag `0.8.1` (locked at `0.8.1`); the pin history is
+    in `plans/history-shard.md`.
   - Suite runtime tracks host load (`uptime`): ~40 s idle, minutes at load > 20.
     Chrome launch retries three times because it intermittently loses the
     debug-URL race under load.
 - **Last port commit:** `port: match cmdOpen's ignored upstream errors`
-  (`1ad7a6e`).
-- **Gates (2026-12-23, rod v0.8.1):** `make format`, `make lint` (5
-  files), `make test` (239 examples), `make build` (CLI), `make inventory`
-  (83 curated / 83 source / 63 tests on `chiasmus-tree-sitter` v0.3.7),
-  `make parity-verify` (`PARITY_SKILL_VERIFIED=1`), and `make docs-lint` all
-  passed on the latest shard pin.
+  (`1ad7a6e`); the latest pin migration/open items are tracked in this file.
 
 ## How features are sliced
 
-Each checklist item below is **one feature = one commit**, sized so it:
+Each checklist item is **one feature = one commit**, sized so it:
 
 1. changes one behavior area only — one CLI flag, one command, one harness
    piece, one ledger migration;
 2. lands its spec in the same commit (red → green), never after;
-3. updates the ledger rows for that behavior only, then runs `make inventory`;
+3. updates ledger rows through the Porting CLI (or keeps them reviewed), then
+   runs `make porting-export` and the porting gates;
 4. stays reviewable in one sitting and revertible on its own.
 
 If an item needs a second area, split it into two items instead of widening it.
@@ -114,7 +91,7 @@ Do not batch items: a commit that closes two checkboxes is two features.
 
 ## Queue
 
-No per-row porting work is queued: every curated row is `ported` or an
+No per-row porting work is queued: every legacy curated row is `ported` or an
 intentional divergence, `type` included. What remains is the **Open work** list
 below — one item blocked on a rodney release plus one optional, non-parity
 idea. Nothing there is actionable until upstream rodney moves. New port work
@@ -124,7 +101,8 @@ records how each closed block got there.
 Gates first, always:
 
 ```bash
-make format && make lint && make test && make build && make inventory
+make format && make lint && make test && make build &&
+  make porting-inventory && make porting-audit && make porting-reconcile
 ```
 
 Known flakes, not regressions: `waitstable`'s timing example
@@ -141,27 +119,15 @@ Ordered; take the first unchecked item. Each is one commit with its gates.
 Nothing here is actionable today: item 1 waits on `vendor/rodney` moving off
 `v0.4.0`, and item 2 is optional, non-parity work.
 
-- [ ] **Re-base the ledger on a pin change** — blocked until `vendor/rodney`
-      moves off `v0.4.0`: rewrite the `# baseline=` header and rows for the new
-      tag in one commit; never append across releases.
+- [ ] **Re-base / migrate the Porting ledger on a pin change** — blocked until
+      `vendor/rodney` moves off `v0.4.0`: use the Porting skill's reviewed
+      `vendor-diff` / `refresh` / `migrate` workflow, then re-verify changed
+      rows and export `plans/inventory/go_baseline.json`; never append rows
+      across releases.
 - [ ] **Optional (not parity work):** drive Chrome through `_proxy` to a real
       HTTPS origin. `_proxy` is proven at the socket level by three socket-level
       examples; a browser-level example would exercise `--proxy-server` end to
       end, at the cost of a network dependency in the suite.
-
-## History
-
-Completed work, split by area. Read only what you are changing:
-
-- [`history-cli.md`](history-cli.md) — every completed command entry (the
-  `--insecure` test, the harnesses, `stop`/`start`/`status`/`connect`,
-  `select`/`submit`, screenshot/sleep diagnostics, the empty-browser semantics,
-  the CONNECT proxy, `attr`, the element checks, `assert`, and the AX commands).
-- [`history-ledger.md`](history-ledger.md) — how the ledger and the tree-sitter
-  gates got their current shape.
-- [`history-shard.md`](history-shard.md) — why each `dsisnero/rod` pin mattered
-  (`wait_stable`, `strip_first_dir`, `IdleCounter`, the event hub, manager
-  logging) and the return to tag tracking on v0.8.1.
 
 ## Done (no action)
 
@@ -169,51 +135,27 @@ Reference for what is already ported; do not re-open without a divergence:
 
 - Test harness: Go `TestMain` (one headless Chrome + six fixture routes) is
   `AXSpecEnv` in `spec/webb_spec.cr`.
-- Discovery: the parity gate runs on the chiasmus tree-sitter toolchain; the
-  curated ledger uses tree-sitter IDs with an explicit kind scope. The source
-  manifest records discovery provenance in `.metadata.json`.
+- Parity workflow: the Porting SQLite ledger, seed/export manifest, planning
+  rules and generated snapshots; provenance is in
+  [baseline and tooling](parity/baseline-and-tooling.md).
 - File uploads: `TestFile_SetFileOnInput` and `TestFile_MultipleFiles` are the
   `.file browser parity` examples.
 - AX tree/find/node, assert family, argument parsing, state-dir resolution,
   data-URL/download helpers, and scope flags: 60 ported test rows.
 - `--insecure` over self-signed HTTPS: both upstream subtests are the
-  `--insecure with a self-signed certificate` examples. The test manifest
-  includes all 63 upstream tests.
+  `--insecure with a self-signed certificate` examples. The ledger includes all
+  63 upstream tests.
 - Exported Go API surface: `State` with matching JSON keys.
 
-## Intentional divergences
+## Plan pages
 
-- `webb start --show` works. Upstream's `help.txt` advertises it, but
-  `cmdStart`'s validation loop accepts only `--insecure`/`-k`, so
-  `rodney start --show` exits 2 with `unknown flag: --show`. Crystal accepts the
-  flag (and keeps `[--show]` in its own unknown-flag usage line). Pinned by
-  `spec/cli_spec.cr` → "accepts --show, which upstream advertises but rejects".
-- `webb axtree`/`axfind`/`axnode` are accepted as aliases; Go only knows the
-  hyphenated command names. Unadvertised, and the usage text uses Go's names.
-- A broken stdout is silent but exits 0: Crystal raises `IO::Error` on an EPIPE
-  write, so `src/main.cr` turns it into `exit 0` instead of finishing the
-  command like Go (whose ignored `fmt` errors keep the command's own status).
-  Pinned by `spec/cli_spec.cr` → "finishes normally when stdout is closed, like
-  Go's ignored SIGPIPE".
-- `proc_unix.go::setSysProcAttr` gives Go's detached `_proxy` helper its own
-  session (`SysProcAttr{Setsid: true}`). Crystal's `Process.new` has no setsid
-  option, and `start_auth_proxy` spawns the helper with closed stdin and
-  `/dev/null` output, so it already outlives `start`; the auth-proxy spec sees
-  its PID alive after the parent exits and gone after `stop`. Residual
-  difference: a signal to the parent's process group (Ctrl-C during `start`)
-  reaches the helper too, where Go's Setsid shields it.
-- `webb file` resolves the upload path with `File.expand_path` before handing it
-  to Chrome, so a relative path works from any cwd; Go forwards `args[1]`
-  verbatim and Chrome resolves it against its own process. Pinned by
-  `spec/cli_spec.cr` → "sets a file input and echoes the argument" (the file
-  lives in the harness workdir, which is not Chrome's cwd).
-- `lib/rod/` carries local patches against `dsisnero/rod`; each deliberate
-  divergence is documented in `shard_issues/` with a reproducible case. No open
-  shard gaps and `shard_issues/` is empty: the latest, `select_all_text`
-  selecting a document Range instead of Go's `this.select()` (which made
-  `input` append and `clear` a no-op), landed as rod `35d540d` and was retired
-  with the rest — `Page#wait_stable` runs `WaitRequestIdle` (rod `c459108`),
-  the managed download strips its archive root on exFAT (rod `5e6a630`, an
-  intentional exFAT-only shim recorded in the shard's own `plans/parity.md`),
-  and `IdleCounter#wait` returns cleanly when its context is cancelled
-  (rod `7356dd8`).
+- [Baseline and tooling](parity/baseline-and-tooling.md) — **current
+  reference**: baseline counts, Porting ledger adoption, structural
+  divergences, guardrails, archived legacy tooling notes.
+- [Intentional divergences](parity/divergences.md) — **current reference**:
+  rationale and documentation reference for the `intentional_divergence` rows
+  and other deliberate differences.
+- [`history-cli.md`](history-cli.md) — completed command entries.
+- [`history-ledger.md`](history-ledger.md) — ledger/tooling history (pre-Porting
+  workflow).
+- [`history-shard.md`](history-shard.md) — rod pin history and shard fixes.

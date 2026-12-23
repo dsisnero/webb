@@ -5,18 +5,23 @@
 ```bash
 make install        # shards install
 make update         # shards update
-make format         # Check formatting (crystal tool format --check)
-make lint           # Lint and auto-fix (ameba --fix, then ameba)
-make test           # Run specs (crystal spec, 239 examples)
-make build          # Compile the CLI to bin/webb
-make inventory      # Parity ledger gates (tree-sitter backend, vendor/rodney)
-make parity-verify  # Verify the installed parity skill + discovery backend
-make docs-lint      # rumdl check README.md docs/ (skipped when rumdl is absent)
-make clean          # Remove temp/ contents and AppleDouble sidecars
+make format            # Check formatting (crystal tool format --check)
+make lint              # Lint and auto-fix (ameba --fix, then ameba)
+make test              # Run specs (crystal spec, 239 examples)
+make build             # Compile the CLI to bin/webb
+make porting-inventory # Read the Porting SQLite ledger
+make porting-audit     # Audit ledger vs vendor/rodney discovery (tests included)
+make porting-reconcile # Typed reconciliation against src/ (advisory)
+make porting-export    # Refresh plans/inventory/go_baseline.json from the store
+make porting-worklist  # Structural gaps (missing/ambiguous)
+make porting-init      # Seed plans/project/ from the committed manifest
+make porting-baseline  # Fresh discovery baseline to temp/ only
+make docs-lint         # rumdl check README.md docs/ (skipped when rumdl is absent)
+make clean             # Remove temp/ contents and AppleDouble sidecars
 ```
 
-Every target except `install`, `update`, `build`, `parity-verify`, and `clean`
-runs the `sidecars` step first, which deletes macOS AppleDouble `._*` files (see
+Every target except `install`, `update`, and `clean` runs the `sidecars` step
+first, which deletes macOS AppleDouble `._*` files (see
 [Environment notes](#environment-notes)).
 
 Run the CLI straight from the build:
@@ -44,44 +49,58 @@ pin.
 
 1. **Reference the Go source**: Find the function/test in
    `vendor/rodney/main.go` or `vendor/rodney/main_test.go`
-2. **Check parity inventory**: `plans/inventory/go_port_inventory.tsv` tracks
-   port status for every Go construct
+2. **Read the Porting ledger**: the SQLite store `plans/project/` is the live
+   ledger (gitignored); `plans/inventory/go_baseline.json` is its committed
+   seed and reviewable export
 3. **Translate to Crystal**: Preserve behavior exactly; use Crystal idioms
    (snake_case methods, `case`/`when`, `JSON::Serializable`)
 4. **Port corresponding tests**: Create Crystal specs that mirror the Go test
    logic, or characterization specs where upstream has no test — red first, then
    green
-5. **Run quality gates**:
-   `make format && make lint && make test && make build && make inventory`
-6. **Update the ledger**: mark items as `ported` in
-   `plans/inventory/go_port_inventory.tsv`, refresh `plans/parity.md`'s
-   **Where we are** block, and re-run `make inventory`
+5. **Run quality gates**: `make format && make lint && make test && make build`,
+   then the porting gates (`make porting-inventory`, `make porting-audit`,
+   `make porting-reconcile`)
+6. **Update the ledger** through the Porting CLI (`update` / `complete` with
+   implementation and test references), run `make porting-export` to refresh
+   `plans/inventory/go_baseline.json`, refresh `plans/parity.md`'s **Where we
+   are** block, and re-run the porting gates
 7. **Update `CHANGELOG.md`** when the change is visible outside the port's own
    bookkeeping (a new command or flag, a shard pin move, a divergence change);
-   per-symbol progress belongs in the plans, not the changelog
+   per-symbol progress belongs in the ledger and plans, not the changelog
 
 ## Parity Tooling
 
-The parity gate is not implemented in this repo. `scripts/*.sh` are thin
-forwarding wrappers around the installed cross-language parity skill
-(`PARITY_SKILL_DIR`, default
-`~/.agents/skills/crystal_forge/skills/cross-language-crystal-parity`); update
-the skill, not the wrappers, when gate behavior changes. Never copy the skill's
-Ruby helpers back into `scripts/`.
-
-The curated ledger is discovered with tree-sitter (`parser=tree-sitter` in the
-manifest headers and `<manifest>.metadata.json` sidecars), matching the policy
-recorded in `AGENTS.md`. `make inventory` runs all three checks (port inventory,
-source parity, test parity) against `vendor/rodney`; `make parity-verify` checks
-the installed skill and reports `PARITY_DISCOVERY_BACKEND=chiasmus-tree-sitter`.
+Parity runs through the
+[`porting-parity` skill](https://github.com/dsisnero/porting/tree/main/skills/porting-parity)
+and the versioned `porting` CLI; no parity logic lives in this repo. Resolve the
+CLI through the installed skill (the Makefile does this and accepts
+`PORTING_BIN`):
 
 ```bash
-PARITY_SKILL_DIR="${HOME}/.agents/skills/crystal_forge/skills/cross-language-crystal-parity"
-"${PARITY_SKILL_DIR}/scripts/install_chiasmus_toolchain.sh" --version v0.3.4
-export CHIASMUS_VERSION=v0.3.4
-"${PARITY_SKILL_DIR}/scripts/verify_skill_install.sh" . go tree-sitter
-PORT_PARSER=tree-sitter make inventory
+export SKILL_DIR="$HOME/.config/opencode/skills/porting-parity"
+export PORTING_BIN="$(sh "$SKILL_DIR/scripts/resolve.sh")"
+"$PORTING_BIN" capabilities
 ```
+
+`porting.json` names the roots (`vendor/rodney` to `.`), the SQLite store
+(`plans/project/`, gitignored), the inline planning scope (mirrored in
+`plans/inventory/go_scope.json`), and the reconcile snapshots under
+`plans/generated/parity/go/`. `plans/parity_rules.yml` holds normalization
+rules (`match_owner: true`, `match_inherited: true`).
+
+```bash
+make porting-inventory # read the store (220 rows)
+make porting-audit     # audit --include-tests against discovery
+make porting-reconcile # reconcile --typed --include-tests --target-include src
+make porting-export    # write plans/inventory/go_baseline.json from the store
+make porting-init      # fresh clone only: seed plans/project/ from the manifest
+```
+
+The legacy TSV workflow (three TSV manifests, `.metadata.json` sidecars, and
+`scripts/` wrappers) was retired after the reviewed migration. The frozen
+`plans/inventory/go_port_inventory.tsv`, reviewed copy, merged seed and
+`plans/inventory/go_import_report.json` remain as provenance; see
+[plans/parity/baseline-and-tooling.md](../plans/parity/baseline-and-tooling.md).
 
 ## Source of Truth
 
@@ -91,18 +110,20 @@ code in `vendor/rodney/main.go` defines the behavior contract. Crystal code must
 produce the same outputs for the same inputs. The only allowed differences are:
 
 - Crystal language idioms (method naming, type system, error handling)
-- The documented divergences listed in `plans/parity.md`
-  (**Intentional divergences**) and summarized in the README's
-  **Differences from Rodney**:
+- The documented divergences in
+  [plans/parity/divergences.md](../plans/parity/divergences.md) and summarized
+  in the README's **Differences from Rodney**:
   - `File.expand_path` for `webb file` upload paths (relative paths work)
   - a closed stdout exits 0 instead of finishing the command
   - the detached `_proxy` helper runs without `Setsid`
   - `--show` is accepted, `axtree`/`axfind`/`axnode` aliases exist
 
-The ledger currently records **76 `ported`, 0 `partial`, 2
-`intentional_divergence`** function rows, the `scopeMode` type row as `ported`,
-and all 63 upstream tests as `ported`: 146 rows covering all 83 discovered
-declarations.
+The Porting ledger records **220 rows**: 145 `ported` (82 declarations and all
+63 upstream tests), 2 `intentional_divergence`, and 73 `missing` (test-file
+helpers and notes examples newly discovered outside the legacy scope). All 146
+legacy curated decisions transferred strictly (147 reviewed rows after splitting
+the combined `init` row); see
+[plans/parity/baseline-and-tooling.md](../plans/parity/baseline-and-tooling.md).
 
 ## Dir Layout
 
@@ -116,11 +137,14 @@ declarations.
 | `spec/cli_spec.cr` | CLI specs: process contract, `_proxy`, `start`, live browser (139 examples) |
 | `spec/spec_helper.cr` | Test helper |
 | `vendor/rodney/` | Go source of truth (git submodule) |
-| `plans/parity.md` | Curated roadmap: **Where we are**, queue, divergences |
+| `plans/parity.md` | Curated roadmap: **Where we are**, open work, gate counts, links |
+| `plans/parity/` | Current reference pages (baseline/tooling, divergences) |
 | `plans/history-*.md` | Completed work by area (CLI, ledger, shard pin) |
-| `plans/inventory/` | Parity tracking TSV files |
+| `plans/inventory/` | Porting seed/export manifest, scope, provenance |
+| `plans/generated/parity/go/` | Generated reconcile snapshots and report |
+| `plans/project/` | Live Porting SQLite ledger (gitignored; seed with `make porting-init`) |
+| `porting.json` | Porting roots, store path, planning scope, reconcile paths |
 | `CHANGELOG.md` | Release notes for user-visible changes (excluded from rumdl) |
-| `scripts/` | Parity gate wrappers over the installed skill |
 | `lib/` | Installed shard dependencies (gitignored) |
 | `temp/` | Temporary files (gitignored) |
 

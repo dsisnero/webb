@@ -804,8 +804,9 @@ make format         # crystal tool format --check
 make lint           # ameba --fix, then ameba
 make test           # crystal spec (239 examples)
 make build          # compile the CLI to bin/webb
-make inventory      # tree-sitter parity gates against vendor/rodney
-make parity-verify  # verify the installed parity skill + discovery backend
+make porting-inventory # Porting ledger (SQLite store + seed/export manifest)
+make porting-audit     # audit ledger against vendor/rodney discovery
+make porting-reconcile # typed reconciliation against src/ (advisory)
 make docs-lint      # rumdl check README.md docs/ (skipped when rumdl is absent)
 make clean          # remove temp/ contents and AppleDouble sidecars
 ```

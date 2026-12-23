@@ -1,12 +1,13 @@
-PARITY_SKILL_DIR ?= $(HOME)/.agents/skills/crystal_forge/skills/cross-language-crystal-parity
-PARITY_SOURCE_DIR ?= vendor/rodney
-PARITY_LANGUAGE ?= go
-# Discovery runs through the verified chiasmus tree-sitter toolchain.
-# The source manifest and curated ledger declare their kind scope via `kinds=`.
-# See AGENTS.md.
-PARITY_PARSER ?= tree-sitter
+# Parity runs through the porting-parity skill and its versioned CLI. Resolve
+# the verified binary with the skill's resolver unless PORTING_BIN is set.
+PORTING_SKILL_DIR ?= $(HOME)/.config/opencode/skills/porting-parity
+define run_porting
+	@bin="$(PORTING_BIN)"; \
+	if [ -z "$$bin" ]; then bin="$$(sh "$(PORTING_SKILL_DIR)/scripts/resolve.sh")"; fi; \
+	"$$bin" $(1)
+endef
 
-.PHONY: install update sidecars format lint test build inventory parity-verify docs-lint clean
+.PHONY: install update sidecars format lint test build porting-inventory porting-audit porting-reconcile porting-export porting-worklist porting-init porting-baseline docs-lint clean
 
 install:
 	shards install
@@ -34,13 +35,30 @@ build:
 	@mkdir -p bin
 	crystal build src/main.cr -o bin/webb
 
-inventory: sidecars
-	PORT_PARSER=$(PARITY_PARSER) ./scripts/check_go_port_inventory.sh "$(CURDIR)" "" "$(PARITY_SOURCE_DIR)"
-	PORT_PARSER=$(PARITY_PARSER) ./scripts/check_go_source_parity.sh "$(CURDIR)" "" "$(PARITY_SOURCE_DIR)"
-	PORT_PARSER=$(PARITY_PARSER) ./scripts/check_go_test_parity.sh "$(CURDIR)" "" "$(PARITY_SOURCE_DIR)"
+# Porting SQLite workflow: `plans/project/` is the live ledger (gitignored),
+# `plans/inventory/go_baseline.json` is the seed/reviewable export, and the
+# planning scope is inline in `porting.json` (mirrored in go_scope.json).
+porting-inventory: sidecars
+	$(call run_porting,inventory --config porting.json)
 
-parity-verify:
-	"$(PARITY_SKILL_DIR)/scripts/verify_skill_install.sh" . $(PARITY_LANGUAGE) $(PARITY_PARSER)
+porting-audit: sidecars
+	$(call run_porting,audit --config porting.json --language go --include-tests)
+
+porting-reconcile: sidecars
+	$(call run_porting,reconcile --typed --config porting.json --source-language go --include-tests --target-include src)
+
+porting-export: sidecars
+	$(call run_porting,export --config porting.json --out plans/inventory/go_baseline.json)
+
+porting-worklist: sidecars
+	$(call run_porting,worklist --config porting.json --limit 20)
+
+porting-init: sidecars
+	$(call run_porting,initialize --config porting.json --request plans/porting_init.json)
+
+# Fresh discovery baseline only; never overwrite the live export with it.
+porting-baseline: sidecars
+	$(call run_porting,baseline --config porting.json --language go --include-tests --out temp/go_baseline.discovery.json)
 
 # Markdown lint for the user-facing docs (.rumdl.toml). Optional locally: skip
 # when rumdl is not installed, so the core gates never depend on it.

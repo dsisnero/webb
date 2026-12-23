@@ -1,7 +1,11 @@
 # History — Ledger and discovery tooling
 
-> Completed work on the parity ledger and the tree-sitter gates. The ledger
-> itself is the current state; this file records how it got its shape. Open
+> **Archived workflow history** (superseded 2026-12-23). This describes how the
+> retired Forge/TSV ledger and Chiasmus tree-sitter gates got their shape; the
+> live ledger now runs through the Porting CLI (`porting.json`, SQLite store
+> `plans/project/`, export `plans/inventory/go_baseline.json`). Adoption
+> provenance is in
+> [plans/parity/baseline-and-tooling.md](parity/baseline-and-tooling.md). Open
 > items live in `plans/parity.md` (**Open work**).
 
 - [x] **Refresh Go source declaration discovery** — regenerate the source

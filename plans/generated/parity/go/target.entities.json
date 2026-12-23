@@ -1,0 +1,894 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "id": "src/cli.cr::namespace::Webb",
+      "name": "Webb",
+      "kind": "namespace",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb",
+      "signature": null
+    },
+    {
+      "id": "src/cli.cr::type::Webb.CLI",
+      "name": "CLI",
+      "kind": "type",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI",
+      "signature": null
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.run",
+      "name": "run",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.run",
+      "signature": "(Array(String) args) -> Nil"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.print_usage",
+      "name": "print_usage",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.print_usage",
+      "signature": "()"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_start",
+      "name": "cmd_start",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_start",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.close_running_session",
+      "name": "close_running_session",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.close_running_session",
+      "signature": "() -> Nil"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.start_auth_proxy",
+      "name": "start_auth_proxy",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.start_auth_proxy",
+      "signature": "(Rod::Util::Launcher::Launcher launcher) -> {Int32?, Int32?}"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_connect",
+      "name": "cmd_connect",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_connect",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.valid_host_port?",
+      "name": "valid_host_port?",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.valid_host_port?",
+      "signature": "(String hostport) -> Bool"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.valid_optional_port?",
+      "name": "valid_optional_port?",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.valid_optional_port?",
+      "signature": "(String port) -> Bool"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_stop",
+      "name": "cmd_stop",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_stop",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_status",
+      "name": "cmd_status",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_status",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_open",
+      "name": "cmd_open",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_open",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_back",
+      "name": "cmd_back",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_back",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_forward",
+      "name": "cmd_forward",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_forward",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_reload",
+      "name": "cmd_reload",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_reload",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_clear_cache",
+      "name": "cmd_clear_cache",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_clear_cache",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_url",
+      "name": "cmd_url",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_url",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_title",
+      "name": "cmd_title",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_title",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_html",
+      "name": "cmd_html",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_html",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_text",
+      "name": "cmd_text",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_text",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_attr",
+      "name": "cmd_attr",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_attr",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_pdf",
+      "name": "cmd_pdf",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_pdf",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_js",
+      "name": "cmd_js",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_js",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_click",
+      "name": "cmd_click",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_click",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_input",
+      "name": "cmd_input",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_input",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_clear",
+      "name": "cmd_clear",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_clear",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_select",
+      "name": "cmd_select",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_select",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_submit",
+      "name": "cmd_submit",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_submit",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_hover",
+      "name": "cmd_hover",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_hover",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_file",
+      "name": "cmd_file",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_file",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.upload_temp_file",
+      "name": "upload_temp_file",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.upload_temp_file",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_download",
+      "name": "cmd_download",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_download",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.download_data_url",
+      "name": "download_data_url",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.download_data_url",
+      "signature": "(String url_str) -> Bytes"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.download_via_fetch",
+      "name": "download_via_fetch",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.download_via_fetch",
+      "signature": "(Rod::Page page, String url_str) -> Bytes"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_focus",
+      "name": "cmd_focus",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_focus",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_wait",
+      "name": "cmd_wait",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_wait",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_wait_load",
+      "name": "cmd_wait_load",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_wait_load",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_wait_stable",
+      "name": "cmd_wait_stable",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_wait_stable",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_wait_idle",
+      "name": "cmd_wait_idle",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_wait_idle",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_sleep",
+      "name": "cmd_sleep",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_sleep",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_screenshot",
+      "name": "cmd_screenshot",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_screenshot",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.parse_dimension",
+      "name": "parse_dimension",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.parse_dimension",
+      "signature": "(String label, String value) -> Int64"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_screenshot_el",
+      "name": "cmd_screenshot_el",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_screenshot_el",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_pages",
+      "name": "cmd_pages",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_pages",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_page",
+      "name": "cmd_page",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_page",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_new_page",
+      "name": "cmd_new_page",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_new_page",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_close_page",
+      "name": "cmd_close_page",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_close_page",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_exists",
+      "name": "cmd_exists",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_exists",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_count",
+      "name": "cmd_count",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_count",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_visible",
+      "name": "cmd_visible",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_visible",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_assert",
+      "name": "cmd_assert",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_assert",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_ax_tree",
+      "name": "cmd_ax_tree",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_ax_tree",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_ax_find",
+      "name": "cmd_ax_find",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_ax_find",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_ax_node",
+      "name": "cmd_ax_node",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_ax_node",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.cmd_internal_proxy",
+      "name": "cmd_internal_proxy",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.cmd_internal_proxy",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.serve_proxy_connection",
+      "name": "serve_proxy_connection",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.serve_proxy_connection",
+      "signature": "(TCPSocket client, String upstream, String auth_header) -> Nil"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.proxy_connect",
+      "name": "proxy_connect",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.proxy_connect",
+      "signature": "(TCPSocket client, String authority, String upstream, String auth_header) -> Nil"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.tunnel_proxied",
+      "name": "tunnel_proxied",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.tunnel_proxied",
+      "signature": "(TCPSocket client, TCPSocket upstream_conn) -> Nil"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.proxy_http",
+      "name": "proxy_http",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.proxy_http",
+      "signature": "(TCPSocket client, HTTP::Request request, String upstream, String auth_header) -> Nil"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.dial_proxy_upstream",
+      "name": "dial_proxy_upstream",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.dial_proxy_upstream",
+      "signature": "(String upstream) -> TCPSocket"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.write_proxy_error",
+      "name": "write_proxy_error",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.write_proxy_error",
+      "signature": "(TCPSocket client, Int32 status, String message) -> Nil"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.proxy_status_line",
+      "name": "proxy_status_line",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.proxy_status_line",
+      "signature": "(Int32 code) -> String"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.hop_by_hop_header?",
+      "name": "hop_by_hop_header?",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.hop_by_hop_header?",
+      "signature": "(String name) -> Bool"
+    },
+    {
+      "id": "src/webb.cr::namespace::Webb",
+      "name": "Webb",
+      "kind": "namespace",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb",
+      "signature": null
+    },
+    {
+      "id": "src/webb.cr::constant::Webb.VERSION",
+      "name": "VERSION",
+      "kind": "constant",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.VERSION",
+      "signature": null
+    },
+    {
+      "id": "src/webb.cr::constant::Webb.DEFAULT_TIMEOUT",
+      "name": "DEFAULT_TIMEOUT",
+      "kind": "constant",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.DEFAULT_TIMEOUT",
+      "signature": null
+    },
+    {
+      "id": "src/webb.cr::type::Webb.ScopeMode",
+      "name": "ScopeMode",
+      "kind": "type",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.ScopeMode",
+      "signature": null
+    },
+    {
+      "id": "src/webb.cr::constant::Webb.ScopeMode.Auto",
+      "name": "Auto",
+      "kind": "constant",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.ScopeMode.Auto",
+      "signature": null
+    },
+    {
+      "id": "src/webb.cr::constant::Webb.ScopeMode.Local",
+      "name": "Local",
+      "kind": "constant",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.ScopeMode.Local",
+      "signature": null
+    },
+    {
+      "id": "src/webb.cr::constant::Webb.ScopeMode.Global",
+      "name": "Global",
+      "kind": "constant",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.ScopeMode.Global",
+      "signature": null
+    },
+    {
+      "id": "src/webb.cr::type::Webb.State",
+      "name": "State",
+      "kind": "type",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.State",
+      "signature": null
+    },
+    {
+      "id": "src/webb.cr::method::Webb.State.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.State.initialize",
+      "signature": "(String @debug_url, Int32 @chrome_pid, Int32 @active_page, String @data_dir, Int32? @proxy_pid, Int32? @proxy_port)"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.active_state_dir=",
+      "name": "active_state_dir=",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.active_state_dir=",
+      "signature": "(String? value)"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.extract_scope_args",
+      "name": "extract_scope_args",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.extract_scope_args",
+      "signature": "(Array(String) args) -> {ScopeMode, Array(String)}"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.resolve_state_dir",
+      "name": "resolve_state_dir",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.resolve_state_dir",
+      "signature": "(ScopeMode mode, String working_dir) -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.state_dir",
+      "name": "state_dir",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.state_dir",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.state_path",
+      "name": "state_path",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.state_path",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.load_state",
+      "name": "load_state",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.load_state",
+      "signature": "() -> State"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.load_state?",
+      "name": "load_state?",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.load_state?",
+      "signature": "() -> State?"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.save_state",
+      "name": "save_state",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.save_state",
+      "signature": "(State state) -> Nil"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.remove_state",
+      "name": "remove_state",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.remove_state",
+      "signature": "() -> Nil"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.connect_browser",
+      "name": "connect_browser",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.connect_browser",
+      "signature": "(State state) -> Rod::Browser"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.get_active_page",
+      "name": "get_active_page",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.get_active_page",
+      "signature": "(Rod::Browser browser, State state) -> Rod::Page"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.with_page",
+      "name": "with_page",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.with_page",
+      "signature": "() -> {State, Rod::Browser, Rod::Page}"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.page_info",
+      "name": "page_info",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.page_info",
+      "signature": "(Rod::Page page) -> Cdp::Target::TargetInfo"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.page_info?",
+      "name": "page_info?",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.page_info?",
+      "signature": "(Rod::Page page) -> Cdp::Target::TargetInfo?"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.format_page_list",
+      "name": "format_page_list",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.format_page_list",
+      "signature": "(Enumerable(Rod::Page) pages, Int32 active_page) -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.parse_assert_args",
+      "name": "parse_assert_args",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.parse_assert_args",
+      "signature": "(Array(String) args) -> Tuple(String, String?, String)"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.format_assert_fail",
+      "name": "format_assert_fail",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.format_assert_fail",
+      "signature": "(String actual, String? expected, String message) -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.raw_js_result",
+      "name": "raw_js_result",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.raw_js_result",
+      "signature": "(Cdp::Runtime::RemoteObject result) -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.format_js_result",
+      "name": "format_js_result",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.format_js_result",
+      "signature": "(Cdp::Runtime::RemoteObject result) -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.cmd_assert",
+      "name": "cmd_assert",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.cmd_assert",
+      "signature": "(Array(String) args)"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.decode_data_url",
+      "name": "decode_data_url",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.decode_data_url",
+      "signature": "(String data_url) -> Bytes"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.ax_value_str",
+      "name": "ax_value_str",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.ax_value_str",
+      "signature": "(Cdp::Accessibility::Value? value) -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.format_properties",
+      "name": "format_properties",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.format_properties",
+      "signature": "(Array(Cdp::Accessibility::Property)? props) -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.format_ax_tree",
+      "name": "format_ax_tree",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.format_ax_tree",
+      "signature": "(Array(Cdp::Accessibility::Node) nodes) -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.format_ax_tree_json",
+      "name": "format_ax_tree_json",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.format_ax_tree_json",
+      "signature": "(Array(Cdp::Accessibility::Node) nodes) -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.query_ax_nodes",
+      "name": "query_ax_nodes",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.query_ax_nodes",
+      "signature": "(Rod::Page page, String name, String role) -> Array(Cdp::Accessibility::Node)"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.get_ax_node",
+      "name": "get_ax_node",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.get_ax_node",
+      "signature": "(Rod::Page page, String selector) -> Cdp::Accessibility::Node"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.format_ax_node_list",
+      "name": "format_ax_node_list",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.format_ax_node_list",
+      "signature": "(Array(Cdp::Accessibility::Node) nodes) -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.format_ax_node_detail",
+      "name": "format_ax_node_detail",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.format_ax_node_detail",
+      "signature": "(Cdp::Accessibility::Node node) -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.format_ax_node_detail_json",
+      "name": "format_ax_node_detail_json",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.format_ax_node_detail_json",
+      "signature": "(Cdp::Accessibility::Node node) -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.mime_to_ext",
+      "name": "mime_to_ext",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.mime_to_ext",
+      "signature": "(String mime) -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.next_available_file",
+      "name": "next_available_file",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.next_available_file",
+      "signature": "(String base, String ext) -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.infer_download_filename",
+      "name": "infer_download_filename",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.infer_download_filename",
+      "signature": "(String url_str) -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.go_path_error",
+      "name": "go_path_error",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.go_path_error",
+      "signature": "(String op, String path, Exception ex) -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.fatal",
+      "name": "fatal",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.fatal",
+      "signature": "(String message)"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.walk_ax_tree",
+      "name": "walk_ax_tree",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.walk_ax_tree",
+      "signature": "(Hash(String, Cdp::Accessibility::Node) node_by_id, IO io, String node_id, Int32 depth) -> Nil"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.home_dir",
+      "name": "home_dir",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.home_dir",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.detect_proxy",
+      "name": "detect_proxy",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.detect_proxy",
+      "signature": "() -> {String, String, String, Bool}"
+    }
+  ],
+  "contains": []
+}

@@ -6,6 +6,9 @@
 
 /temp/
 
+# Porting SQLite ledger (the generated manifest is committed)
+/plans/project/
+
 # Dolt database files
 .dolt/
 *.db

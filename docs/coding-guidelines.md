@@ -41,8 +41,8 @@ macros, and generics are implementation tools, not permission to change
 behavior: `State` stays a struct with Go's exact JSON keys, and the CLI stays an
 explicit `case` dispatch rather than a macro table. Any remaining divergence
 needs a plan note **and** a spec that pins the Crystal behavior, so it is
-visible instead of accidental. The open list lives in `plans/parity.md`
-(**Intentional divergences**) and the README's **Differences from Rodney**.
+visible instead of accidental. The open list lives in
+`plans/parity/divergences.md` and the README's **Differences from Rodney**.
 
 Current intentional divergences:
 
@@ -103,8 +103,9 @@ make format    # crystal tool format --check (rejects unformatted code)
 make lint      # ameba --fix (auto-fix) then ameba (verify clean)
 ```
 
-Run both before committing. The gates are
-`make format && make lint && make test && make build && make inventory`.
+Run both before committing. The gates are `make format && make lint && make
+test && make build`, then `make porting-inventory && make porting-audit &&
+make porting-reconcile`.
 
 ## When to Use `fatal` vs `exit`
 

@@ -148,5 +148,6 @@ omits `backendNodeId` when it is zero, matching Go's `!= 0` check.
 The Go source of truth is `vendor/rodney/main.go` (1972 lines, single-file
 implementation using `go-rod/rod`), with tests in `vendor/rodney/main_test.go`
 (1150 lines) and the platform split in `proc_unix.go` / `proc_windows.go`. All
-Crystal behavior must match that implementation, as recorded in
-`plans/inventory/go_port_inventory.tsv`.
+Crystal behavior must match that implementation, as recorded in the Porting
+ledger (SQLite store `plans/project/`, export
+`plans/inventory/go_baseline.json`).
