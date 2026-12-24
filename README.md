@@ -7,7 +7,8 @@ drives a persistent headless Chrome instance using the
 long-running Chrome process, making it easy to script multi-step browser
 interactions from shell scripts or interactive use.
 
-The Go source in `vendor/rodney/` (release `v0.4.0`, commit `9e7ae93`) is the
+The Go source in `vendor/rodney/` (commit `a842432`, two commits after
+`v0.4.0`) is the
 behavior contract: commands, flags, output, exit codes, and error text all match
 upstream, differing only in Crystal idioms and libraries. See
 [Differences from Rodney](#differences-from-rodney) for the short, documented
@@ -785,7 +786,6 @@ text. The documented differences are:
 | Difference | Detail |
 |---|---|
 | Binary name | `webb` instead of `rodney`; usage/error lines and the upload temp prefix use `webb` |
-| `start --show` | Upstream advertises `--show` but rejects it as an unknown flag; Webb accepts it |
 | Short aliases | `axtree`, `axfind`, and `axnode` work as unadvertised aliases; the help text uses the hyphenated names |
 | Upload paths | `webb file` resolves relative paths with `File.expand_path`, so a relative path works from any cwd; Go forwards the argument verbatim |
 | Closed stdout | A broken stdout exits 0 without a stack trace; Go finishes the command and keeps its own status |
@@ -802,7 +802,7 @@ make install        # shards install
 make update         # shards update
 make format         # crystal tool format --check
 make lint           # ameba --fix, then ameba
-make test           # crystal spec (239 examples)
+make test           # crystal spec (245 examples)
 make build          # compile the CLI to bin/webb
 make porting-inventory # Porting ledger (SQLite store + seed/export manifest)
 make porting-audit     # audit ledger against vendor/rodney discovery

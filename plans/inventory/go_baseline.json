@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "baseline": {
-    "source_revision": "9e7ae93900bcb5316d02623706bc8861feec836f",
-    "source_manifest_sha256": "77ad035e5c5f16fa28797e4f27241b8735525c24a71872bf66b8484d8df73531",
+    "source_revision": "a842432246f39775ccb14f0de72565b2c216b5b6",
+    "source_manifest_sha256": "575564f018b6b1e20f38eb77eec8a918195576ac0f8fd554c0653e8cf3ffa1e1",
     "parser_mode": "tree-sitter",
     "parser_version": "15",
     "tool": "porting",
@@ -126,7 +126,7 @@
       },
       "decision": {
         "recorded_status": "ported",
-        "notes": "Matches Go: `--name`/`--role`/`--json`, `unknown flag` usage as `webb ax-find ...`, `No matching nodes` on stderr with exit 1, and `query failed: <cause>` on lookup failure. Covered by spec/cli_spec.cr (name, role, JSON, no match, unknown flag)"
+        "notes": "Matches Go flag.FlagSet parsing (main.go:1537-1567): --name, --role, --json accept single/double dash and = forms; parse error or positional fatal `unknown flag: %s`; `query failed`; `No matching nodes` on stderr with exit 1. Covered by spec/cli_spec.cr AX examples"
       },
       "references": [
         {
@@ -149,7 +149,7 @@
       },
       "decision": {
         "recorded_status": "ported",
-        "notes": "Matches Go: `--json` with any other argument positional, `usage: webb ax-node <selector> [--json]`, and `fatal(getAXNode error)` so a missing selector reports `element not found: <cause>` with exit 2. Covered by spec/cli_spec.cr (detail, JSON, usage, missing element)"
+        "notes": "Matches Go flag parsing (main.go:1570-1600): exact --json is pre-extracted anywhere, remaining args parse through an empty FlagSet with errors ignored, Arg(0) is the selector, no selector fatals usage; getAXNode failures fatal with element not found. Covered by spec/cli_spec.cr AX examples"
       },
       "references": [
         {
@@ -172,7 +172,7 @@
       },
       "decision": {
         "recorded_status": "ported",
-        "notes": "Matches Go: `--depth N` (with `missing value for --depth` and `invalid depth: <cause>`), `--json`, `unknown flag` usage as `webb ax-tree ...`, and `failed to get accessibility tree: <cause>` on query failure. Covered by spec/cli_spec.cr (tree, JSON, invalid depth, unknown flag)"
+        "notes": "Matches Go flag.FlagSet parsing (main.go:1504-1534): --depth (pointer only when the flag is set, including 0) and --json accept single/double dash and = forms; parse errors and positional args fatal `unknown flag: %s` using findUnknownFlag/Arg(0); `failed to get accessibility tree` on query error. Covered by spec/cli_spec.cr AX examples"
       },
       "references": [
         {
@@ -832,7 +832,7 @@
       },
       "decision": {
         "recorded_status": "ported",
-        "notes": "Matches Go: --hard sends CDP Page.reload{ignoreCache:true} and fatals `reload failed: <cause>` (main.go:596-600); the plain branch is page.reload (MustReload), then wait_load and `Reloaded`. Covered by spec/cli_spec.cr (plain reload, and --hard really navigates, clearing a marker set before it); the fatal branch has no upstream test either"
+        "notes": "Matches Go: flag.FlagSet parses --hard (also -hard/--hard=bool) before the first positional and ignores parse errors (main.go:615-633); --hard uses CDP Page.reload{IgnoreCache:true} with `reload failed:` fatal, otherwise MustReload, then MustWaitLoad and `Reloaded`. Covered by spec/cli_spec.cr live reload examples"
       },
       "references": [
         {
@@ -855,7 +855,7 @@
       },
       "decision": {
         "recorded_status": "ported",
-        "notes": "Matches Go: `missing value for <flag>` echoes the flag actually used, `invalid width/height` fatal on bad numerics (64-bit like Go's int), and viewport/screenshot/write failures fatal with Go's messages, the write cause as Go's *PathError text through Webb.go_path_error. Covered by spec/cli_spec.cr (a live screenshot, the flag and dimension errors, and an unwritable path pinned to `open no-such-dir/shot.png: no such file or directory`)"
+        "notes": "Matches Go flag.FlagSet parsing (main.go:1126-1175): --width/-w (default 1280) and --height/-h use Go int syntax and error text, parsing stops at the first positional, -h/--height/--height=value disables fullPage, file is Arg(0) or nextAvailableFile(\"screenshot\", \".png\"), then viewport/screenshot/write fatals. Covered by spec/cli_spec.cr screenshot examples"
       },
       "references": [
         {
@@ -966,8 +966,8 @@
         "name": "cmdStart"
       },
       "decision": {
-        "recorded_status": "intentional_divergence",
-        "notes": "Matches Go end to end: flag validation, single-process launcher flags, live-session close, stale state left in place, `failed to save state`, and the two output lines. Divergence: Crystal accepts the advertised `--show` that upstream rejects (plans/parity.md). Covered by spec/cli_spec.cr start examples"
+        "recorded_status": "ported",
+        "notes": "Matches Go end to end with cmdStart driven by parseStartArgs (main.go:341-379): --show/--insecure/-k via flag.FlagSet (single/double dash, optional =bool), unknown or positional flags fatal with `unknown flag: ...\\nusage: webb start [--show] [--insecure]`, single-process launcher flags, live-session close, stale state left in place, `failed to save state`, and the two output lines. Covered by spec/cli_spec.cr start examples and spec/webb_spec.cr .parse_start_args"
       },
       "references": [
         {
@@ -979,11 +979,6 @@
           "role": "target_symbol",
           "locator": "src/cli.cr::method::CLI.cmd_start",
           "scheme": "symbol"
-        },
-        {
-          "role": "documentation",
-          "locator": "plans/parity/divergences.md",
-          "scheme": "path"
         }
       ]
     },
@@ -1376,6 +1371,29 @@
       ]
     },
     {
+      "id": "main.go::function::findUnknownFlag",
+      "subject": {
+        "kind": "function",
+        "name": "findUnknownFlag"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go's findUnknownFlag helper (main.go:167-181): returns the first hyphen-prefixed arg whose dash-stripped name is not a registered flag, else args[0] or empty; backs the start/ax-tree/ax-find unknown-flag messages. Covered by spec/cli_spec.cr start/AX flag examples and spec/webb_spec.cr .parse_start_args"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/go_flag_set.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/go_flag_set.cr::method::Webb.GoFlagSet.find_unknown_flag",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
       "id": "main.go::function::formatAXNodeDetail",
       "subject": {
         "kind": "function",
@@ -1606,7 +1624,7 @@
       ]
     },
     {
-      "id": "main.go::function::init#occ:v1:51480baf1073339a45003e1473abd5ff3d3924e225b7ea42bd2939fb9b54dae9",
+      "id": "main.go::function::init#occ:v1:5e075be22a5ea3827ad541b98679c06237756d3f92f5c15bc12ccb1dce046526",
       "subject": {
         "kind": "function",
         "name": "init"
@@ -1639,7 +1657,7 @@
       ]
     },
     {
-      "id": "main.go::function::init#occ:v1:78a3001f8944e2c8eca90c7632b9bd45dade36c25ffa4309314e385b779b3bda",
+      "id": "main.go::function::init#occ:v1:67aa9918e32bc66c57c4811218b8296f24c5bfbae998480b5c0d06dac46268ec",
       "subject": {
         "kind": "function",
         "name": "init"
@@ -1792,6 +1810,29 @@
         {
           "role": "target_symbol",
           "locator": "src/webb.cr::method::Webb.parse_assert_args",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::parseStartArgs",
+      "subject": {
+        "kind": "function",
+        "name": "parseStartArgs"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go's parseStartArgs (main.go:341-357): flag.FlagSet over insecure/k aliases and show; returns {ignoreCertErrors, headless, err} with `unknown flag: ...\\nusage: ...` errors and stops at the first positional. Covered by spec/webb_spec.cr .parse_start_args (6 upstream tests)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.parse_start_args",
           "scheme": "symbol"
         }
       ]
@@ -2687,6 +2728,72 @@
       "subject": {
         "kind": "function",
         "name": "TestParseAssertArgs_MessageShort"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestParseStartArgs_InsecureFlag",
+      "subject": {
+        "kind": "function",
+        "name": "TestParseStartArgs_InsecureFlag"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestParseStartArgs_InsecureShortFlag",
+      "subject": {
+        "kind": "function",
+        "name": "TestParseStartArgs_InsecureShortFlag"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestParseStartArgs_NoFlags",
+      "subject": {
+        "kind": "function",
+        "name": "TestParseStartArgs_NoFlags"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestParseStartArgs_ShowAndInsecure",
+      "subject": {
+        "kind": "function",
+        "name": "TestParseStartArgs_ShowAndInsecure"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestParseStartArgs_ShowFlag",
+      "subject": {
+        "kind": "function",
+        "name": "TestParseStartArgs_ShowFlag"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestParseStartArgs_UnknownFlag",
+      "subject": {
+        "kind": "function",
+        "name": "TestParseStartArgs_UnknownFlag"
       },
       "decision": {
         "recorded_status": "missing"
@@ -3851,6 +3958,114 @@
       "decision": {
         "recorded_status": "ported",
         "notes": "Ported from upstream test (example: parse_assert_args message short)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestParseStartArgs_InsecureFlag",
+      "subject": {
+        "kind": "test",
+        "name": "TestParseStartArgs_InsecureFlag"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: parse_start_args parses --insecure)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestParseStartArgs_InsecureShortFlag",
+      "subject": {
+        "kind": "test",
+        "name": "TestParseStartArgs_InsecureShortFlag"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: parse_start_args parses -k)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestParseStartArgs_NoFlags",
+      "subject": {
+        "kind": "test",
+        "name": "TestParseStartArgs_NoFlags"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: parse_start_args parses no flags)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestParseStartArgs_ShowAndInsecure",
+      "subject": {
+        "kind": "test",
+        "name": "TestParseStartArgs_ShowAndInsecure"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: parse_start_args parses --show and --insecure)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestParseStartArgs_ShowFlag",
+      "subject": {
+        "kind": "test",
+        "name": "TestParseStartArgs_ShowFlag"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: parse_start_args parses --show)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestParseStartArgs_UnknownFlag",
+      "subject": {
+        "kind": "test",
+        "name": "TestParseStartArgs_UnknownFlag"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: parse_start_args rejects unknown flags)"
       },
       "references": [
         {

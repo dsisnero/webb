@@ -7,7 +7,7 @@ Run all quality gates. All must pass with zero errors:
 ```bash
 make format            # Crystal formatter check — must not modify any files
 make lint              # Ameba lint — must report "No issues found"
-make test              # Crystal specs — all must pass (239 examples)
+make test              # Crystal specs — all must pass (245 examples)
 make build             # Compile the CLI to bin/webb
 make porting-inventory # Porting ledger read
 make porting-audit     # Porting audit — no stale, missing or invalid rows
@@ -90,9 +90,9 @@ port: <one-line feature name>
 - divergences: <any, linked to plans/parity/divergences.md>
 
 Gates: make format pass; make lint pass; make test N examples, 0 failures;
-make build; porting-inventory/audit/reconcile pass (220 rows, 0 diagnostics).
+make build; porting-inventory/audit/reconcile pass (234 rows, 0 diagnostics).
 
-Upstream: simonw/rodney v0.4.0 (9e7ae93900bcb5316d02623706bc8861feec836f)
+Upstream: simonw/rodney a842432 (two commits after v0.4.0)
 ```
 
 One feature per commit. A commit that closes two checklist items is two commits.

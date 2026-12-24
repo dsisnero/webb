@@ -3,7 +3,7 @@
 ## Running Tests
 
 ```bash
-make test        # Runs crystal spec (239 examples)
+make test        # Runs crystal spec (245 examples)
 crystal spec     # Direct invocation
 ```
 
@@ -22,7 +22,7 @@ instead of downloading a ~130 MB snapshot through rod's launcher.
 
 ## Spec Structure
 
-Browser parity tests live in `spec/webb_spec.cr` (100 examples). CLI process
+Browser parity tests live in `spec/webb_spec.cr` (106 examples). CLI process
 tests live in `spec/cli_spec.cr` (139 examples); the two files share
 `spec/spec_helper.cr`.
 
@@ -77,6 +77,7 @@ run_cli_live("open", CLISpecSupport.harness.fixture_url).stdout.should eq("CLI F
 | Describe | Examples | What's tested |
 |---|---|---|
 | `.extract_scope_args` | 5 | `--local`/`--global` flag parsing |
+| `.parse_start_args` | 6 | Go `flag.FlagSet` semantics for `start` (`--show`, `--insecure`/`-k`, unknown flags) |
 | `.resolve_state_dir` | 5 | State directory resolution logic |
 | `.state_dir` | 2 | Default and `RODNEY_HOME` override |
 | `.detect_proxy` | 8 | Env priority, empty values, missing user/password, portless host, IPv6, malformed |
@@ -137,9 +138,9 @@ that does not match, a wrong rod primitive) and only then change product code.
 
 Test coverage lives in the Porting ledger: the SQLite store `plans/project/`
 (gitignored live ledger) and its committed seed/export
-`plans/inventory/go_baseline.json`. The 63 upstream tests are `test` rows with
+`plans/inventory/go_baseline.json`. The 69 upstream tests are `test` rows with
 a `crystal_refs`-equivalent implementation reference to `spec/webb_spec.cr` and
-the example name in `notes`; the 63 `main_test.go::function::Test*` rows that
+the example name in `notes`; the 69 `main_test.go::function::Test*` rows that
 the Porting CLI also discovers are outside the legacy curated scope and remain
 `missing` (see
 [plans/parity/baseline-and-tooling.md](../plans/parity/baseline-and-tooling.md)).
@@ -152,7 +153,7 @@ the Porting CLI also discovers are outside the legacy curated scope and remain
 - **`notes`**: Evidence and any divergence
 
 The baseline header records the pinned upstream revision
-(`vendor/rodney` `9e7ae93`) and parser mode. The ledger is a current-state
+(`vendor/rodney` `a842432`) and parser mode. The ledger is a current-state
 artifact: migrate it with the Porting skill's reviewed workflow when the pin
 moves, never append across versions.
 

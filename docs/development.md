@@ -7,7 +7,7 @@ make install        # shards install
 make update         # shards update
 make format            # Check formatting (crystal tool format --check)
 make lint              # Lint and auto-fix (ameba --fix, then ameba)
-make test              # Run specs (crystal spec, 239 examples)
+make test              # Run specs (crystal spec, 245 examples)
 make build             # Compile the CLI to bin/webb
 make porting-inventory # Read the Porting SQLite ledger
 make porting-audit     # Audit ledger vs vendor/rodney discovery (tests included)
@@ -89,7 +89,7 @@ export PORTING_BIN="$(sh "$SKILL_DIR/scripts/resolve.sh")"
 rules (`match_owner: true`, `match_inherited: true`).
 
 ```bash
-make porting-inventory # read the store (220 rows)
+make porting-inventory # read the store (234 rows)
 make porting-audit     # audit --include-tests against discovery
 make porting-reconcile # reconcile --typed --include-tests --target-include src
 make porting-export    # write plans/inventory/go_baseline.json from the store
@@ -105,9 +105,10 @@ The legacy TSV workflow (three TSV manifests, `.metadata.json` sidecars, and
 ## Source of Truth
 
 `vendor/rodney/` is a git submodule pointing to
-`https://github.com/simonw/rodney` (release `v0.4.0`, commit `9e7ae93`). The Go
-code in `vendor/rodney/main.go` defines the behavior contract. Crystal code must
-produce the same outputs for the same inputs. The only allowed differences are:
+`https://github.com/simonw/rodney` (commit `a842432`, two commits after
+`v0.4.0`). The Go code in `vendor/rodney/main.go` defines the behavior contract.
+Crystal code must produce the same outputs for the same inputs. The only
+allowed differences are:
 
 - Crystal language idioms (method naming, type system, error handling)
 - The documented divergences in
@@ -116,13 +117,14 @@ produce the same outputs for the same inputs. The only allowed differences are:
   - `File.expand_path` for `webb file` upload paths (relative paths work)
   - a closed stdout exits 0 instead of finishing the command
   - the detached `_proxy` helper runs without `Setsid`
-  - `--show` is accepted, `axtree`/`axfind`/`axnode` aliases exist
+  - `axtree`/`axfind`/`axnode` aliases exist
 
-The Porting ledger records **220 rows**: 145 `ported` (82 declarations and all
-63 upstream tests), 2 `intentional_divergence`, and 73 `missing` (test-file
-helpers and notes examples newly discovered outside the legacy scope). All 146
-legacy curated decisions transferred strictly (147 reviewed rows after splitting
-the combined `init` row); see
+The Porting ledger records **234 rows**: 154 `ported` (85 declarations and all
+69 upstream tests), 1 `intentional_divergence` (`setSysProcAttr`), and 79
+`missing` (test-file helpers/notes examples newly discovered outside the legacy
+scope, plus the six new `TestParseStartArgs_*` function rows). All 146 legacy
+curated decisions transferred strictly; the `a842432` baseline refresh and
+reviewed promotion are documented in
 [plans/parity/baseline-and-tooling.md](../plans/parity/baseline-and-tooling.md).
 
 ## Dir Layout
@@ -132,8 +134,9 @@ the combined `init` row); see
 | `src/main.cr` | Entry point (SIGPIPE-tolerant `CLI.run` wrapper) |
 | `src/webb.cr` | Core module: state, asserts, accessibility, downloads, proxy, OS errors |
 | `src/cli.cr` | CLI command implementations |
+| `src/go_flag_set.cr` | Go `flag.FlagSet` semantics used by the command parsers |
 | `src/test.cr` | Scratch entry that prints the `rod` shard version |
-| `spec/webb_spec.cr` | Module specs: state, scope, caching, AX, asserts, downloads, uploads (100 examples) |
+| `spec/webb_spec.cr` | Module specs: state, scope, caching, AX, asserts, downloads, uploads (106 examples) |
 | `spec/cli_spec.cr` | CLI specs: process contract, `_proxy`, `start`, live browser (139 examples) |
 | `spec/spec_helper.cr` | Test helper |
 | `vendor/rodney/` | Go source of truth (git submodule) |

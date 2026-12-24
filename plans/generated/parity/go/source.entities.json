@@ -130,6 +130,14 @@
       "signature": "(string format, interface{} args)"
     },
     {
+      "id": "main.go::function::findUnknownFlag",
+      "name": "findUnknownFlag",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "findUnknownFlag",
+      "signature": "([]string args, *flag.FlagSet fs) -> string"
+    },
+    {
       "id": "main.go::function::main",
       "name": "main",
       "kind": "function",
@@ -138,7 +146,7 @@
       "signature": "()"
     },
     {
-      "id": "main.go::function::init#occ:v1:78a3001f8944e2c8eca90c7632b9bd45dade36c25ffa4309314e385b779b3bda",
+      "id": "main.go::function::init#occ:v1:67aa9918e32bc66c57c4811218b8296f24c5bfbae998480b5c0d06dac46268ec",
       "name": "init",
       "kind": "function",
       "file": "main.go",
@@ -152,6 +160,14 @@
       "file": "main.go",
       "qualified_name": "withPage",
       "signature": "() -> (*State, *rod.Browser, *rod.Page)"
+    },
+    {
+      "id": "main.go::function::parseStartArgs",
+      "name": "parseStartArgs",
+      "kind": "function",
+      "file": "main.go",
+      "qualified_name": "parseStartArgs",
+      "signature": "([]string args) -> (ignoreCertErrors bool, headless bool, err error)"
     },
     {
       "id": "main.go::function::cmdStart",
@@ -522,7 +538,7 @@
       "signature": "([]string args)"
     },
     {
-      "id": "main.go::function::init#occ:v1:51480baf1073339a45003e1473abd5ff3d3924e225b7ea42bd2939fb9b54dae9",
+      "id": "main.go::function::init#occ:v1:5e075be22a5ea3827ad541b98679c06237756d3f92f5c15bc12ccb1dce046526",
       "name": "init",
       "kind": "function",
       "file": "main.go",
@@ -1218,6 +1234,54 @@
       "signature": "(*testing.T t)"
     },
     {
+      "id": "main_test.go::function::TestParseStartArgs_NoFlags",
+      "name": "TestParseStartArgs_NoFlags",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestParseStartArgs_NoFlags",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestParseStartArgs_ShowFlag",
+      "name": "TestParseStartArgs_ShowFlag",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestParseStartArgs_ShowFlag",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestParseStartArgs_InsecureFlag",
+      "name": "TestParseStartArgs_InsecureFlag",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestParseStartArgs_InsecureFlag",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestParseStartArgs_InsecureShortFlag",
+      "name": "TestParseStartArgs_InsecureShortFlag",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestParseStartArgs_InsecureShortFlag",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestParseStartArgs_ShowAndInsecure",
+      "name": "TestParseStartArgs_ShowAndInsecure",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestParseStartArgs_ShowAndInsecure",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "main_test.go::function::TestParseStartArgs_UnknownFlag",
+      "name": "TestParseStartArgs_UnknownFlag",
+      "kind": "function",
+      "file": "main_test.go",
+      "qualified_name": "TestParseStartArgs_UnknownFlag",
+      "signature": "(*testing.T t)"
+    },
+    {
       "id": "main_test.go::function::TestInsecureFlag_WithSelfSignedCert",
       "name": "TestInsecureFlag_WithSelfSignedCert",
       "kind": "function",
@@ -1703,6 +1767,54 @@
       "kind": "test",
       "file": "main_test.go",
       "qualified_name": "TestParseAssertArgs_MessageShort",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestParseStartArgs_InsecureFlag",
+      "name": "TestParseStartArgs_InsecureFlag",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestParseStartArgs_InsecureFlag",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestParseStartArgs_InsecureShortFlag",
+      "name": "TestParseStartArgs_InsecureShortFlag",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestParseStartArgs_InsecureShortFlag",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestParseStartArgs_NoFlags",
+      "name": "TestParseStartArgs_NoFlags",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestParseStartArgs_NoFlags",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestParseStartArgs_ShowAndInsecure",
+      "name": "TestParseStartArgs_ShowAndInsecure",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestParseStartArgs_ShowAndInsecure",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestParseStartArgs_ShowFlag",
+      "name": "TestParseStartArgs_ShowFlag",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestParseStartArgs_ShowFlag",
+      "signature": null
+    },
+    {
+      "id": "main_test.go::test::TestParseStartArgs_UnknownFlag",
+      "name": "TestParseStartArgs_UnknownFlag",
+      "kind": "test",
+      "file": "main_test.go",
+      "qualified_name": "TestParseStartArgs_UnknownFlag",
       "signature": null
     },
     {

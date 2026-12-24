@@ -1,0 +1,4184 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "source_revision": "a842432246f39775ccb14f0de72565b2c216b5b6",
+    "source_manifest_sha256": "575564f018b6b1e20f38eb77eec8a918195576ac0f8fd554c0653e8cf3ffa1e1",
+    "parser_mode": "tree-sitter",
+    "parser_version": "15",
+    "tool": "porting",
+    "tool_version": "1"
+  },
+  "scope": {
+    "include_paths": [
+      "."
+    ],
+    "exclude_patterns": []
+  },
+  "kinds": [
+    "constant",
+    "constructor",
+    "function",
+    "interface",
+    "macro",
+    "method",
+    "namespace",
+    "test",
+    "type"
+  ],
+  "rows": [
+    {
+      "id": "main.go::constant::scopeAuto",
+      "subject": {
+        "kind": "constant",
+        "name": "scopeAuto"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "scope mode enum member (order matches Go iota)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::enum::ScopeMode",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::constant::scopeGlobal",
+      "subject": {
+        "kind": "constant",
+        "name": "scopeGlobal"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "scope mode enum member (order matches Go iota)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::enum::ScopeMode",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::constant::scopeLocal",
+      "subject": {
+        "kind": "constant",
+        "name": "scopeLocal"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "scope mode enum member (order matches Go iota)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::enum::ScopeMode",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::axValueStr",
+      "subject": {
+        "kind": "function",
+        "name": "axValueStr"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: nil is empty, a JSON string is unquoted, and other JSON passes through as raw text. Covered by spec/webb_spec.cr (string, number, boolean, object, nil)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.ax_value_str",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdAXFind",
+      "subject": {
+        "kind": "function",
+        "name": "cmdAXFind"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: `--name`/`--role`/`--json`, `unknown flag` usage as `webb ax-find ...`, `No matching nodes` on stderr with exit 1, and `query failed: <cause>` on lookup failure. Covered by spec/cli_spec.cr (name, role, JSON, no match, unknown flag)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_ax_find",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdAXNode",
+      "subject": {
+        "kind": "function",
+        "name": "cmdAXNode"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: `--json` with any other argument positional, `usage: webb ax-node <selector> [--json]`, and `fatal(getAXNode error)` so a missing selector reports `element not found: <cause>` with exit 2. Covered by spec/cli_spec.cr (detail, JSON, usage, missing element)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_ax_node",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdAXTree",
+      "subject": {
+        "kind": "function",
+        "name": "cmdAXTree"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: `--depth N` (with `missing value for --depth` and `invalid depth: <cause>`), `--json`, `unknown flag` usage as `webb ax-tree ...`, and `failed to get accessibility tree: <cause>` on query failure. Covered by spec/cli_spec.cr (tree, JSON, invalid depth, unknown flag)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_ax_tree",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdAssert",
+      "subject": {
+        "kind": "function",
+        "name": "cmdAssert"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: truthy and equality modes, `pass`/exit 0, `fail: got %q, expected %q`/exit 1, `--message`/`-m` wrapping, null/false/0/empty-string failures, usage fatal, and `JS error: <cause>` on eval errors. The dead `browser.close` in its ensure is gone (Go's withPage never closes; Crystal's exit skips ensure). Covered by spec/cli_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_assert",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdAttr",
+      "subject": {
+        "kind": "function",
+        "name": "cmdAttr"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: usage fatal, any element-lookup error becomes `element not found: <cause>` (exit 2), a nil attribute becomes `attribute %q not found`, and a present attribute prints its value. Covered by spec/cli_spec.cr (success, missing element via ROD_TIMEOUT, missing attribute)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_attr",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdBack",
+      "subject": {
+        "kind": "function",
+        "name": "cmdBack"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: MustNavigateBack + MustWaitLoad through navigate_back/wait_load, and the resulting URL prints only when Info succeeds (main.go:571-579), so an info failure is silent + exit 0 instead of an unhandled exception. Covered by spec/cli_spec.cr (back from /second prints the root URL); the nil branch rides on .page_info?'s unit examples"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_back",
+          "scheme": "symbol"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.page_info?",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdClear",
+      "subject": {
+        "kind": "function",
+        "name": "cmdClear"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: usage fatal, `element not found: <cause>` for a failed lookup (main.go:784-787), then MustSelectAllText().MustInput(\"\") and `Cleared`. Covered by spec/cli_spec.cr (a cleared field reads back empty, the usage line, and the missing selector exiting 2); the emptying only works with rod 35d540d, where select_all_text selects the field"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_clear",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdClearCache",
+      "subject": {
+        "kind": "function",
+        "name": "cmdClearCache"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: Network.clearBrowserCache through Cdp::Network::ClearBrowserCache, fatals `clear cache failed: <cause>` (main.go:613-615), then prints `Browser cache cleared`. Covered by spec/cli_spec.cr (a live clear leaves the page usable); the fatal branch is not CLI-reachable and upstream has no test for it either"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_clear_cache",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdClick",
+      "subject": {
+        "kind": "function",
+        "name": "cmdClick"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: usage fatal, `element not found: <cause>` for a failed lookup (main.go:759-762), `click failed: <cause>` for a failed click (main.go:763-765), then the 100ms handler pause and `Clicked`. Covered by spec/cli_spec.cr (#topic click, the usage line, and a missing selector exiting 2 with Go's message)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_click",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdClosePage",
+      "subject": {
+        "kind": "function",
+        "name": "cmdClosePage"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: `%v` connect fatal, `failed to list pages: <cause>`, `cannot close the last page` before the index parse, `invalid index: <cause>`, `page index %d out of range` (no range suffix), the len-2-then-0 active clamp, and an ignored saveState error (main.go:1334). A MustClose failure escapes like every other Go Must*. Covered by spec/cli_spec.cr (last page, last-page-before-parse, closing page 0 of two with the saved active index, out of range, non-numeric index, unreachable browser)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_close_page",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdConnect",
+      "subject": {
+        "kind": "function",
+        "name": "cmdConnect"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Mirrors Go: net.SplitHostPort-style validation (bracketed IPv6 accepted, extra colons and non-numeric ports rejected), /json/version fetch, connect check, and save errors all fatal with Go's messages. Covered by spec/cli_spec.cr including a live connect"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_connect",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdCount",
+      "subject": {
+        "kind": "function",
+        "name": "cmdCount"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: prints the match count (0 for a missing selector, exit 0) and fatals `query failed: <cause>` for a broken selector. Covered by spec/cli_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_count",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdDownload",
+      "subject": {
+        "kind": "function",
+        "name": "cmdDownload"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: usage fatal, `element not found: <cause>` for a failed lookup (main.go:853-856), href before src with `element has no href or src attribute`, `failed to decode data URL: <cause>` on the data-URL branch (main.go:862-866), `download failed: <cause>` around the page-context fetch (main.go:880-883), `failed to decode response: <cause>` on the base64 payload (main.go:884-887), raw bytes to stdout for `-`, `infer_download_filename` when no file is given, and `failed to write file: <cause>` before `Saved <file> (<n> bytes)` (main.go:896-899), with the write cause as Go's *PathError text through Webb.go_path_error. Covered by spec/cli_spec.cr (stdout `-`, inferred testfile.txt with its 11 bytes, usage, missing selector via ROD_TIMEOUT, element without href/src, a 404 fetch, and an unwritable path pinned to `open no-such-dir/out.txt: no such file or directory`); retrieval parity lives in spec/webb_spec.cr `.download browser parity`"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_download",
+          "scheme": "symbol"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.decode_data_url",
+          "scheme": "symbol"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.infer_download_filename",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdExists",
+      "subject": {
+        "kind": "function",
+        "name": "cmdExists"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: `true`+exit 0 / `false`+exit 1 for found and missing selectors (no wait, like go-rod's Has with NotFoundSleeper), and a broken selector fatals `query failed: <cause>` (exit 2). Covered by spec/cli_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_exists",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdFile",
+      "subject": {
+        "kind": "function",
+        "name": "cmdFile"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: usage fatal, `element not found: <cause>` for a failed lookup (main.go:800-803), the `-` branch draining stdin into a prefixed temp file with `failed to read stdin:` / `failed to create temp file:` / `failed to write temp file:` fatals (main.go:805-818), the stat branch printing the *PathError text `stat <path>: no such file or directory` through Webb.go_path_error (main.go:819-825), `failed to set file: <cause>` (main.go:827-829), and `Set file: <arg>` echoing the argument even for `-`. Covered by spec/cli_spec.cr (relative-path upload read back from the page change handler, stdin bytes through the temp file, usage, missing selector via ROD_TIMEOUT, and Go's exact stat message) plus Webb.go_path_error unit examples; the read/create/write temp-file fatals need an injected IO failure and stay structural. Divergence: the path reaches Chrome through File.expand_path so relative paths work (plans/parity.md)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_file",
+          "scheme": "symbol"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.upload_temp_file",
+          "scheme": "symbol"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.go_path_error",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdFocus",
+      "subject": {
+        "kind": "function",
+        "name": "cmdFocus"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: usage fatal, `element not found: <cause>` for a failed lookup (main.go:1039-1042), then MustFocus() through el.focus (a panic on failure, as upstream) and `Focused`. Covered by spec/cli_spec.cr (#search-form input focus, the usage line, and a missing selector exiting 2 with Go's message)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_focus",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdForward",
+      "subject": {
+        "kind": "function",
+        "name": "cmdForward"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: MustNavigateForward + MustWaitLoad through navigate_forward/wait_load, and the resulting URL prints only when Info succeeds (main.go:581-589), so an info failure is silent + exit 0 instead of an unhandled exception. Covered by spec/cli_spec.cr (back from /second then forward prints it again); the nil branch rides on .page_info?'s unit examples"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_forward",
+          "scheme": "symbol"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.page_info?",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdHTML",
+      "subject": {
+        "kind": "function",
+        "name": "cmdHTML"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: without a selector it prints document.documentElement.outerHTML; with one it fatals `element not found: <cause>` (main.go:641-644) then `failed to get HTML: <cause>` (main.go:645-648). Covered by spec/cli_spec.cr (document HTML, element outerHTML, and a missing selector exiting 2 with Go's message rather than an unhandled exception)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_html",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdHover",
+      "subject": {
+        "kind": "function",
+        "name": "cmdHover"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: usage fatal, `element not found: <cause>` for a failed lookup (main.go:1026-1029), then MustHover() through el.hover (a panic on failure, as upstream) and `Hovered`. Covered by spec/cli_spec.cr (#topic hover, the usage line, and a missing selector exiting 2 with Go's message)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_hover",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdInput",
+      "subject": {
+        "kind": "function",
+        "name": "cmdInput"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: usage fatal, `element not found: <cause>` for a failed lookup (main.go:776-779), then MustSelectAllText().MustInput() through select_all_text + input, and `Typed: <text>` from the joined arguments. Covered by spec/cli_spec.cr (the typed line, the usage line, the missing selector exiting 2, and the field reading back the typed value after rod 35d540d)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_input",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdInternalProxy",
+      "subject": {
+        "kind": "function",
+        "name": "cmdInternalProxy"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Serves raw TCP on 127.0.0.1:<port> and dispatches CONNECT/plain requests like Go's handler (main.go:1909). Fatal listen error uses Go's `proxy listen failed: ...`. Covered by spec/cli_spec.cr `CLI auth proxy`"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_internal_proxy",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdJS",
+      "subject": {
+        "kind": "function",
+        "name": "cmdJS"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: the expression is wrapped as `() => { return (expr); }`, a failed evaluation fatals `JS error: <cause>` (main.go:722-728), and the value prints by JSON type through Webb.format_js_result. Covered by spec/cli_spec.cr (number, string, null, boolean and pretty object output, plus a throwing expression exiting 2 with Go's prefix instead of an unhandled exception)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_js",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdNewPage",
+      "subject": {
+        "kind": "function",
+        "name": "cmdNewPage"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: same URL handling (`http://` for a schemeless host, `about:blank` when empty, wait_load only for a real URL), index lookup by target id with the Pages() error ignored like `pages, _ :=`, `%v` connect fatal, `failed to save state: <cause>`, and the `Opened [%d] %s` line only when Info succeeds. MustPage/MustWaitLoad failures escape as exceptions like every Go Must*. Covered by spec/cli_spec.cr (blank page, schemeless URL, new page becomes active, unreachable browser)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_new_page",
+          "scheme": "symbol"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.page_info?",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdOpen",
+      "subject": {
+        "kind": "function",
+        "name": "cmdOpen"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go (main.go:536-568): usage fatal, `%v` state/connect fatals, creates a page at the URL when none are open (active_page 0, saveState's error ignored like `saveState(s)`), otherwise getActivePage then `navigation failed: <cause>`, MustWaitLoad, and the title only when Info() succeeds. The ignored error paths are structural and match upstream on purpose: a Pages() failure is treated as zero pages (Go's `pages, _ :=`), and a save_state failure is discarded here as upstream does. Both reachable branches (new page, navigate active page) covered by spec/cli_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_open",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdPDF",
+      "subject": {
+        "kind": "function",
+        "name": "cmdPDF"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: optional file defaulting to `page.pdf`, `failed to generate PDF: <cause>` around PrintToPDF (main.go:691-695), a drain loop that breaks on any read error and keeps the partial buffer (main.go:696-705), and `failed to write PDF: <cause>` around the write before `Saved <file> (<n> bytes)` (main.go:706-708). The write cause is Go's *PathError text through Webb.go_path_error (`open <path>: no such file or directory`). Covered by spec/cli_spec.cr (a live PDF whose size line matches File.size and whose first bytes are %PDF, plus an unwritable path exiting 2 with Go's exact message)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_pdf",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdPage",
+      "subject": {
+        "kind": "function",
+        "name": "cmdPage"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: parses the index before loading state and fatals `invalid index: <cause>`, keeps `page index %d out of range (0-%d)`, fatals per step (`%v` for state/connect, `failed to list pages: <cause>`, `failed to save state: <cause>`), and prints the switch line only when Info succeeds. Covered by spec/cli_spec.cr (non-numeric index before any session, usage, out of range, switching 0 then 1 with the saved active page, and an unreachable browser)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_page",
+          "scheme": "symbol"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.page_info?",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdPages",
+      "subject": {
+        "kind": "function",
+        "name": "cmdPages"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: `*` marks the active page, inactive lines keep Go's marker-plus-space prefix, a page whose Info fails prints `(unknown)` instead of aborting, the listing failure fatals `failed to list pages: <cause>`, and state/connect failures fatal with their own cause (the connect wrapper belongs to connectBrowser's row). Covered by spec/cli_spec.cr (missing/corrupt state, stale connect, one page, active marker across two pages) and spec/webb_spec.cr (.format_page_list and .page_info? with stub pages)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_pages",
+          "scheme": "symbol"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.format_page_list",
+          "scheme": "symbol"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.page_info?",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdReload",
+      "subject": {
+        "kind": "function",
+        "name": "cmdReload"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: --hard sends CDP Page.reload{ignoreCache:true} and fatals `reload failed: <cause>` (main.go:596-600); the plain branch is page.reload (MustReload), then wait_load and `Reloaded`. Covered by spec/cli_spec.cr (plain reload, and --hard really navigates, clearing a marker set before it); the fatal branch has no upstream test either"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_reload",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdScreenshot",
+      "subject": {
+        "kind": "function",
+        "name": "cmdScreenshot"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: `missing value for <flag>` echoes the flag actually used, `invalid width/height` fatal on bad numerics (64-bit like Go's int), and viewport/screenshot/write failures fatal with Go's messages, the write cause as Go's *PathError text through Webb.go_path_error. Covered by spec/cli_spec.cr (a live screenshot, the flag and dimension errors, and an unwritable path pinned to `open no-such-dir/shot.png: no such file or directory`)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_screenshot",
+          "scheme": "symbol"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.go_path_error",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdScreenshotEl",
+      "subject": {
+        "kind": "function",
+        "name": "cmdScreenshotEl"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: usage fatal, optional file defaulting to `element.png`, `element not found: <cause>` for a failed lookup (main.go:1181-1184), `screenshot failed: <cause>` around the capture (main.go:1185-1188, structural: needs a CDP failure), `failed to write screenshot: <cause>` with Go's *PathError text through Webb.go_path_error (main.go:1189-1191), and `Saved <file> (<n> bytes)`. Covered by spec/cli_spec.cr (a live PNG whose size line matches File.size and whose first bytes are the PNG magic, the usage line, a missing selector via ROD_TIMEOUT, and an unwritable path pinned to `open no-such-dir/element.png: no such file or directory`)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_screenshot_el",
+          "scheme": "symbol"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.go_path_error",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdSelect",
+      "subject": {
+        "kind": "function",
+        "name": "cmdSelect"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: selector and value are quoted as JS literals (Go %q, Crystal to_json), `select failed: ...` covers eval errors, and the returned value prints without JSON quoting. Covered for quoted values and missing selectors by spec/cli_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_select",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdSleep",
+      "subject": {
+        "kind": "function",
+        "name": "cmdSleep"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: non-numeric seconds fatal with `invalid seconds: ...` and exit 2, and a negative duration sleeps for no time. Covered by spec/cli_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_sleep",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdStart",
+      "subject": {
+        "kind": "function",
+        "name": "cmdStart"
+      },
+      "decision": {
+        "recorded_status": "intentional_divergence",
+        "notes": "Matches Go end to end: flag validation, single-process launcher flags, live-session close, stale state left in place, `failed to save state`, and the two output lines. Divergence: Crystal accepts the advertised `--show` that upstream rejects (plans/parity.md). Covered by spec/cli_spec.cr start examples"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_start",
+          "scheme": "symbol"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/divergences.md",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdStatus",
+      "subject": {
+        "kind": "function",
+        "name": "cmdStatus"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: any loadState error (missing or corrupt) prints `No active browser session` and exits 0 via Webb.load_state?, an unreachable browser prints `Browser not responding (PID N, state may be stale)` and exits 0, a listing failure degrades to Pages: 0, and the running session echoes the saved PID/URL, page count, active page, and `Current: <title> - <url>`. All four paths covered by spec/cli_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_status",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdStop",
+      "subject": {
+        "kind": "function",
+        "name": "cmdStop"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: no-session fatal from loadState, closes only a browser we launched (chrome_pid > 0), TERMs the PID when it cannot connect, TERMs the proxy helper, removes state, and always prints `Chrome stopped`. Covered for external, stale, and owned sessions by spec/cli_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_stop",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdSubmit",
+      "subject": {
+        "kind": "function",
+        "name": "cmdSubmit"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: the element check fatals with `form not found: ...` and the selector is quoted as a JS literal. An eval failure surfaces as an unhandled exception, the same treatment every Go Must* call gets in this port"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_submit",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdText",
+      "subject": {
+        "kind": "function",
+        "name": "cmdText"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: usage fatal without a selector, `element not found: <cause>` for a failed lookup (main.go:662-665), then `failed to get text: <cause>` for a failed read (main.go:666-669). Covered by spec/cli_spec.cr (text of #topic, the usage line, and a missing selector exiting 2 with Go's message instead of an unhandled exception)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_text",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdTitle",
+      "subject": {
+        "kind": "function",
+        "name": "cmdTitle"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: prints the active page title, and a page Info failure becomes `failed to get page info: <cause>` on stderr with exit 2 through Webb.page_info instead of an unhandled exception. Covered by spec/webb_spec.cr (.page_info live title and a Rod::Page stub whose info raises) and spec/cli_spec.cr (live title)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_title",
+          "scheme": "symbol"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.page_info",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdURL",
+      "subject": {
+        "kind": "function",
+        "name": "cmdURL"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: prints the active page URL, and a page Info failure becomes `failed to get page info: <cause>` on stderr with exit 2 through Webb.page_info instead of an unhandled exception. Covered by spec/webb_spec.cr (.page_info live title and a Rod::Page stub whose info raises) and spec/cli_spec.cr (live URL)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_url",
+          "scheme": "symbol"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.page_info",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdVisible",
+      "subject": {
+        "kind": "function",
+        "name": "cmdVisible"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: uses page.element like Go's Element, then prints `true`+exit 0 or `false`+exit 1; every lookup or visibility error becomes `false`+exit 1 rather than a fatal (main.go:808-830). Covered by spec/cli_spec.cr with a visible, a hidden, a missing, and a broken selector"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_visible",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdWait",
+      "subject": {
+        "kind": "function",
+        "name": "cmdWait"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: usage fatal, `element not found: <cause>` for a failed lookup (main.go:1052-1055), then MustWaitVisible() through el.wait_visible (a panic on failure, as upstream) and `Element visible`. Covered by spec/cli_spec.cr (a /late-page element that is hidden for 2s: `visible` reads false first, `wait` blocks and prints the line, then `visible` reads true; the usage line; and a missing selector exiting 2 with Go's message)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_wait",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdWaitIdle",
+      "subject": {
+        "kind": "function",
+        "name": "cmdWaitIdle"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: no argument check (extra words are ignored), MustWaitIdle() through page.wait_idle(1.minute) — Go's WaitIdle(time.Minute), i.e. a window.requestIdleCallback promise with a one-minute timeout, not WaitRequestIdle — then `Network idle`; a failure escapes as an exception like every Go Must*. Covered by spec/cli_spec.cr (on /slow-page, whose requests stay in flight ~4s, the command returns in under 2s, proving it does not wait for the network, and an extra argument still exits 0 with the same line). The previous wait_request_idle(500ms) port blocked for the whole network burst (10.9s in the red run)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_wait_idle",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdWaitLoad",
+      "subject": {
+        "kind": "function",
+        "name": "cmdWaitLoad"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: no argument check (extra words are ignored), MustWaitLoad() through page.wait_load (a panic on failure, as upstream), then `Page loaded`. Covered by spec/cli_spec.cr (the line at exit 0, and an extra argument still exiting 0 with the same line)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_wait_load",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::cmdWaitStable",
+      "subject": {
+        "kind": "function",
+        "name": "cmdWaitStable"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Calls page.wait_stable(1.second) like MustWaitStable() = WaitStable(time.Second); spec/cli_spec.cr asserts `DOM stable`, exit 0, a >=900ms floor, and a >=3.5s wait on a page polling a 2s route, so the request-idle branch is covered"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.cmd_wait_stable",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::connectBrowser",
+      "subject": {
+        "kind": "function",
+        "name": "connectBrowser"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go (main.go:132-138): a ControlURL browser whose Connect failure is wrapped as `failed to connect to browser (is it still running?): <cause>`, which every caller that fatals `%v` prints verbatim. Covered by spec/webb_spec.cr .connect_browser (a stale debug URL raises the wrapper) and the CLI stale-session examples for pages/page/newpage/closepage, which now assert the wrapper text plus the underlying `Error connecting to` cause"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.connect_browser",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::decodeDataURL",
+      "subject": {
+        "kind": "function",
+        "name": "decodeDataURL"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Mapped to Crystal helper with matching upstream behavior covered in spec/webb_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.decode_data_url",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::detectProxy",
+      "subject": {
+        "kind": "function",
+        "name": "detectProxy"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go (main.go:1841-1866): reads HTTPS_PROXY, https_proxy, HTTP_PROXY, http_proxy in order and skips empty values (the old port took an empty HTTPS_PROXY and returned false), requires a non-empty user, keeps an empty password, strips IPv6 brackets like url.URL.Hostname, always renders `<host>:<port>` (a portless URL keeps Go's trailing colon), and returns false for a malformed URL or a missing host. Covered by spec/webb_spec.cr .detect_proxy (8 examples: no proxy, priority, empty-value fallthrough, missing/empty user, empty password, portless host, IPv6, malformed)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.detect_proxy",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::extractScopeArgs",
+      "subject": {
+        "kind": "function",
+        "name": "extractScopeArgs"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Mapped to Crystal helper with matching upstream behavior covered in spec/webb_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.extract_scope_args",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::fatal",
+      "subject": {
+        "kind": "function",
+        "name": "fatal"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Source review confirms stderr prefix and exit status 2"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.fatal",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::findUnknownFlag",
+      "subject": {
+        "kind": "function",
+        "name": "findUnknownFlag"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main.go::function::formatAXNodeDetail",
+      "subject": {
+        "kind": "function",
+        "name": "formatAXNodeDetail"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go (main.go:1808-1826): `role: <role>` always, then name, description, and value lines only when non-empty, then every property as `name: value` (empty values included). Covered by spec/webb_spec.cr .format_ax_node_detail (all fields present, then role-only) and indirectly by the axnode command examples"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.format_ax_node_detail",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::formatAXNodeDetailJSON",
+      "subject": {
+        "kind": "function",
+        "name": "formatAXNodeDetailJSON"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Mapped to Crystal helper with matching upstream behavior covered in spec/webb_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.format_ax_node_detail_json",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::formatAXNodeList",
+      "subject": {
+        "kind": "function",
+        "name": "formatAXNodeList"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go (main.go:1786-1806): `[role]`, ` %q` name only when present, ` backendNodeId=<n>` only when non-zero (the old port printed a zero id), and the format_properties summary in parentheses. Covered by spec/webb_spec.cr .format_ax_node_list (full line, zero backendNodeId, empty list) and the axfind command examples"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.format_ax_node_list",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::formatAXTree",
+      "subject": {
+        "kind": "function",
+        "name": "formatAXTree"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Mapped to Crystal helper with matching upstream behavior covered in spec/webb_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.format_ax_tree",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::formatAXTreeJSON",
+      "subject": {
+        "kind": "function",
+        "name": "formatAXTreeJSON"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Mapped to Crystal helper with matching upstream behavior covered in spec/webb_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.format_ax_tree_json",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::formatAssertFail",
+      "subject": {
+        "kind": "function",
+        "name": "formatAssertFail"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Mapped to Crystal helper with matching upstream behavior covered in spec/webb_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.format_assert_fail",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::formatProperties",
+      "subject": {
+        "kind": "function",
+        "name": "formatProperties"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go (main.go:1749-1775): nil/empty renders \"\", boolean-ish names only when \"true\", `level=<v>` unconditionally, the value-name list only when the value is non-empty, unknown names dropped, and `, ` joining. Covered by spec/webb_spec.cr .format_properties (empty inputs, every case arm) and the axnode/axfind examples"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.format_properties",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::getAXNode",
+      "subject": {
+        "kind": "function",
+        "name": "getAXNode"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Mapped to Crystal helper with matching upstream behavior covered in spec/webb_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.get_ax_node",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::getActivePage",
+      "subject": {
+        "kind": "function",
+        "name": "getActivePage"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: `no pages open` (exit 2) on an empty browser, `failed to list pages` wrapping, and an out-of-range index clamped to 0. Covered by spec/cli_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.get_active_page",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::inferDownloadFilename",
+      "subject": {
+        "kind": "function",
+        "name": "inferDownloadFilename"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Mapped to Crystal helper with matching upstream behavior covered in spec/webb_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.infer_download_filename",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::init#occ:v1:5e075be22a5ea3827ad541b98679c06237756d3f92f5c15bc12ccb1dce046526",
+      "subject": {
+        "kind": "function",
+        "name": "init"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main.go::function::init#occ:v1:67aa9918e32bc66c57c4811218b8296f24c5bfbae998480b5c0d06dac46268ec",
+      "subject": {
+        "kind": "function",
+        "name": "init"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main.go::function::loadState",
+      "subject": {
+        "kind": "function",
+        "name": "loadState"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go's two statuses: a read failure becomes `no browser session (run 'webb start' first)` and a decode failure `corrupt state file: <cause>` (main.go:107-115), while Webb.load_state? is the error-return shape cmd_start/cmd_status use (nil for either). Covered by spec/webb_spec.cr .load_state? (missing, corrupt, valid round-trip) and the CLI pages examples for a missing and a corrupt state files a post-existence read failure as corrupt state, where Go reports no session"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.load_state",
+          "scheme": "symbol"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.load_state?",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::main",
+      "subject": {
+        "kind": "function",
+        "name": "main"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Process contract covered by spec/cli_spec.cr: usage exit 2, help exit 0, --version exit 0, unknown command exit 2, scope-only usage exit 1"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/main.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.run",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::mimeToExt",
+      "subject": {
+        "kind": "function",
+        "name": "mimeToExt"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Mapped to Crystal helper with matching upstream behavior covered in spec/webb_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.mime_to_ext",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::nextAvailableFile",
+      "subject": {
+        "kind": "function",
+        "name": "nextAvailableFile"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go (main.go:1091-1102): returns `base+ext` when free, then walks `base-2`, `base-3`, ...; an existing directory counts as taken (the stat succeeds), and an empty extension yields `base`/`base-2`. Covered by spec/webb_spec.cr .next_available_file (base/base-2/base-3 in a temp dir, the empty-extension walk, and the directory case); the screenshot and download examples exercise the default-name path live"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.next_available_file",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::parseAssertArgs",
+      "subject": {
+        "kind": "function",
+        "name": "parseAssertArgs"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Mapped to Crystal helper with matching upstream behavior covered in spec/webb_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.parse_assert_args",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::parseStartArgs",
+      "subject": {
+        "kind": "function",
+        "name": "parseStartArgs"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main.go::function::printUsage",
+      "subject": {
+        "kind": "function",
+        "name": "printUsage"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Output is vendor/rodney/help.txt with only the CLI name changed; spec/cli_spec.cr compares the whole block, and the state paths match the real .rodney directories"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.print_usage",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::proxyConnect",
+      "subject": {
+        "kind": "function",
+        "name": "proxyConnect"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Dials the upstream with Go's 30s timeout, sends the CONNECT with Proxy-Authorization, inspects bytes 9..12 of the reply, then splices both ways; 502 `upstream dial/write/read failed` and `upstream rejected CONNECT` match http.Error. Covered by spec/cli_spec.cr tunnel and rejection examples"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.proxy_connect",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::proxyHTTP",
+      "subject": {
+        "kind": "function",
+        "name": "proxyHTTP"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Forwards the absolute-form request to the upstream proxy with Proxy-Authorization, then copies status/headers/body back with hop-by-hop framing rewritten; 502 `upstream request failed` matches Go. Covered by spec/cli_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.proxy_http",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::queryAXNodes",
+      "subject": {
+        "kind": "function",
+        "name": "queryAXNodes"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Mapped to Crystal helper with matching upstream behavior covered in spec/webb_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.query_ax_nodes",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::removeState",
+      "subject": {
+        "kind": "function",
+        "name": "removeState"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go (main.go:127-129): os.Remove's result is discarded, so a missing or undeletable state file is not fatal. Covered by spec/webb_spec.cr .remove_state (delete, silent second call, and a directory at the state path that File.delete cannot remove)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.remove_state",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::resolveStateDir",
+      "subject": {
+        "kind": "function",
+        "name": "resolveStateDir"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Mapped to Crystal helper with matching upstream behavior covered in spec/webb_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.resolve_state_dir",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::saveState",
+      "subject": {
+        "kind": "function",
+        "name": "saveState"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go (main.go:116-125): MkdirAll then pretty-printed JSON, with the failure raised as Go's *PathError text (`mkdir <dir>: <cause>` / `open <path>: <cause>`) so the callers' `failed to save state: <cause>` matches upstream. Covered by spec/webb_spec.cr .save_state (fresh dir + parseable JSON, and a blocked path raising `open <path>: ...` rather than Crystal's `Error opening file with mode ...`); the CLI prefix is exercised by the start/connect examples"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.save_state",
+          "scheme": "symbol"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.go_path_error",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::stateDir",
+      "subject": {
+        "kind": "function",
+        "name": "stateDir"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Mapped to Crystal helper with matching upstream behavior covered in spec/webb_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.state_dir",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::statePath",
+      "subject": {
+        "kind": "function",
+        "name": "statePath"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Source review confirms state directory plus state.json"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.state_path",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::function::withPage",
+      "subject": {
+        "kind": "function",
+        "name": "withPage"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Loads state, connects, applies the default timeout, and fatals like Go; a connect failure now surfaces rod's own message instead of a Crystal wrapper. No-session and empty-browser paths covered by spec/cli_spec.cr"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::method::Webb.with_page",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::type::State",
+      "subject": {
+        "kind": "type",
+        "name": "State"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Go struct; tree-sitter labels it class"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::class::State",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main.go::type::scopeMode",
+      "subject": {
+        "kind": "type",
+        "name": "scopeMode"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Go `type scopeMode int` with iota; Crystal `enum ScopeMode` keeps the same order (Auto=0, Local=1, Global=2) and the auto-detect default; discovery records the enum, not its members"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/webb.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/webb.cr::enum::ScopeMode",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::function::TestAXFind_ByName",
+      "subject": {
+        "kind": "function",
+        "name": "TestAXFind_ByName"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAXFind_ByNameAndRole",
+      "subject": {
+        "kind": "function",
+        "name": "TestAXFind_ByNameAndRole"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAXFind_ByNameAndRoleExact",
+      "subject": {
+        "kind": "function",
+        "name": "TestAXFind_ByNameAndRoleExact"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAXFind_ByRole",
+      "subject": {
+        "kind": "function",
+        "name": "TestAXFind_ByRole"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAXFind_FormPage",
+      "subject": {
+        "kind": "function",
+        "name": "TestAXFind_FormPage"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAXFind_NoResults",
+      "subject": {
+        "kind": "function",
+        "name": "TestAXFind_NoResults"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAXNode_ButtonBySelector",
+      "subject": {
+        "kind": "function",
+        "name": "TestAXNode_ButtonBySelector"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAXNode_DisabledButton",
+      "subject": {
+        "kind": "function",
+        "name": "TestAXNode_DisabledButton"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAXNode_HeadingLevel",
+      "subject": {
+        "kind": "function",
+        "name": "TestAXNode_HeadingLevel"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAXNode_InputWithLabel",
+      "subject": {
+        "kind": "function",
+        "name": "TestAXNode_InputWithLabel"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAXNode_JSONOutput",
+      "subject": {
+        "kind": "function",
+        "name": "TestAXNode_JSONOutput"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAXNode_SelectorNotFound",
+      "subject": {
+        "kind": "function",
+        "name": "TestAXNode_SelectorNotFound"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAXTree_DepthLimit",
+      "subject": {
+        "kind": "function",
+        "name": "TestAXTree_DepthLimit"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAXTree_Indentation",
+      "subject": {
+        "kind": "function",
+        "name": "TestAXTree_Indentation"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAXTree_JSONOutput",
+      "subject": {
+        "kind": "function",
+        "name": "TestAXTree_JSONOutput"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAXTree_ReturnsNodes",
+      "subject": {
+        "kind": "function",
+        "name": "TestAXTree_ReturnsNodes"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAXTree_SkipsIgnoredNodes",
+      "subject": {
+        "kind": "function",
+        "name": "TestAXTree_SkipsIgnoredNodes"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAssert_EqualityFail_WrongTitle",
+      "subject": {
+        "kind": "function",
+        "name": "TestAssert_EqualityFail_WrongTitle"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAssert_EqualityPass_BoolString",
+      "subject": {
+        "kind": "function",
+        "name": "TestAssert_EqualityPass_BoolString"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAssert_EqualityPass_Count",
+      "subject": {
+        "kind": "function",
+        "name": "TestAssert_EqualityPass_Count"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAssert_EqualityPass_Title",
+      "subject": {
+        "kind": "function",
+        "name": "TestAssert_EqualityPass_Title"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAssert_TruthyFail_EmptyString",
+      "subject": {
+        "kind": "function",
+        "name": "TestAssert_TruthyFail_EmptyString"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAssert_TruthyFail_False",
+      "subject": {
+        "kind": "function",
+        "name": "TestAssert_TruthyFail_False"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAssert_TruthyFail_Null",
+      "subject": {
+        "kind": "function",
+        "name": "TestAssert_TruthyFail_Null"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAssert_TruthyFail_Zero",
+      "subject": {
+        "kind": "function",
+        "name": "TestAssert_TruthyFail_Zero"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAssert_TruthyPass_Number",
+      "subject": {
+        "kind": "function",
+        "name": "TestAssert_TruthyPass_Number"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAssert_TruthyPass_String",
+      "subject": {
+        "kind": "function",
+        "name": "TestAssert_TruthyPass_String"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAssert_TruthyPass_True",
+      "subject": {
+        "kind": "function",
+        "name": "TestAssert_TruthyPass_True"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestAssert_ValueFormatting_MatchesJSCommand",
+      "subject": {
+        "kind": "function",
+        "name": "TestAssert_ValueFormatting_MatchesJSCommand"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestDownload_DataLinkElement",
+      "subject": {
+        "kind": "function",
+        "name": "TestDownload_DataLinkElement"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestDownload_DataURL",
+      "subject": {
+        "kind": "function",
+        "name": "TestDownload_DataURL"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestDownload_DataURL_URLEncoded",
+      "subject": {
+        "kind": "function",
+        "name": "TestDownload_DataURL_URLEncoded"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestDownload_FetchLink",
+      "subject": {
+        "kind": "function",
+        "name": "TestDownload_FetchLink"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestDownload_ImgSrc",
+      "subject": {
+        "kind": "function",
+        "name": "TestDownload_ImgSrc"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestDownload_InferFilename_DataURL",
+      "subject": {
+        "kind": "function",
+        "name": "TestDownload_InferFilename_DataURL"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestDownload_InferFilename_URL",
+      "subject": {
+        "kind": "function",
+        "name": "TestDownload_InferFilename_URL"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestExtractScopeArgs_GlobalFlag",
+      "subject": {
+        "kind": "function",
+        "name": "TestExtractScopeArgs_GlobalFlag"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestExtractScopeArgs_LastFlagWins",
+      "subject": {
+        "kind": "function",
+        "name": "TestExtractScopeArgs_LastFlagWins"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestExtractScopeArgs_LocalFlag",
+      "subject": {
+        "kind": "function",
+        "name": "TestExtractScopeArgs_LocalFlag"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestExtractScopeArgs_LocalFlagAfterCommand",
+      "subject": {
+        "kind": "function",
+        "name": "TestExtractScopeArgs_LocalFlagAfterCommand"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestExtractScopeArgs_NoFlags",
+      "subject": {
+        "kind": "function",
+        "name": "TestExtractScopeArgs_NoFlags"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestFile_MultipleFiles",
+      "subject": {
+        "kind": "function",
+        "name": "TestFile_MultipleFiles"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestFile_SetFileOnInput",
+      "subject": {
+        "kind": "function",
+        "name": "TestFile_SetFileOnInput"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestFormatAssertFail_EqualityNoMessage",
+      "subject": {
+        "kind": "function",
+        "name": "TestFormatAssertFail_EqualityNoMessage"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestFormatAssertFail_EqualityWithMessage",
+      "subject": {
+        "kind": "function",
+        "name": "TestFormatAssertFail_EqualityWithMessage"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestFormatAssertFail_TruthyNoMessage",
+      "subject": {
+        "kind": "function",
+        "name": "TestFormatAssertFail_TruthyNoMessage"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestFormatAssertFail_TruthyWithMessage",
+      "subject": {
+        "kind": "function",
+        "name": "TestFormatAssertFail_TruthyWithMessage"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestInsecureFlag_WithSelfSignedCert",
+      "subject": {
+        "kind": "function",
+        "name": "TestInsecureFlag_WithSelfSignedCert"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestMain",
+      "subject": {
+        "kind": "function",
+        "name": "TestMain"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestMimeToExt",
+      "subject": {
+        "kind": "function",
+        "name": "TestMimeToExt"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestParseAssertArgs_EqualityWithMessage",
+      "subject": {
+        "kind": "function",
+        "name": "TestParseAssertArgs_EqualityWithMessage"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestParseAssertArgs_ExprAndExpected",
+      "subject": {
+        "kind": "function",
+        "name": "TestParseAssertArgs_ExprAndExpected"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestParseAssertArgs_ExprOnly",
+      "subject": {
+        "kind": "function",
+        "name": "TestParseAssertArgs_ExprOnly"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestParseAssertArgs_MessageBeforeExpr",
+      "subject": {
+        "kind": "function",
+        "name": "TestParseAssertArgs_MessageBeforeExpr"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestParseAssertArgs_MessageLong",
+      "subject": {
+        "kind": "function",
+        "name": "TestParseAssertArgs_MessageLong"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestParseAssertArgs_MessageShort",
+      "subject": {
+        "kind": "function",
+        "name": "TestParseAssertArgs_MessageShort"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestParseStartArgs_InsecureFlag",
+      "subject": {
+        "kind": "function",
+        "name": "TestParseStartArgs_InsecureFlag"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestParseStartArgs_InsecureShortFlag",
+      "subject": {
+        "kind": "function",
+        "name": "TestParseStartArgs_InsecureShortFlag"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestParseStartArgs_NoFlags",
+      "subject": {
+        "kind": "function",
+        "name": "TestParseStartArgs_NoFlags"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestParseStartArgs_ShowAndInsecure",
+      "subject": {
+        "kind": "function",
+        "name": "TestParseStartArgs_ShowAndInsecure"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestParseStartArgs_ShowFlag",
+      "subject": {
+        "kind": "function",
+        "name": "TestParseStartArgs_ShowFlag"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestParseStartArgs_UnknownFlag",
+      "subject": {
+        "kind": "function",
+        "name": "TestParseStartArgs_UnknownFlag"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestResolveStateDir_AutoFallsBackToGlobal",
+      "subject": {
+        "kind": "function",
+        "name": "TestResolveStateDir_AutoFallsBackToGlobal"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestResolveStateDir_AutoPrefersLocal",
+      "subject": {
+        "kind": "function",
+        "name": "TestResolveStateDir_AutoPrefersLocal"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestResolveStateDir_Global",
+      "subject": {
+        "kind": "function",
+        "name": "TestResolveStateDir_Global"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestResolveStateDir_Local",
+      "subject": {
+        "kind": "function",
+        "name": "TestResolveStateDir_Local"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestResolveStateDir_LocalUsesWorkingDir",
+      "subject": {
+        "kind": "function",
+        "name": "TestResolveStateDir_LocalUsesWorkingDir"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestStateDir_Default",
+      "subject": {
+        "kind": "function",
+        "name": "TestStateDir_Default"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::TestStateDir_EnvVar",
+      "subject": {
+        "kind": "function",
+        "name": "TestStateDir_EnvVar"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::handleDownload",
+      "subject": {
+        "kind": "function",
+        "name": "handleDownload"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::handleEmpty",
+      "subject": {
+        "kind": "function",
+        "name": "handleEmpty"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::handleForm",
+      "subject": {
+        "kind": "function",
+        "name": "handleForm"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::handleIndex",
+      "subject": {
+        "kind": "function",
+        "name": "handleIndex"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::handleTestFile",
+      "subject": {
+        "kind": "function",
+        "name": "handleTestFile"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::handleUpload",
+      "subject": {
+        "kind": "function",
+        "name": "handleUpload"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::function::navigateTo",
+      "subject": {
+        "kind": "function",
+        "name": "navigateTo"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::test::TestAXFind_ByName",
+      "subject": {
+        "kind": "test",
+        "name": "TestAXFind_ByName"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: query_ax_nodes by name)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAXFind_ByNameAndRole",
+      "subject": {
+        "kind": "test",
+        "name": "TestAXFind_ByNameAndRole"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: query_ax_nodes by name and role)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAXFind_ByNameAndRoleExact",
+      "subject": {
+        "kind": "test",
+        "name": "TestAXFind_ByNameAndRoleExact"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: query_ax_nodes by name and role exact)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAXFind_ByRole",
+      "subject": {
+        "kind": "test",
+        "name": "TestAXFind_ByRole"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: query_ax_nodes by role)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAXFind_FormPage",
+      "subject": {
+        "kind": "test",
+        "name": "TestAXFind_FormPage"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: query_ax_nodes form page)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAXFind_NoResults",
+      "subject": {
+        "kind": "test",
+        "name": "TestAXFind_NoResults"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: query_ax_nodes no results)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAXNode_ButtonBySelector",
+      "subject": {
+        "kind": "test",
+        "name": "TestAXNode_ButtonBySelector"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: get_ax_node button by selector)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAXNode_DisabledButton",
+      "subject": {
+        "kind": "test",
+        "name": "TestAXNode_DisabledButton"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: get_ax_node disabled button)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAXNode_HeadingLevel",
+      "subject": {
+        "kind": "test",
+        "name": "TestAXNode_HeadingLevel"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: get_ax_node heading level)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAXNode_InputWithLabel",
+      "subject": {
+        "kind": "test",
+        "name": "TestAXNode_InputWithLabel"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: get_ax_node input with label)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAXNode_JSONOutput",
+      "subject": {
+        "kind": "test",
+        "name": "TestAXNode_JSONOutput"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: get_ax_node json output)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAXNode_SelectorNotFound",
+      "subject": {
+        "kind": "test",
+        "name": "TestAXNode_SelectorNotFound"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: get_ax_node selector not found)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAXTree_DepthLimit",
+      "subject": {
+        "kind": "test",
+        "name": "TestAXTree_DepthLimit"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: format_ax_tree depth limit)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAXTree_Indentation",
+      "subject": {
+        "kind": "test",
+        "name": "TestAXTree_Indentation"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: format_ax_tree indentation)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAXTree_JSONOutput",
+      "subject": {
+        "kind": "test",
+        "name": "TestAXTree_JSONOutput"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: format_ax_tree json output)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAXTree_ReturnsNodes",
+      "subject": {
+        "kind": "test",
+        "name": "TestAXTree_ReturnsNodes"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: format_ax_tree returns nodes)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAXTree_SkipsIgnoredNodes",
+      "subject": {
+        "kind": "test",
+        "name": "TestAXTree_SkipsIgnoredNodes"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: format_ax_tree skips ignored nodes)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAssert_EqualityFail_WrongTitle",
+      "subject": {
+        "kind": "test",
+        "name": "TestAssert_EqualityFail_WrongTitle"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: assert browser parity wrong title)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAssert_EqualityPass_BoolString",
+      "subject": {
+        "kind": "test",
+        "name": "TestAssert_EqualityPass_BoolString"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: assert browser parity bool string)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAssert_EqualityPass_Count",
+      "subject": {
+        "kind": "test",
+        "name": "TestAssert_EqualityPass_Count"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: assert browser parity count equality)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAssert_EqualityPass_Title",
+      "subject": {
+        "kind": "test",
+        "name": "TestAssert_EqualityPass_Title"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: assert browser parity title equality)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAssert_TruthyFail_EmptyString",
+      "subject": {
+        "kind": "test",
+        "name": "TestAssert_TruthyFail_EmptyString"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: assert browser parity empty string)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAssert_TruthyFail_False",
+      "subject": {
+        "kind": "test",
+        "name": "TestAssert_TruthyFail_False"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: assert browser parity false)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAssert_TruthyFail_Null",
+      "subject": {
+        "kind": "test",
+        "name": "TestAssert_TruthyFail_Null"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: assert browser parity null)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAssert_TruthyFail_Zero",
+      "subject": {
+        "kind": "test",
+        "name": "TestAssert_TruthyFail_Zero"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: assert browser parity zero)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAssert_TruthyPass_Number",
+      "subject": {
+        "kind": "test",
+        "name": "TestAssert_TruthyPass_Number"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: assert browser parity number)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAssert_TruthyPass_String",
+      "subject": {
+        "kind": "test",
+        "name": "TestAssert_TruthyPass_String"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: assert browser parity string)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAssert_TruthyPass_True",
+      "subject": {
+        "kind": "test",
+        "name": "TestAssert_TruthyPass_True"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: assert browser parity true)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestAssert_ValueFormatting_MatchesJSCommand",
+      "subject": {
+        "kind": "test",
+        "name": "TestAssert_ValueFormatting_MatchesJSCommand"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: assert browser parity value formatting)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestDownload_DataLinkElement",
+      "subject": {
+        "kind": "test",
+        "name": "TestDownload_DataLinkElement"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: download browser parity data link)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestDownload_DataURL",
+      "subject": {
+        "kind": "test",
+        "name": "TestDownload_DataURL"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: decode_data_url data url)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestDownload_DataURL_URLEncoded",
+      "subject": {
+        "kind": "test",
+        "name": "TestDownload_DataURL_URLEncoded"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: decode_data_url url encoded)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestDownload_FetchLink",
+      "subject": {
+        "kind": "test",
+        "name": "TestDownload_FetchLink"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: download browser parity fetch link)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestDownload_ImgSrc",
+      "subject": {
+        "kind": "test",
+        "name": "TestDownload_ImgSrc"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test (example: download browser parity image src)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestDownload_InferFilename_DataURL",
+      "subject": {
+        "kind": "test",
+        "name": "TestDownload_InferFilename_DataURL"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: infer_download_filename data url)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestDownload_InferFilename_URL",
+      "subject": {
+        "kind": "test",
+        "name": "TestDownload_InferFilename_URL"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: infer_download_filename url)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestExtractScopeArgs_GlobalFlag",
+      "subject": {
+        "kind": "test",
+        "name": "TestExtractScopeArgs_GlobalFlag"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: extract_scope_args global flag)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestExtractScopeArgs_LastFlagWins",
+      "subject": {
+        "kind": "test",
+        "name": "TestExtractScopeArgs_LastFlagWins"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: extract_scope_args last flag wins)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestExtractScopeArgs_LocalFlag",
+      "subject": {
+        "kind": "test",
+        "name": "TestExtractScopeArgs_LocalFlag"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: extract_scope_args local flag)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestExtractScopeArgs_LocalFlagAfterCommand",
+      "subject": {
+        "kind": "test",
+        "name": "TestExtractScopeArgs_LocalFlagAfterCommand"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: extract_scope_args local after cmd)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestExtractScopeArgs_NoFlags",
+      "subject": {
+        "kind": "test",
+        "name": "TestExtractScopeArgs_NoFlags"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: extract_scope_args no flags)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestFile_MultipleFiles",
+      "subject": {
+        "kind": "test",
+        "name": "TestFile_MultipleFiles"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test; both temp files removed in ensure (Go defer os.Remove) (example: matches TestFile_MultipleFiles)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestFile_SetFileOnInput",
+      "subject": {
+        "kind": "test",
+        "name": "TestFile_SetFileOnInput"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream live-browser test; wait_stable(1.second) mirrors MustWaitStable() = WaitStable(time.Second) (example: matches TestFile_SetFileOnInput)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestFormatAssertFail_EqualityNoMessage",
+      "subject": {
+        "kind": "test",
+        "name": "TestFormatAssertFail_EqualityNoMessage"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: format_assert_fail equality no message)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestFormatAssertFail_EqualityWithMessage",
+      "subject": {
+        "kind": "test",
+        "name": "TestFormatAssertFail_EqualityWithMessage"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: format_assert_fail equality with message)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestFormatAssertFail_TruthyNoMessage",
+      "subject": {
+        "kind": "test",
+        "name": "TestFormatAssertFail_TruthyNoMessage"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: format_assert_fail truthy no message)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestFormatAssertFail_TruthyWithMessage",
+      "subject": {
+        "kind": "test",
+        "name": "TestFormatAssertFail_TruthyWithMessage"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: format_assert_fail truthy with message)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestInsecureFlag_WithSelfSignedCert",
+      "subject": {
+        "kind": "test",
+        "name": "TestInsecureFlag_WithSelfSignedCert"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Both Go subtests: cert error without the flag, title parity with it (example: --insecure with a self-signed certificate)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestMain",
+      "subject": {
+        "kind": "test",
+        "name": "TestMain"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Harness equivalent: one headless Chrome (same launcher flags, ROD_CHROME_BIN honored) plus the six fixture routes, closed in after_all; Crystal also kills the launcher and falls back to a local Chrome path"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "spec/webb_spec.cr::class::AXSpecEnv",
+          "scheme": "symbol"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestMimeToExt",
+      "subject": {
+        "kind": "test",
+        "name": "TestMimeToExt"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: mime_to_ext)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestParseAssertArgs_EqualityWithMessage",
+      "subject": {
+        "kind": "test",
+        "name": "TestParseAssertArgs_EqualityWithMessage"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: parse_assert_args equality with message)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestParseAssertArgs_ExprAndExpected",
+      "subject": {
+        "kind": "test",
+        "name": "TestParseAssertArgs_ExprAndExpected"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: parse_assert_args expr and expected)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestParseAssertArgs_ExprOnly",
+      "subject": {
+        "kind": "test",
+        "name": "TestParseAssertArgs_ExprOnly"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: parse_assert_args expr only)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestParseAssertArgs_MessageBeforeExpr",
+      "subject": {
+        "kind": "test",
+        "name": "TestParseAssertArgs_MessageBeforeExpr"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: parse_assert_args message before expr)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestParseAssertArgs_MessageLong",
+      "subject": {
+        "kind": "test",
+        "name": "TestParseAssertArgs_MessageLong"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: parse_assert_args message long)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestParseAssertArgs_MessageShort",
+      "subject": {
+        "kind": "test",
+        "name": "TestParseAssertArgs_MessageShort"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: parse_assert_args message short)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestParseStartArgs_InsecureFlag",
+      "subject": {
+        "kind": "test",
+        "name": "TestParseStartArgs_InsecureFlag"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::test::TestParseStartArgs_InsecureShortFlag",
+      "subject": {
+        "kind": "test",
+        "name": "TestParseStartArgs_InsecureShortFlag"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::test::TestParseStartArgs_NoFlags",
+      "subject": {
+        "kind": "test",
+        "name": "TestParseStartArgs_NoFlags"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::test::TestParseStartArgs_ShowAndInsecure",
+      "subject": {
+        "kind": "test",
+        "name": "TestParseStartArgs_ShowAndInsecure"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::test::TestParseStartArgs_ShowFlag",
+      "subject": {
+        "kind": "test",
+        "name": "TestParseStartArgs_ShowFlag"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::test::TestParseStartArgs_UnknownFlag",
+      "subject": {
+        "kind": "test",
+        "name": "TestParseStartArgs_UnknownFlag"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "main_test.go::test::TestResolveStateDir_AutoFallsBackToGlobal",
+      "subject": {
+        "kind": "test",
+        "name": "TestResolveStateDir_AutoFallsBackToGlobal"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: resolve_state_dir auto fallback global)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestResolveStateDir_AutoPrefersLocal",
+      "subject": {
+        "kind": "test",
+        "name": "TestResolveStateDir_AutoPrefersLocal"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: resolve_state_dir auto prefers local)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestResolveStateDir_Global",
+      "subject": {
+        "kind": "test",
+        "name": "TestResolveStateDir_Global"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: resolve_state_dir global)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestResolveStateDir_Local",
+      "subject": {
+        "kind": "test",
+        "name": "TestResolveStateDir_Local"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: resolve_state_dir local)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestResolveStateDir_LocalUsesWorkingDir",
+      "subject": {
+        "kind": "test",
+        "name": "TestResolveStateDir_LocalUsesWorkingDir"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: resolve_state_dir local uses wd)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestStateDir_Default",
+      "subject": {
+        "kind": "test",
+        "name": "TestStateDir_Default"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: state_dir default)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::test::TestStateDir_EnvVar",
+      "subject": {
+        "kind": "test",
+        "name": "TestStateDir_EnvVar"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Ported from upstream test (example: state_dir env var)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "spec/webb_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "main_test.go::type::testEnv",
+      "subject": {
+        "kind": "type",
+        "name": "testEnv"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "notes/gvisor-screenshots/screenshot_test.go::function::main",
+      "subject": {
+        "kind": "function",
+        "name": "main"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "notes/gvisor-screenshots/screenshot_test.go::function::tryScreenshot",
+      "subject": {
+        "kind": "function",
+        "name": "tryScreenshot"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      },
+      "references": []
+    },
+    {
+      "id": "proc_unix.go::function::setSysProcAttr",
+      "subject": {
+        "kind": "function",
+        "name": "setSysProcAttr"
+      },
+      "decision": {
+        "recorded_status": "intentional_divergence",
+        "notes": "Intentional divergence: Go's setSysProcAttr sets SysProcAttr{Setsid: true} for the detached _proxy helper (proc_unix.go:10-12, called at main.go:388). Crystal's Process.new has no setsid option, and the helper needs none to outlive the parent: start_auth_proxy spawns it with closed stdin and /dev/null stdout+stderr, so it holds no pipes and the exiting parent does not reap it. Proven by spec/cli_spec.cr 'starts the auth proxy helper and stops it with the session' (the PID is alive after start returns and gone after stop). Residual difference: a signal to the parent's process group (Ctrl-C during start) reaches the helper too, where Go's Setsid shields it (plans/parity.md)"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.start_auth_proxy",
+          "scheme": "symbol"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/divergences.md",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "proc_windows.go::function::setSysProcAttr",
+      "subject": {
+        "kind": "function",
+        "name": "setSysProcAttr"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Matches Go: the Windows helper is a no-op (Setsid does not exist there), and start_auth_proxy uses Process.new with no per-platform branch. Covered by the same auth-proxy session example used for the unix row"
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/cli.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "target_symbol",
+          "locator": "src/cli.cr::method::CLI.start_auth_proxy",
+          "scheme": "symbol"
+        }
+      ]
+    }
+  ]
+}

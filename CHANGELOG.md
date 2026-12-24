@@ -7,12 +7,29 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 `webb` is a Crystal port of [Rodney](https://github.com/simonw/rodney), and the
 Go source in `vendor/rodney` is the behavior contract. Entries here describe the
 port and its shard, not upstream releases: every command, flag, output line,
-exit code, and error string matches upstream `v0.4.0` (`9e7ae93`) except the
-documented [differences](README.md#differences-from-rodney).
+exit code, and error string matches upstream `a842432` (two commits after
+`v0.4.0`) except the documented
+[differences](README.md#differences-from-rodney).
 
 ## [Unreleased]
 
 ### Changed
+
+- Moved `vendor/rodney` from `v0.4.0` (`9e7ae93`) to `a842432`: upstream fixed
+  `start --show` (`d9c0373`) and migrated command argument parsing for `start`,
+  `reload`, `screenshot`, `ax-tree`, `ax-find`, and `ax-node` to Go's
+  `flag.FlagSet` (`a842432`). Webb now matches those parsers, including
+  single/double-dash flags, `=value` forms, bool flags not consuming the next
+  argument, flag parsing stopping at the first positional or `--`, Go's
+  `flag needs an argument`/`invalid value` error text for ints, and
+  `findUnknownFlag` unknown-flag messages. The `start --show` intentional
+  divergence is gone (`cmdStart` is `ported`); only the detached `_proxy`
+  helper's missing `setsid` remains an `intentional_divergence`. Added
+  `src/go_flag_set.cr` and ported all six upstream `TestParseStartArgs_*`
+  tests (suite now 245 examples). The Porting ledger was refreshed to 234 rows
+  at `a842432` via the reviewed `vendor-diff`/`refresh`/`migrate` workflow;
+  provenance is in `plans/generated/parity/go/refresh-a842432/` and
+  [plans/parity/baseline-and-tooling.md](plans/parity/baseline-and-tooling.md).
 
 - Migrated the parity ledger from the legacy Forge/TSV workflow to the
   canonical `dsisnero/porting` (`porting-parity`) CLI. `porting.json` now

@@ -9,7 +9,7 @@
 
 Crystal port of rodney (Go) from
 [simonw/rodney](https://github.com/simonw/rodney), vendored at `vendor/rodney`
-(release `v0.4.0`, commit `9e7ae93900bcb5316d02623706bc8861feec836f`).
+(commit `a842432246f39775ccb14f0de72565b2c216b5b6`, two commits after `v0.4.0`).
 
 Upstream behavior is the contract: all logic must match the Go implementation,
 differing only in Crystal idioms and libraries. Port all Go code and Go tests.
@@ -152,7 +152,7 @@ See [docs/resuming.md](docs/resuming.md) for the full resume checklist.
   lives in the SQLite store (`plans/project/`, ignored) and the reviewable
   export `plans/inventory/go_baseline.json`, not in the plan.
 - The baseline manifest is a **current-state** artifact for the pinned upstream
-  revision (`vendor/rodney` `9e7ae93`); re-base it with the skill's reviewed
+  revision (`vendor/rodney` `a842432`); re-base it with the skill's reviewed
   `refresh`/`migrate` workflow instead of appending across versions.
 - Keep the live entrypoint within **200 lines / 16,000 UTF-8 bytes** — check
   with `wc -l -c plans/parity.md`. It holds only the handoff, next feature, gate
@@ -187,7 +187,7 @@ must be committed as **one** atomic commit before starting the next feature:
 ### Commit message
 
 Start with `port:` and a one-line feature name, then bullets for what changed,
-then the upstream revision (`simonw/rodney v0.4.0 (9e7ae93)`). Include
+then the upstream revision (`simonw/rodney a842432`, `v0.4.0+2`). Include
 new/changed files, divergences, and the gate results so a new session can
 resume from the commit alone.
 

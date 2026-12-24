@@ -67,6 +67,7 @@
         "main.go::function::detectProxy",
         "main.go::function::extractScopeArgs",
         "main.go::function::fatal",
+        "main.go::function::findUnknownFlag",
         "main.go::function::formatAXNodeDetail",
         "main.go::function::formatAXNodeDetailJSON",
         "main.go::function::formatAXNodeList",
@@ -77,13 +78,14 @@
         "main.go::function::getAXNode",
         "main.go::function::getActivePage",
         "main.go::function::inferDownloadFilename",
-        "main.go::function::init#occ:v1:51480baf1073339a45003e1473abd5ff3d3924e225b7ea42bd2939fb9b54dae9",
-        "main.go::function::init#occ:v1:78a3001f8944e2c8eca90c7632b9bd45dade36c25ffa4309314e385b779b3bda",
+        "main.go::function::init#occ:v1:5e075be22a5ea3827ad541b98679c06237756d3f92f5c15bc12ccb1dce046526",
+        "main.go::function::init#occ:v1:67aa9918e32bc66c57c4811218b8296f24c5bfbae998480b5c0d06dac46268ec",
         "main.go::function::loadState",
         "main.go::function::main",
         "main.go::function::mimeToExt",
         "main.go::function::nextAvailableFile",
         "main.go::function::parseAssertArgs",
+        "main.go::function::parseStartArgs",
         "main.go::function::printUsage",
         "main.go::function::proxyConnect",
         "main.go::function::proxyHTTP",
@@ -152,6 +154,12 @@
         "main_test.go::function::TestParseAssertArgs_MessageBeforeExpr",
         "main_test.go::function::TestParseAssertArgs_MessageLong",
         "main_test.go::function::TestParseAssertArgs_MessageShort",
+        "main_test.go::function::TestParseStartArgs_InsecureFlag",
+        "main_test.go::function::TestParseStartArgs_InsecureShortFlag",
+        "main_test.go::function::TestParseStartArgs_NoFlags",
+        "main_test.go::function::TestParseStartArgs_ShowAndInsecure",
+        "main_test.go::function::TestParseStartArgs_ShowFlag",
+        "main_test.go::function::TestParseStartArgs_UnknownFlag",
         "main_test.go::function::TestResolveStateDir_AutoFallsBackToGlobal",
         "main_test.go::function::TestResolveStateDir_AutoPrefersLocal",
         "main_test.go::function::TestResolveStateDir_Global",
@@ -222,6 +230,12 @@
         "main_test.go::test::TestParseAssertArgs_MessageBeforeExpr",
         "main_test.go::test::TestParseAssertArgs_MessageLong",
         "main_test.go::test::TestParseAssertArgs_MessageShort",
+        "main_test.go::test::TestParseStartArgs_InsecureFlag",
+        "main_test.go::test::TestParseStartArgs_InsecureShortFlag",
+        "main_test.go::test::TestParseStartArgs_NoFlags",
+        "main_test.go::test::TestParseStartArgs_ShowAndInsecure",
+        "main_test.go::test::TestParseStartArgs_ShowFlag",
+        "main_test.go::test::TestParseStartArgs_UnknownFlag",
         "main_test.go::test::TestResolveStateDir_AutoFallsBackToGlobal",
         "main_test.go::test::TestResolveStateDir_AutoPrefersLocal",
         "main_test.go::test::TestResolveStateDir_Global",
@@ -235,6 +249,16 @@
         "proc_unix.go::function::setSysProcAttr",
         "proc_windows.go::function::setSysProcAttr"
       ]
+    },
+    "refresh": {
+      "old_manifest": {
+        "path": "plans/generated/parity/go/refresh-a842432/old_manifest.json",
+        "sha256": "7d1fff5de7366aede8dd151335dd31ceb151e7eb4dfd5d4bdcd39b0f13111707"
+      },
+      "new_manifest": {
+        "path": "plans/generated/parity/go/refresh-a842432/new_manifest.json",
+        "sha256": "fd75d353ddefb808080b61273e90d4d7af2aef004856f3db27cd5f3cd94c4c38"
+      }
     }
   }
 }

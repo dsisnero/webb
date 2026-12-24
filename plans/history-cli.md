@@ -1,9 +1,52 @@
 # History — CLI commands and the spec harness
 
 > Completed work, kept for the reasoning behind each port. A new session does
-> not need this file unless it is changing behavior described here; the ledger
-> (`plans/inventory/go_port_inventory.tsv`) is the current-state artifact and
-> `plans/parity.md` has the next work.
+> not need this file unless it is changing behavior described here; the live
+> ledger is the Porting store/export and `plans/parity.md` has the next work.
+
+## Vendor `a842432` — Go `flag.FlagSet` argument parsing (done)
+
+- [x] **Pull `vendor/rodney` to `a842432` and port both upstream commits** —
+  the pin moved from `v0.4.0` (`9e7ae93`) to `a842432246f39775ccb14f0de72565b2c216b5b6`:
+  - `d9c0373` fixed `start --show`: Go's first validation loop rejected the
+    advertised flag. It introduced `parseStartArgs(args) (insecure, headless,
+    err)` and six `TestParseStartArgs_*` tests (`main.go:341-357`,
+    `main_test.go:1077-1153`).
+  - `a842432` migrated six command parsers from hand-rolled loops to Go's
+    standard `flag.FlagSet`: `parseStartArgs`, `cmdReload` (`--hard`),
+    `cmdScreenshot` (`--width`/`-w`, `--height`/`-h`), `cmdAXTree`
+    (`--depth`, `--json`), `cmdAXFind` (`--name`, `--role`, `--json`) and
+    `cmdAXNode` (`--json` pre-extracted, selector positional). It added
+    `findUnknownFlag(args, fs)` for the `unknown flag: %s` messages.
+  - **Green:** added `src/go_flag_set.cr`, a small mirror of the Go
+    `flag.FlagSet` subset used here: one/two dashes, `-flag=value`, bool flags
+    not consuming the next argument, parsing stopping at the first positional
+    or `--`, Go's int parsing (`strconv.ParseInt(s, 0, 64)` with `parse error`
+    /`value out of range`) and watch wording, plus `findUnknownFlag`'s exact
+    raw-argument scan. `Webb.parse_start_args` returns `{insecure, headless,
+    err}`; `cmd_start` uses it, `cmd_reload` ignores parse errors like Go,
+    `cmd_screenshot` uses `fs.visit` for `fullPage`, and the three AX parsers
+    match Go's `findUnknownFlag`/`Arg(0)` handling (including `--depth abc`
+    now reporting `unknown flag: --depth`, and `ax-node --json` still being
+    accepted after the selector).
+  - **Specs:** ported all six upstream `TestParseStartArgs_*` tests to
+    `spec/webb_spec.cr` `.parse_start_args`; updated the screenshot
+    missing/invalid-value expectations to Go's `flag` error text and the
+    start/ax-tree flag tests. Suite grew from 239 to 245 examples.
+  - **Ledger:** refreshed the baseline with reviewed `vendor-diff
+    --emit-refresh`/`scope`/migrate mappings for the two re-keyed `init`
+    occurrence IDs; added `parseStartArgs`, `findUnknownFlag`, and the six new
+    test rows (ported with implementation/spec references); refreshed
+    `cmdStart`, `cmdReload`, `cmdScreenshot`, `cmdAXTree`, `cmdAXFind`, and
+    `cmdAXNode` notes. `cmdStart` moved from `intentional_divergence` to
+    `ported` (upstream fixed `--show`); only `setSysProcAttr` remains a
+    divergence. Store revision 0 seeded from the reviewed merged manifest;
+    provenance is under `plans/generated/parity/go/refresh-a842432/` and
+    [baseline and tooling](parity/baseline-and-tooling.md).
+  - **Gates:** `make format`, `make lint`, `make test` (245 examples),
+    `make build`, `make porting-inventory`, `make porting-audit`,
+    `make porting-reconcile`, `make docs-lint`.
+  - Upstream: `simonw/rodney` `a842432` (two commits after `v0.4.0`).
 
 ## Phase 1 — `--insecure` over self-signed HTTPS (done)
 
@@ -173,7 +216,8 @@ spec, the ledger update, and this write-up.
         open; a spec proves the helper is alive after `start` exits and gone
         after `stop`. Without the redirect, `Process.run` in the harness would
         wait on the inherited pipe forever.
-      - **`--show` (decision):** upstream advertises `start --show` in
+      - **`--show` (decision; superseded by upstream `d9c0373` — see the top
+        entry):** upstream advertises `start --show` in
         `help.txt` but `cmdStart`'s validation loop rejects it (`unknown flag:
         --show`, exit 2), so the feature is unreachable in Go. Decision: keep
         Crystal's working `--show` and record an intentional divergence. The

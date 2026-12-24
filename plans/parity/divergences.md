@@ -2,22 +2,15 @@
 
 > **Status: current reference** (last updated 2026-12-23). Rationales for the
 > ledger's `intentional_divergence` rows and other deliberate differences from
-> upstream `simonw/rodney` `v0.4.0` (`9e7ae93`). The live handoff is
+> upstream `simonw/rodney` `main` (`a842432`). The live handoff is
 > [plans/parity.md](../parity.md).
 
-The ledger rows that carry this document as their `documentation` reference:
-`main.go::function::cmdStart` and `proc_unix.go::function::setSysProcAttr`.
-Other documented behavioral differences below are pinned by specs and notes on
-their `ported` rows.
+The ledger row that carries this document as its `documentation` reference is
+`proc_unix.go::function::setSysProcAttr`. Other documented behavioral
+differences below are pinned by specs and notes on their `ported` rows.
 
-## `webb start --show` accepted
-
-Upstream's `help.txt` advertises `--show`, but `cmdStart`'s validation loop
-accepts only `--insecure`/`-k`, so `rodney start --show` exits 2 with
-`unknown flag: --show`. Crystal accepts the flag (and keeps `[--show]` in its
-own unknown-flag usage line). Pinned by `spec/cli_spec.cr` → "accepts --show,
-which upstream advertises but rejects". Ledger row: `main.go::function::cmdStart`
-(`intentional_divergence`).
+Upstream commit `d9c0373` fixed `start --show` (via `parseStartArgs`), so the
+former `cmdStart` divergence is gone and its row is now `ported`.
 
 ## `webb axtree`/`axfind`/`axnode` aliases
 

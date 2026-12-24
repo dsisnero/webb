@@ -338,14 +338,6 @@
       "signature": "(Array(String) args)"
     },
     {
-      "id": "src/cli.cr::method::Webb.CLI.parse_dimension",
-      "name": "parse_dimension",
-      "kind": "method",
-      "file": "src/cli.cr",
-      "qualified_name": "Webb.CLI.parse_dimension",
-      "signature": "(String label, String value) -> Int64"
-    },
-    {
       "id": "src/cli.cr::method::Webb.CLI.cmd_screenshot_el",
       "name": "cmd_screenshot_el",
       "kind": "method",
@@ -512,6 +504,230 @@
       "file": "src/cli.cr",
       "qualified_name": "Webb.CLI.hop_by_hop_header?",
       "signature": "(String name) -> Bool"
+    },
+    {
+      "id": "src/go_flag_set.cr::namespace::Webb",
+      "name": "Webb",
+      "kind": "namespace",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb",
+      "signature": null
+    },
+    {
+      "id": "src/go_flag_set.cr::type::Webb.GoFlagSet",
+      "name": "GoFlagSet",
+      "kind": "type",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet",
+      "signature": null
+    },
+    {
+      "id": "src/go_flag_set.cr::type::Webb.GoFlagSet.Kind",
+      "name": "Kind",
+      "kind": "type",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.Kind",
+      "signature": null
+    },
+    {
+      "id": "src/go_flag_set.cr::constant::Webb.GoFlagSet.Kind.Int",
+      "name": "Int",
+      "kind": "constant",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.Kind.Int",
+      "signature": null
+    },
+    {
+      "id": "src/go_flag_set.cr::constant::Webb.GoFlagSet.Kind.Bool",
+      "name": "Bool",
+      "kind": "constant",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.Kind.Bool",
+      "signature": null
+    },
+    {
+      "id": "src/go_flag_set.cr::constant::Webb.GoFlagSet.Kind.String",
+      "name": "String",
+      "kind": "constant",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.Kind.String",
+      "signature": null
+    },
+    {
+      "id": "src/go_flag_set.cr::type::Webb.GoFlagSet.IntHandle",
+      "name": "IntHandle",
+      "kind": "type",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.IntHandle",
+      "signature": null
+    },
+    {
+      "id": "src/go_flag_set.cr::method::Webb.GoFlagSet.IntHandle.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.IntHandle.initialize",
+      "signature": "(Int64 @value)"
+    },
+    {
+      "id": "src/go_flag_set.cr::type::Webb.GoFlagSet.BoolHandle",
+      "name": "BoolHandle",
+      "kind": "type",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.BoolHandle",
+      "signature": null
+    },
+    {
+      "id": "src/go_flag_set.cr::method::Webb.GoFlagSet.BoolHandle.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.BoolHandle.initialize",
+      "signature": "(Bool @value)"
+    },
+    {
+      "id": "src/go_flag_set.cr::type::Webb.GoFlagSet.StringHandle",
+      "name": "StringHandle",
+      "kind": "type",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.StringHandle",
+      "signature": null
+    },
+    {
+      "id": "src/go_flag_set.cr::method::Webb.GoFlagSet.StringHandle.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.StringHandle.initialize",
+      "signature": "(String @value)"
+    },
+    {
+      "id": "src/go_flag_set.cr::type::Webb.GoFlagSet.Flag",
+      "name": "Flag",
+      "kind": "type",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.Flag",
+      "signature": null
+    },
+    {
+      "id": "src/go_flag_set.cr::method::Webb.GoFlagSet.Flag.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.Flag.initialize",
+      "signature": "(Kind @kind, IntHandle? @int_handle, BoolHandle? @bool_handle, StringHandle? @string_handle)"
+    },
+    {
+      "id": "src/go_flag_set.cr::method::Webb.GoFlagSet.define_int",
+      "name": "define_int",
+      "kind": "method",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.define_int",
+      "signature": "(String name, IntHandle target) -> Nil"
+    },
+    {
+      "id": "src/go_flag_set.cr::method::Webb.GoFlagSet.define_bool",
+      "name": "define_bool",
+      "kind": "method",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.define_bool",
+      "signature": "(String name, BoolHandle target) -> Nil"
+    },
+    {
+      "id": "src/go_flag_set.cr::method::Webb.GoFlagSet.define_string",
+      "name": "define_string",
+      "kind": "method",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.define_string",
+      "signature": "(String name, StringHandle target) -> Nil"
+    },
+    {
+      "id": "src/go_flag_set.cr::method::Webb.GoFlagSet.has_flag?",
+      "name": "has_flag?",
+      "kind": "method",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.has_flag?",
+      "signature": "(String name) -> Bool"
+    },
+    {
+      "id": "src/go_flag_set.cr::method::Webb.GoFlagSet.visited?",
+      "name": "visited?",
+      "kind": "method",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.visited?",
+      "signature": "(String name) -> Bool"
+    },
+    {
+      "id": "src/go_flag_set.cr::method::Webb.GoFlagSet.narg",
+      "name": "narg",
+      "kind": "method",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.narg",
+      "signature": "() -> Int32"
+    },
+    {
+      "id": "src/go_flag_set.cr::method::Webb.GoFlagSet.arg",
+      "name": "arg",
+      "kind": "method",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.arg",
+      "signature": "(Int32 index) -> String"
+    },
+    {
+      "id": "src/go_flag_set.cr::method::Webb.GoFlagSet.parse",
+      "name": "parse",
+      "kind": "method",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.parse",
+      "signature": "(Array(String) arguments) -> String?"
+    },
+    {
+      "id": "src/go_flag_set.cr::method::Webb.GoFlagSet.pop_arg",
+      "name": "pop_arg",
+      "kind": "method",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.pop_arg",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/go_flag_set.cr::method::Webb.GoFlagSet.parse_one",
+      "name": "parse_one",
+      "kind": "method",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.parse_one",
+      "signature": "() -> {Bool, String?}"
+    },
+    {
+      "id": "src/go_flag_set.cr::method::Webb.GoFlagSet.find_unknown_flag",
+      "name": "find_unknown_flag",
+      "kind": "method",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.find_unknown_flag",
+      "signature": "(Array(String) args, GoFlagSet flags) -> String"
+    },
+    {
+      "id": "src/go_flag_set.cr::method::Webb.GoFlagSet.parse_bool",
+      "name": "parse_bool",
+      "kind": "method",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.parse_bool",
+      "signature": "(String value) -> Bool?"
+    },
+    {
+      "id": "src/go_flag_set.cr::method::Webb.GoFlagSet.parse_int",
+      "name": "parse_int",
+      "kind": "method",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.parse_int",
+      "signature": "(String text) -> {Int64, String?}"
+    },
+    {
+      "id": "src/go_flag_set.cr::method::Webb.GoFlagSet.digit_value",
+      "name": "digit_value",
+      "kind": "method",
+      "file": "src/go_flag_set.cr",
+      "qualified_name": "Webb.GoFlagSet.digit_value",
+      "signature": "(Char char, Int32 base) -> Int32?"
     },
     {
       "id": "src/webb.cr::namespace::Webb",
@@ -704,6 +920,14 @@
       "file": "src/webb.cr",
       "qualified_name": "Webb.format_page_list",
       "signature": "(Enumerable(Rod::Page) pages, Int32 active_page) -> String"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.parse_start_args",
+      "name": "parse_start_args",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.parse_start_args",
+      "signature": "(Array(String) args) -> {Bool, Bool, String?}"
     },
     {
       "id": "src/webb.cr::method::Webb.parse_assert_args",

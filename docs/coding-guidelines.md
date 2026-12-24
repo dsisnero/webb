@@ -51,7 +51,7 @@ Current intentional divergences:
 | `webb file` upload path | `File.expand_path` makes relative paths work; Go forwards the argument verbatim | `spec/cli_spec.cr` "sets a file input and echoes the argument" |
 | Closed stdout | Crystal raises `IO::Error` on EPIPE; `src/main.cr` exits 0 instead of finishing the command | `spec/cli_spec.cr` "finishes normally when stdout is closed…" |
 | Detached `_proxy` helper | `Process.new` has no `setsid`; the helper still outlives `start` | `spec/cli_spec.cr` "starts the auth proxy helper and stops it with the session" |
-| `--show`, `axtree`/`axfind`/`axnode` | Upstream advertises `--show` but rejects it; the aliases are unadvertised conveniences | `spec/cli_spec.cr` |
+| `axtree`/`axfind`/`axnode` | Upstream only knows the hyphenated command names; the short aliases are unadvertised conveniences | `spec/cli_spec.cr` |
 
 ## Code Organization
 

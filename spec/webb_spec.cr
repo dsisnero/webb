@@ -1190,6 +1190,48 @@ describe Webb do
     end
   end
 
+  describe ".parse_start_args" do
+    it "parses no flags" do
+      insecure, headless, err = Webb.parse_start_args([] of String)
+      err.should be_nil
+      insecure.should be_false
+      headless.should be_true
+    end
+
+    it "parses --show" do
+      insecure, headless, err = Webb.parse_start_args(["--show"])
+      err.should be_nil
+      insecure.should be_false
+      headless.should be_false
+    end
+
+    it "parses --insecure" do
+      insecure, headless, err = Webb.parse_start_args(["--insecure"])
+      err.should be_nil
+      insecure.should be_true
+      headless.should be_true
+    end
+
+    it "parses -k" do
+      insecure, _headless, err = Webb.parse_start_args(["-k"])
+      err.should be_nil
+      insecure.should be_true
+    end
+
+    it "parses --show and --insecure" do
+      insecure, headless, err = Webb.parse_start_args(["--show", "--insecure"])
+      err.should be_nil
+      insecure.should be_true
+      headless.should be_false
+    end
+
+    it "rejects unknown flags" do
+      _insecure, _headless, err = Webb.parse_start_args(["--bogus"])
+      err.should_not be_nil
+      err.not_nil!.should contain("--bogus")
+    end
+  end
+
   describe ".parse_assert_args" do
     it "matches TestParseAssertArgs_ExprOnly" do
       expr, expected, message = Webb.parse_assert_args(["document.title"])

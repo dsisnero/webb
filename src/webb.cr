@@ -3,6 +3,7 @@ require "base64"
 require "uri"
 require "rod"
 require "../lib/rod/src/cdp/accessibility/accessibility"
+require "./go_flag_set"
 
 module Webb
   VERSION = "0.1.0"
@@ -245,6 +246,28 @@ module Webb
       idx += 1
     end
     io.to_s
+  end
+
+  # parse_start_args mirrors Go's parseStartArgs (main.go:341-357): Go's
+  # flag.FlagSet accepts `--show`, `--insecure`/`-k` (single or double dash,
+  # optional =boolean), rejects any other flag, and stops at the first
+  # positional argument. Returns {ignoreCertErrors, headless, errorMessage}.
+  def self.parse_start_args(args : Array(String)) : {Bool, Bool, String?}
+    ignore_cert_errors = GoFlagSet::BoolHandle.new(false)
+    show = GoFlagSet::BoolHandle.new(false)
+    flags = GoFlagSet.new
+    flags.define_bool("insecure", ignore_cert_errors)
+    flags.define_bool("k", ignore_cert_errors)
+    flags.define_bool("show", show)
+    if flags.parse(args)
+      return {false, true,
+              "unknown flag: #{GoFlagSet.find_unknown_flag(args, flags)}\nusage: webb start [--show] [--insecure]"}
+    end
+    if flags.narg > 0
+      return {false, true,
+              "unknown flag: #{flags.arg(0)}\nusage: webb start [--show] [--insecure]"}
+    end
+    {ignore_cert_errors.value?, !show.value?, nil}
   end
 
   # parse_assert_args separates flags (--message/-m) from positional args.

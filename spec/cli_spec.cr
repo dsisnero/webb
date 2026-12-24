@@ -581,18 +581,19 @@ describe "CLI process contract" do
   end
 
   it "names the actual flag when a screenshot value is missing" do
-    run_cli("screenshot", "-w").stderr.should eq("error: missing value for -w\n")
-    run_cli("screenshot", "-h").stderr.should eq("error: missing value for -h\n")
+    run_cli("screenshot", "-w").stderr.should eq("error: flag needs an argument: -w\n")
+    run_cli("screenshot", "-h").stderr.should eq("error: flag needs an argument: -h\n")
+    run_cli("screenshot", "--width").stderr.should eq("error: flag needs an argument: -width\n")
   end
 
   it "rejects non-numeric screenshot dimensions" do
     width = run_cli("screenshot", "-w", "abc", "out.png")
     width.status.should eq(2)
-    width.stderr.should start_with("error: invalid width: ")
+    width.stderr.should eq("error: invalid value \"abc\" for flag -w: parse error\n")
 
     height = run_cli("screenshot", "-h", "xyz", "out.png")
     height.status.should eq(2)
-    height.stderr.should start_with("error: invalid height: ")
+    height.stderr.should eq("error: invalid value \"xyz\" for flag -h: parse error\n")
   end
 
   it "stops with the no-session error when the state directory is empty" do
@@ -646,17 +647,20 @@ describe "CLI process contract" do
     empty.stderr.should eq("error: usage: webb assert <js-expression> [expected] [--message msg]\n")
   end
 
-  # Documented divergence: upstream's help.txt advertises `start --show`, but
-  # cmdStart's validation loop accepts only --insecure/-k, so `rodney start
-  # --show` exits 2 with "unknown flag: --show". Crystal keeps the advertised
-  # feature working. A trailing unknown flag proves --show passed validation
-  # without launching a visible browser.
-  it "accepts --show, which upstream advertises but rejects" do
+  # Upstream fixed cmdStart via parseStartArgs (main.go:341-357): --show is now
+  # accepted, unknown flags use the new usage line, and a positional argument
+  # after valid flags is rejected too. A trailing unknown flag proves --show
+  # passed validation without launching a visible browser.
+  it "accepts --show and rejects unknown start flags like Go" do
     result = run_cli("start", "--show", "--bogus")
     result.status.should eq(2)
     result.stdout.should be_empty
-    result.stderr.should eq("error: unknown flag: --bogus\nusage: webb start [--insecure] [--show]\n")
+    result.stderr.should eq("error: unknown flag: --bogus\nusage: webb start [--show] [--insecure]\n")
     run_cli("help").stdout.should contain("webb start [--show] [--insecure | -k]")
+
+    positional = run_cli("start", "--show", "extra")
+    positional.status.should eq(2)
+    positional.stderr.should eq("error: unknown flag: extra\nusage: webb start [--show] [--insecure]\n")
   end
 end
 
@@ -2222,7 +2226,7 @@ describe "CLI against a live browser" do
     bad_depth = run_cli_live("ax-tree", "--depth", "abc")
     bad_depth.status.should eq(2)
     bad_depth.stdout.should be_empty
-    bad_depth.stderr.should start_with("error: invalid depth: ")
+    bad_depth.stderr.should eq("error: unknown flag: --depth\nusage: webb ax-tree [--depth N] [--json]\n")
 
     flag = run_cli_live("ax-tree", "--bogus")
     flag.status.should eq(2)

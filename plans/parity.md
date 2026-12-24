@@ -11,15 +11,20 @@ committed seed/export `plans/inventory/go_baseline.json`; keep this file a
 ## Where we are
 
 - **Current focus:** the port is feature-complete against the pin — every
-  legacy curated row is `ported` or an intentional divergence, and `cmdOpen`'s
-  ignored errors now match upstream. `rod` tracks release tag **v0.8.1** with no
-  webb code change needed. The parity ledger now runs on the canonical
-  **Porting CLI / SQLite** workflow (`porting.json`, store `plans/project/`,
-  export `plans/inventory/go_baseline.json`). What remains waits on a rodney
-  release.
+  curated row is `ported` or an intentional divergence. `vendor/rodney` moved
+  to `a842432` (two upstream commits): `d9c0373` fixed `start --show` via
+  `parseStartArgs`, and `a842432` migrated command argument parsing to Go's
+  `flag.FlagSet` (`start`, `reload`, `screenshot`, `ax-tree`, `ax-find`,
+  `ax-node`) — ported here with `src/go_flag_set.cr` plus all six new
+  upstream `TestParseStartArgs_*` tests. The former `cmdStart` `--show`
+  divergence is gone (`cmdStart` is now `ported`). `rod` tracks release tag
+  **v0.8.1** with no webb code change needed. The parity ledger runs on the
+  canonical **Porting CLI / SQLite** workflow (`porting.json`, store
+  `plans/project/`, export `plans/inventory/go_baseline.json`). What remains
+  waits on a rodney release.
 - **Next up (in order)** — details and commands in **Open work** below:
   1. Re-base / migrate the Porting ledger when `vendor/rodney` moves off
-     `v0.4.0` (blocked upstream).
+     `a842432` (blocked upstream).
   2. Optional: a Chrome-through-the-proxy example against a real HTTPS origin
      (`_proxy` is proven at the socket level today); do it only if someone asks
      — it is not parity work.
@@ -27,25 +32,25 @@ committed seed/export `plans/inventory/go_baseline.json`; keep this file a
   - `src/webb.cr` (state, asserts, accessibility, downloads): ported.
   - `src/cli.cr` (command implementations): ported command-by-command,
     including `--insecure` over a self-signed HTTPS origin.
-  - `spec/webb_spec.cr`: 100 examples. `spec/cli_spec.cr`: 139 examples (22
+  - `spec/webb_spec.cr`: 106 examples. `spec/cli_spec.cr`: 139 examples (22
     process-contract, 3 `_proxy`, 4 `start` session, 110 live-browser). Suite
-    total: 239 examples, 0 pending, 0 failures.
-  - **Porting ledger:** 220 rows — 145 `ported` (82 declarations + all 63
-    upstream tests), 2 `intentional_divergence`, 73 `missing` (test-file
-    helpers and notes examples newly discovered outside the legacy scope; see
-    [baseline and tooling](parity/baseline-and-tooling.md)). All legacy
-    decisions transferred strictly (147 reviewed rows).
+    total: 245 examples, 0 pending, 0 failures.
+  - **Porting ledger:** 234 rows — 154 `ported` (85 declarations + all 69
+    upstream tests), 1 `intentional_divergence` (`setSysProcAttr`), 79 `missing`
+    (test-file helpers and notes examples newly discovered outside the legacy
+    scope, plus the six new `TestParseStartArgs_*` function rows; see
+    [baseline and tooling](parity/baseline-and-tooling.md)).
   - **Porting store:** `plans/project/`, project
-    `ba372b3e26d6bc048521ef1f01c464ef`, revision 0; seed/export
-    `plans/inventory/go_baseline.json`; planning scope inline in `porting.json`
-    (mirrored in `plans/inventory/go_scope.json`).
-  - **Porting gates (2026-12-23, CLI v0.1.6):** `inventory` 220 rows ·
-    `audit --include-tests` ok (220 rows / 220 discovered / 0 errors) ·
-    `reconcile --typed --include-tests` `analyzed` (220 mappings, 151 surfaces,
-    0 diagnostics; one warning for 4 failed test-provider reports).
-  - **Other gates (2026-12-23, rod v0.8.1):** `make format`, `make lint` (5
-    files), `make test` (239 examples), `make build` (CLI), and `make docs-lint`
-    all pass.
+    `8153c3e62cd485d5a5f12378b06a3fce`, revision 0; seed/export
+    `plans/inventory/go_baseline.json` at `a842432`; planning scope inline in
+    `porting.json` (mirrored in `plans/inventory/go_scope.json`).
+  - **Porting gates (2026-12-23, CLI v0.1.6):** `inventory` 234 rows ·
+    `audit --include-tests` ok (234 rows / 234 discovered / 0 errors) ·
+    `reconcile --typed --include-tests` `analyzed` (234 mappings, 159 surfaces,
+    0 diagnostics; one warning for 5 failed test-provider reports).
+  - **Other gates (2026-12-23, rod v0.8.1):** `make format`, `make lint`
+    (6 files), `make test` (245 examples), `make build` (CLI), and
+    `make docs-lint` all pass.
   - **Docs:** `README.md` and `docs/*.md` re-verified against the built CLI on
     2026-11-20 (every example captured from a live session; README borrows the
     upstream README's wording and adds verified sample output).
@@ -72,8 +77,12 @@ committed seed/export `plans/inventory/go_baseline.json`; keep this file a
   - Suite runtime tracks host load (`uptime`): ~40 s idle, minutes at load > 20.
     Chrome launch retries three times because it intermittently loses the
     debug-URL race under load.
-- **Last port commit:** `port: match cmdOpen's ignored upstream errors`
-  (`1ad7a6e`); the latest pin migration/open items are tracked in this file.
+  - Go `flag.FlagSet` semantics live in `src/go_flag_set.cr` (single/double
+    dashes, `=value`, bools not consuming the next arg, stop at first
+    positional/`--`, Go error text). Use it for any newly ported flag parser
+    instead of hand-rolled loops.
+- **Last port commit:** `port: adopt Go flag.FlagSet argument parsing` (with
+  `vendor/rodney` `a842432`); details in [history-cli](history-cli.md).
 
 ## How features are sliced
 
@@ -95,7 +104,7 @@ No per-row porting work is queued: every legacy curated row is `ported` or an
 intentional divergence, `type` included. What remains is the **Open work** list
 below — one item blocked on a rodney release plus one optional, non-parity
 idea. Nothing there is actionable until upstream rodney moves. New port work
-only appears when `vendor/rodney` moves off `v0.4.0`; `plans/history-cli.md`
+only appears when `vendor/rodney` moves off `a842432`; `plans/history-cli.md`
 records how each closed block got there.
 
 Gates first, always:
@@ -117,10 +126,10 @@ red.
 
 Ordered; take the first unchecked item. Each is one commit with its gates.
 Nothing here is actionable today: item 1 waits on `vendor/rodney` moving off
-`v0.4.0`, and item 2 is optional, non-parity work.
+`a842432`, and item 2 is optional, non-parity work.
 
 - [ ] **Re-base / migrate the Porting ledger on a pin change** — blocked until
-      `vendor/rodney` moves off `v0.4.0`: use the Porting skill's reviewed
+      `vendor/rodney` moves off `a842432`: use the Porting skill's reviewed
       `vendor-diff` / `refresh` / `migrate` workflow, then re-verify changed
       rows and export `plans/inventory/go_baseline.json`; never append rows
       across releases.
@@ -141,10 +150,13 @@ Reference for what is already ported; do not re-open without a divergence:
 - File uploads: `TestFile_SetFileOnInput` and `TestFile_MultipleFiles` are the
   `.file browser parity` examples.
 - AX tree/find/node, assert family, argument parsing, state-dir resolution,
-  data-URL/download helpers, and scope flags: 60 ported test rows.
+  data-URL/download helpers, and scope flags: 60 legacy ported test rows.
+- `TestParseStartArgs_*` (all 6 upstream tests) map to
+  `spec/webb_spec.cr` `.parse_start_args`; the new
+  `parseStartArgs`/`findUnknownFlag` declaration rows are `ported`.
 - `--insecure` over self-signed HTTPS: both upstream subtests are the
   `--insecure with a self-signed certificate` examples. The ledger includes all
-  63 upstream tests.
+  69 upstream tests.
 - Exported Go API surface: `State` with matching JSON keys.
 
 ## Plan pages

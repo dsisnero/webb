@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "old_id": "main.go::function::init#occ:v1:51480baf1073339a45003e1473abd5ff3d3924e225b7ea42bd2939fb9b54dae9",
+  "new_id": "main.go::function::init#occ:v1:5e075be22a5ea3827ad541b98679c06237756d3f92f5c15bc12ccb1dce046526",
+  "proposal_sha256": "6887b1c7cae6bc8e682977b92a26d78eb89eb394f1826b1ab25424f06f4a2d00",
+  "reviewer": "opencode",
+  "basis": "Go's two init functions in main.go moved line spans after adding flag parsing, so their occurrence IDs re-keyed; the reviewed ledger split rows are identical (both cover ROD_TIMEOUT and SIGPIPE setup), so the old-to-new pairings preserve the same decision, references and notes for both occurrences.",
+  "mappings": [
+    {
+      "old_id": "main.go::function::init#occ:v1:51480baf1073339a45003e1473abd5ff3d3924e225b7ea42bd2939fb9b54dae9",
+      "new_id": "main.go::function::init#occ:v1:5e075be22a5ea3827ad541b98679c06237756d3f92f5c15bc12ccb1dce046526"
+    },
+    {
+      "old_id": "main.go::function::init#occ:v1:78a3001f8944e2c8eca90c7632b9bd45dade36c25ffa4309314e385b779b3bda",
+      "new_id": "main.go::function::init#occ:v1:67aa9918e32bc66c57c4811218b8296f24c5bfbae998480b5c0d06dac46268ec"
+    }
+  ],
+  "expected_revision": {
+    "project_id": "1eef6c4671ffb84e0de6fddffe9ddbbd",
+    "number": 0
+  },
+  "operation_id": "vendor-refresh-6887b1c7cae6",
+  "dry_run": true
+}

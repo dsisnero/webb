@@ -1,0 +1,14 @@
+{
+  "workflow": {
+    "refresh": {
+      "old_manifest": {
+        "path": "plans/generated/parity/go/refresh-a842432/old_manifest.json",
+        "sha256": "7d1fff5de7366aede8dd151335dd31ceb151e7eb4dfd5d4bdcd39b0f13111707"
+      },
+      "new_manifest": {
+        "path": "plans/generated/parity/go/refresh-a842432/new_manifest.json",
+        "sha256": "fd75d353ddefb808080b61273e90d4d7af2aef004856f3db27cd5f3cd94c4c38"
+      }
+    }
+  }
+}

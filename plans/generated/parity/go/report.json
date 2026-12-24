@@ -178,6 +178,18 @@
       "target_owner": "webb"
     },
     {
+      "source_id": "main.go::function::findUnknownFlag",
+      "source_name": "findUnknownFlag",
+      "source_kind": "function",
+      "canonical": "find_unknown_flag",
+      "target_id": "src/go_flag_set.cr::method::Webb.GoFlagSet.find_unknown_flag",
+      "target_name": "Webb.GoFlagSet.find_unknown_flag",
+      "target_kind": "method",
+      "status": "matched",
+      "basis": "direct",
+      "target_owner": "go_flag_set"
+    },
+    {
       "source_id": "main.go::function::main",
       "source_name": "main",
       "source_kind": "function",
@@ -186,7 +198,7 @@
       "basis": "direct"
     },
     {
-      "source_id": "main.go::function::init#occ:v1:78a3001f8944e2c8eca90c7632b9bd45dade36c25ffa4309314e385b779b3bda",
+      "source_id": "main.go::function::init#occ:v1:67aa9918e32bc66c57c4811218b8296f24c5bfbae998480b5c0d06dac46268ec",
       "source_name": "init",
       "source_kind": "function",
       "canonical": "init",
@@ -200,6 +212,18 @@
       "canonical": "with_page",
       "target_id": "src/webb.cr::method::Webb.with_page",
       "target_name": "Webb.with_page",
+      "target_kind": "method",
+      "status": "matched",
+      "basis": "direct",
+      "target_owner": "webb"
+    },
+    {
+      "source_id": "main.go::function::parseStartArgs",
+      "source_name": "parseStartArgs",
+      "source_kind": "function",
+      "canonical": "parse_start_args",
+      "target_id": "src/webb.cr::method::Webb.parse_start_args",
+      "target_name": "Webb.parse_start_args",
       "target_kind": "method",
       "status": "matched",
       "basis": "direct",
@@ -754,7 +778,7 @@
       "basis": "direct"
     },
     {
-      "source_id": "main.go::function::init#occ:v1:51480baf1073339a45003e1473abd5ff3d3924e225b7ea42bd2939fb9b54dae9",
+      "source_id": "main.go::function::init#occ:v1:5e075be22a5ea3827ad541b98679c06237756d3f92f5c15bc12ccb1dce046526",
       "source_name": "init",
       "source_kind": "function",
       "canonical": "init",
@@ -1514,6 +1538,54 @@
       "basis": "direct"
     },
     {
+      "source_id": "main_test.go::function::TestParseStartArgs_NoFlags",
+      "source_name": "TestParseStartArgs_NoFlags",
+      "source_kind": "function",
+      "canonical": "test_parse_start_args_no_flags",
+      "status": "unmapped_source",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::function::TestParseStartArgs_ShowFlag",
+      "source_name": "TestParseStartArgs_ShowFlag",
+      "source_kind": "function",
+      "canonical": "test_parse_start_args_show_flag",
+      "status": "unmapped_source",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::function::TestParseStartArgs_InsecureFlag",
+      "source_name": "TestParseStartArgs_InsecureFlag",
+      "source_kind": "function",
+      "canonical": "test_parse_start_args_insecure_flag",
+      "status": "unmapped_source",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::function::TestParseStartArgs_InsecureShortFlag",
+      "source_name": "TestParseStartArgs_InsecureShortFlag",
+      "source_kind": "function",
+      "canonical": "test_parse_start_args_insecure_short_flag",
+      "status": "unmapped_source",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::function::TestParseStartArgs_ShowAndInsecure",
+      "source_name": "TestParseStartArgs_ShowAndInsecure",
+      "source_kind": "function",
+      "canonical": "test_parse_start_args_show_and_insecure",
+      "status": "unmapped_source",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::function::TestParseStartArgs_UnknownFlag",
+      "source_name": "TestParseStartArgs_UnknownFlag",
+      "source_kind": "function",
+      "canonical": "test_parse_start_args_unknown_flag",
+      "status": "unmapped_source",
+      "basis": "direct"
+    },
+    {
       "source_id": "main_test.go::function::TestInsecureFlag_WithSelfSignedCert",
       "source_name": "TestInsecureFlag_WithSelfSignedCert",
       "source_kind": "function",
@@ -2004,6 +2076,54 @@
       "basis": "direct"
     },
     {
+      "source_id": "main_test.go::test::TestParseStartArgs_InsecureFlag",
+      "source_name": "TestParseStartArgs_InsecureFlag",
+      "source_kind": "test",
+      "canonical": "test_parse_start_args_insecure_flag",
+      "status": "unmapped_source",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::test::TestParseStartArgs_InsecureShortFlag",
+      "source_name": "TestParseStartArgs_InsecureShortFlag",
+      "source_kind": "test",
+      "canonical": "test_parse_start_args_insecure_short_flag",
+      "status": "unmapped_source",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::test::TestParseStartArgs_NoFlags",
+      "source_name": "TestParseStartArgs_NoFlags",
+      "source_kind": "test",
+      "canonical": "test_parse_start_args_no_flags",
+      "status": "unmapped_source",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::test::TestParseStartArgs_ShowAndInsecure",
+      "source_name": "TestParseStartArgs_ShowAndInsecure",
+      "source_kind": "test",
+      "canonical": "test_parse_start_args_show_and_insecure",
+      "status": "unmapped_source",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::test::TestParseStartArgs_ShowFlag",
+      "source_name": "TestParseStartArgs_ShowFlag",
+      "source_kind": "test",
+      "canonical": "test_parse_start_args_show_flag",
+      "status": "unmapped_source",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::test::TestParseStartArgs_UnknownFlag",
+      "source_name": "TestParseStartArgs_UnknownFlag",
+      "source_kind": "test",
+      "canonical": "test_parse_start_args_unknown_flag",
+      "status": "unmapped_source",
+      "basis": "direct"
+    },
+    {
       "source_id": "main_test.go::test::TestResolveStateDir_AutoFallsBackToGlobal",
       "source_name": "TestResolveStateDir_AutoFallsBackToGlobal",
       "source_kind": "test",
@@ -2187,6 +2307,18 @@
       "details": "arity 2->1"
     },
     {
+      "source_id": "main.go::function::findUnknownFlag",
+      "target_id": "src/go_flag_set.cr::method::Webb.GoFlagSet.find_unknown_flag",
+      "status": "surface_match",
+      "arity_match": true,
+      "source_arity": 2,
+      "target_arity": 2,
+      "return_type_match": true,
+      "source_return": "string",
+      "target_return": "String",
+      "details": "arity 2->2"
+    },
+    {
       "source_id": "main.go::function::main",
       "status": "surface_unmodeled",
       "arity_match": false,
@@ -2196,7 +2328,7 @@
       "details": "no target method surface"
     },
     {
-      "source_id": "main.go::function::init#occ:v1:78a3001f8944e2c8eca90c7632b9bd45dade36c25ffa4309314e385b779b3bda",
+      "source_id": "main.go::function::init#occ:v1:67aa9918e32bc66c57c4811218b8296f24c5bfbae998480b5c0d06dac46268ec",
       "status": "surface_unmodeled",
       "arity_match": false,
       "source_arity": 0,
@@ -2215,6 +2347,18 @@
       "source_return": "(*State, *rod.Browser, *rod.Page)",
       "target_return": "{State, Rod::Browser, Rod::Page}",
       "details": "arity 0->0 return (*State, *rod.Browser, *rod.Page)->{State, Rod::Browser, Rod::Page}"
+    },
+    {
+      "source_id": "main.go::function::parseStartArgs",
+      "target_id": "src/webb.cr::method::Webb.parse_start_args",
+      "status": "surface_match",
+      "arity_match": true,
+      "source_arity": 1,
+      "target_arity": 1,
+      "return_type_match": false,
+      "source_return": "(ignoreCertErrors bool, headless bool, err error)",
+      "target_return": "{Bool, Bool, String?}",
+      "details": "arity 1->1 return (ignoreCertErrors bool, headless bool, err error)->{Bool, Bool, String?}"
     },
     {
       "source_id": "main.go::function::cmdStart",
@@ -2688,7 +2832,7 @@
       "details": "no target method surface"
     },
     {
-      "source_id": "main.go::function::init#occ:v1:51480baf1073339a45003e1473abd5ff3d3924e225b7ea42bd2939fb9b54dae9",
+      "source_id": "main.go::function::init#occ:v1:5e075be22a5ea3827ad541b98679c06237756d3f92f5c15bc12ccb1dce046526",
       "status": "surface_unmodeled",
       "arity_match": false,
       "source_arity": 0,
@@ -3501,6 +3645,60 @@
       "details": "no target method surface"
     },
     {
+      "source_id": "main_test.go::function::TestParseStartArgs_NoFlags",
+      "status": "surface_unmodeled",
+      "arity_match": false,
+      "source_arity": 1,
+      "target_arity": 0,
+      "return_type_match": false,
+      "details": "no target method surface"
+    },
+    {
+      "source_id": "main_test.go::function::TestParseStartArgs_ShowFlag",
+      "status": "surface_unmodeled",
+      "arity_match": false,
+      "source_arity": 1,
+      "target_arity": 0,
+      "return_type_match": false,
+      "details": "no target method surface"
+    },
+    {
+      "source_id": "main_test.go::function::TestParseStartArgs_InsecureFlag",
+      "status": "surface_unmodeled",
+      "arity_match": false,
+      "source_arity": 1,
+      "target_arity": 0,
+      "return_type_match": false,
+      "details": "no target method surface"
+    },
+    {
+      "source_id": "main_test.go::function::TestParseStartArgs_InsecureShortFlag",
+      "status": "surface_unmodeled",
+      "arity_match": false,
+      "source_arity": 1,
+      "target_arity": 0,
+      "return_type_match": false,
+      "details": "no target method surface"
+    },
+    {
+      "source_id": "main_test.go::function::TestParseStartArgs_ShowAndInsecure",
+      "status": "surface_unmodeled",
+      "arity_match": false,
+      "source_arity": 1,
+      "target_arity": 0,
+      "return_type_match": false,
+      "details": "no target method surface"
+    },
+    {
+      "source_id": "main_test.go::function::TestParseStartArgs_UnknownFlag",
+      "status": "surface_unmodeled",
+      "arity_match": false,
+      "source_arity": 1,
+      "target_arity": 0,
+      "return_type_match": false,
+      "details": "no target method surface"
+    },
+    {
       "source_id": "main_test.go::function::TestInsecureFlag_WithSelfSignedCert",
       "status": "surface_unmodeled",
       "arity_match": false,
@@ -4007,7 +4205,7 @@
     {
       "source_id": "main.go::function::cmdStart",
       "kind": "function",
-      "inventory_status": "intentional_divergence",
+      "inventory_status": "ported",
       "map_status": "matched",
       "divergence": "-",
       "target_name": "Webb.CLI.cmd_start",
@@ -4226,6 +4424,19 @@
       "basis": "direct"
     },
     {
+      "source_id": "main.go::function::findUnknownFlag",
+      "kind": "function",
+      "inventory_status": "ported",
+      "map_status": "matched",
+      "divergence": "-",
+      "target_name": "Webb.GoFlagSet.find_unknown_flag",
+      "entity_id": "main.go::function::findUnknownFlag",
+      "target_id": "src/go_flag_set.cr::method::Webb.GoFlagSet.find_unknown_flag",
+      "target_file": "src/go_flag_set.cr",
+      "target_owner": "go_flag_set",
+      "basis": "direct"
+    },
+    {
       "source_id": "main.go::function::formatAXNodeDetail",
       "kind": "function",
       "inventory_status": "ported",
@@ -4356,23 +4567,23 @@
       "basis": "direct"
     },
     {
-      "source_id": "main.go::function::init#occ:v1:51480baf1073339a45003e1473abd5ff3d3924e225b7ea42bd2939fb9b54dae9",
+      "source_id": "main.go::function::init#occ:v1:5e075be22a5ea3827ad541b98679c06237756d3f92f5c15bc12ccb1dce046526",
       "kind": "function",
       "inventory_status": "ported",
       "map_status": "unmapped",
       "divergence": "falsely_ported",
       "target_name": "-",
-      "entity_id": "main.go::function::init#occ:v1:51480baf1073339a45003e1473abd5ff3d3924e225b7ea42bd2939fb9b54dae9",
+      "entity_id": "main.go::function::init#occ:v1:5e075be22a5ea3827ad541b98679c06237756d3f92f5c15bc12ccb1dce046526",
       "basis": "direct"
     },
     {
-      "source_id": "main.go::function::init#occ:v1:78a3001f8944e2c8eca90c7632b9bd45dade36c25ffa4309314e385b779b3bda",
+      "source_id": "main.go::function::init#occ:v1:67aa9918e32bc66c57c4811218b8296f24c5bfbae998480b5c0d06dac46268ec",
       "kind": "function",
       "inventory_status": "ported",
       "map_status": "unmapped",
       "divergence": "falsely_ported",
       "target_name": "-",
-      "entity_id": "main.go::function::init#occ:v1:78a3001f8944e2c8eca90c7632b9bd45dade36c25ffa4309314e385b779b3bda",
+      "entity_id": "main.go::function::init#occ:v1:67aa9918e32bc66c57c4811218b8296f24c5bfbae998480b5c0d06dac46268ec",
       "basis": "direct"
     },
     {
@@ -4430,6 +4641,19 @@
       "target_name": "Webb.parse_assert_args",
       "entity_id": "main.go::function::parseAssertArgs",
       "target_id": "src/webb.cr::method::Webb.parse_assert_args",
+      "target_file": "src/webb.cr",
+      "target_owner": "webb",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main.go::function::parseStartArgs",
+      "kind": "function",
+      "inventory_status": "ported",
+      "map_status": "matched",
+      "divergence": "-",
+      "target_name": "Webb.parse_start_args",
+      "entity_id": "main.go::function::parseStartArgs",
+      "target_id": "src/webb.cr::method::Webb.parse_start_args",
       "target_file": "src/webb.cr",
       "target_owner": "webb",
       "basis": "direct"
@@ -5151,6 +5375,66 @@
       "basis": "direct"
     },
     {
+      "source_id": "main_test.go::function::TestParseStartArgs_InsecureFlag",
+      "kind": "function",
+      "inventory_status": "missing",
+      "map_status": "unmapped",
+      "divergence": "-",
+      "target_name": "-",
+      "entity_id": "main_test.go::function::TestParseStartArgs_InsecureFlag",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::function::TestParseStartArgs_InsecureShortFlag",
+      "kind": "function",
+      "inventory_status": "missing",
+      "map_status": "unmapped",
+      "divergence": "-",
+      "target_name": "-",
+      "entity_id": "main_test.go::function::TestParseStartArgs_InsecureShortFlag",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::function::TestParseStartArgs_NoFlags",
+      "kind": "function",
+      "inventory_status": "missing",
+      "map_status": "unmapped",
+      "divergence": "-",
+      "target_name": "-",
+      "entity_id": "main_test.go::function::TestParseStartArgs_NoFlags",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::function::TestParseStartArgs_ShowAndInsecure",
+      "kind": "function",
+      "inventory_status": "missing",
+      "map_status": "unmapped",
+      "divergence": "-",
+      "target_name": "-",
+      "entity_id": "main_test.go::function::TestParseStartArgs_ShowAndInsecure",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::function::TestParseStartArgs_ShowFlag",
+      "kind": "function",
+      "inventory_status": "missing",
+      "map_status": "unmapped",
+      "divergence": "-",
+      "target_name": "-",
+      "entity_id": "main_test.go::function::TestParseStartArgs_ShowFlag",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::function::TestParseStartArgs_UnknownFlag",
+      "kind": "function",
+      "inventory_status": "missing",
+      "map_status": "unmapped",
+      "divergence": "-",
+      "target_name": "-",
+      "entity_id": "main_test.go::function::TestParseStartArgs_UnknownFlag",
+      "basis": "direct"
+    },
+    {
       "source_id": "main_test.go::function::TestResolveStateDir_AutoFallsBackToGlobal",
       "kind": "function",
       "inventory_status": "missing",
@@ -5851,6 +6135,66 @@
       "basis": "direct"
     },
     {
+      "source_id": "main_test.go::test::TestParseStartArgs_InsecureFlag",
+      "kind": "test",
+      "inventory_status": "ported",
+      "map_status": "unmapped",
+      "divergence": "falsely_ported",
+      "target_name": "-",
+      "entity_id": "main_test.go::test::TestParseStartArgs_InsecureFlag",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::test::TestParseStartArgs_InsecureShortFlag",
+      "kind": "test",
+      "inventory_status": "ported",
+      "map_status": "unmapped",
+      "divergence": "falsely_ported",
+      "target_name": "-",
+      "entity_id": "main_test.go::test::TestParseStartArgs_InsecureShortFlag",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::test::TestParseStartArgs_NoFlags",
+      "kind": "test",
+      "inventory_status": "ported",
+      "map_status": "unmapped",
+      "divergence": "falsely_ported",
+      "target_name": "-",
+      "entity_id": "main_test.go::test::TestParseStartArgs_NoFlags",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::test::TestParseStartArgs_ShowAndInsecure",
+      "kind": "test",
+      "inventory_status": "ported",
+      "map_status": "unmapped",
+      "divergence": "falsely_ported",
+      "target_name": "-",
+      "entity_id": "main_test.go::test::TestParseStartArgs_ShowAndInsecure",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::test::TestParseStartArgs_ShowFlag",
+      "kind": "test",
+      "inventory_status": "ported",
+      "map_status": "unmapped",
+      "divergence": "falsely_ported",
+      "target_name": "-",
+      "entity_id": "main_test.go::test::TestParseStartArgs_ShowFlag",
+      "basis": "direct"
+    },
+    {
+      "source_id": "main_test.go::test::TestParseStartArgs_UnknownFlag",
+      "kind": "test",
+      "inventory_status": "ported",
+      "map_status": "unmapped",
+      "divergence": "falsely_ported",
+      "target_name": "-",
+      "entity_id": "main_test.go::test::TestParseStartArgs_UnknownFlag",
+      "basis": "direct"
+    },
+    {
       "source_id": "main_test.go::test::TestResolveStateDir_AutoFallsBackToGlobal",
       "kind": "test",
       "inventory_status": "ported",
@@ -5973,6 +6317,6 @@
   ],
   "diagnostics": [],
   "warnings": [
-    "declaration discovery is complete; 4 test-provider report(s) failed"
+    "declaration discovery is complete; 5 test-provider report(s) failed"
   ]
 }

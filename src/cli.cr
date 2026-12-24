@@ -209,28 +209,15 @@ module Webb
 
     # Command implementations
     private def self.cmd_start(args : Array(String))
-      ignore_cert_errors = false
-
-      args.each do |arg|
-        case arg
-        when "--insecure", "-k"
-          ignore_cert_errors = true
-        when "--show"
-          # Intentional divergence: upstream's help.txt advertises this flag, but
-          # Go's cmdStart validation loop rejects it with "unknown flag: --show".
-          # Crystal keeps the advertised feature working. See plans/parity.md.
-        else
-          Webb.fatal("unknown flag: #{arg}\nusage: webb start [--insecure] [--show]")
-        end
+      ignore_cert_errors, headless, parse_error = Webb.parse_start_args(args)
+      if parse_error
+        Webb.fatal(parse_error)
       end
 
       # Check if already running. Go only cleans up when the saved browser
       # actually answers a connection: a stale or corrupt state file is left in
       # place, nothing is printed, and the launch below overwrites it.
       close_running_session
-
-      # Parse flags
-      headless = !args.includes?("--show")
 
       data_dir = File.join(Webb.state_dir, "chrome-data")
       Dir.mkdir_p(data_dir)
@@ -570,9 +557,13 @@ module Webb
     end
 
     private def self.cmd_reload(args : Array(String))
-      hard = args.includes?("--hard")
+      hard_flag = Webb::GoFlagSet::BoolHandle.new(false)
+      flags = Webb::GoFlagSet.new
+      flags.define_bool("hard", hard_flag)
+      # Go ignores fs.Parse's error here (main.go:615-624).
+      flags.parse(args)
       _, _, page = Webb.with_page
-      if hard
+      if hard_flag.value?
         begin
           Cdp::Page::Reload.new(true, nil, nil).call(page)
         rescue ex
@@ -1061,44 +1052,27 @@ module Webb
     end
 
     private def self.cmd_screenshot(args : Array(String))
-      width = 1280
-      height = 0
-      full_page = true
-
-      positional = [] of String
-      i = 0
-      while i < args.size
-        case args[i]
-        when "-w", "--width"
-          flag = args[i]
-          i += 1
-          if i >= args.size
-            Webb.fatal("missing value for #{flag}")
-          end
-          width = parse_dimension("width", args[i])
-        when "-h", "--height"
-          flag = args[i]
-          i += 1
-          if i >= args.size
-            Webb.fatal("missing value for #{flag}")
-          end
-          height = parse_dimension("height", args[i])
-          full_page = false
-        else
-          positional << args[i]
-        end
-        i += 1
+      width = Webb::GoFlagSet::IntHandle.new(1280_i64)
+      height = Webb::GoFlagSet::IntHandle.new(0_i64)
+      flags = Webb::GoFlagSet.new
+      flags.define_int("width", width)
+      flags.define_int("w", width)
+      flags.define_int("height", height)
+      flags.define_int("h", height)
+      if error = flags.parse(args)
+        Webb.fatal(error)
       end
+      full_page = !(flags.visited?("height") || flags.visited?("h"))
 
-      file = positional.size > 0 ? positional[0] : Webb.next_available_file("screenshot", ".png")
+      file = flags.narg > 0 ? flags.arg(0) : Webb.next_available_file("screenshot", ".png")
 
       _, _, page = Webb.with_page
 
-      viewport_height = height == 0 ? 720 : height
+      viewport_height = height.value == 0 ? 720_i64 : height.value
       begin
         page.set_viewport(Cdp::Emulation::SetDeviceMetricsOverride.new(
-          width: width.to_i64,
-          height: viewport_height.to_i64,
+          width: width.value,
+          height: viewport_height,
           device_scale_factor: 1.0,
           mobile: false,
           scale: nil,
@@ -1127,13 +1101,6 @@ module Webb
         Webb.fatal("failed to write screenshot: #{Webb.go_path_error("open", file, ex)}")
       end
       puts file
-    end
-
-    # Parses a screenshot dimension, fataling with Go's `<label>: <error>` text.
-    private def self.parse_dimension(label : String, value : String) : Int64
-      value.to_i64
-    rescue ex
-      Webb.fatal("invalid #{label}: #{ex.message}")
     end
 
     private def self.cmd_screenshot_el(args : Array(String))
@@ -1372,30 +1339,18 @@ module Webb
     end
 
     private def self.cmd_ax_tree(args : Array(String))
-      depth : Int64? = nil
-      json_output = false
-
-      i = 0
-      while i < args.size
-        case args[i]
-        when "--depth"
-          i += 1
-          if i >= args.size
-            Webb.fatal("missing value for --depth")
-          end
-          depth = begin
-            args[i].to_i64
-          rescue ex
-            # Go: `fatal("invalid depth: %v", err)` around strconv.Atoi.
-            Webb.fatal("invalid depth: #{ex.message}")
-          end
-        when "--json"
-          json_output = true
-        else
-          Webb.fatal("unknown flag: #{args[i]}\nusage: webb ax-tree [--depth N] [--json]")
-        end
-        i += 1
+      depth_value = Webb::GoFlagSet::IntHandle.new(0_i64)
+      json_output = Webb::GoFlagSet::BoolHandle.new(false)
+      flags = Webb::GoFlagSet.new
+      flags.define_int("depth", depth_value)
+      flags.define_bool("json", json_output)
+      if flags.parse(args)
+        Webb.fatal("unknown flag: #{Webb::GoFlagSet.find_unknown_flag(args, flags)}\nusage: webb ax-tree [--depth N] [--json]")
       end
+      if flags.narg > 0
+        Webb.fatal("unknown flag: #{flags.arg(0)}\nusage: webb ax-tree [--depth N] [--json]")
+      end
+      depth : Int64? = flags.visited?("depth") ? depth_value.value : nil
 
       _, _, page = Webb.with_page
       result = begin
@@ -1404,7 +1359,7 @@ module Webb
         Webb.fatal("failed to get accessibility tree: #{ex.message}")
       end
 
-      if json_output
+      if json_output.value?
         puts Webb.format_ax_tree_json(result.nodes)
       else
         print Webb.format_ax_tree(result.nodes)
@@ -1412,36 +1367,23 @@ module Webb
     end
 
     private def self.cmd_ax_find(args : Array(String))
-      name = ""
-      role = ""
-      json_output = false
-
-      i = 0
-      while i < args.size
-        case args[i]
-        when "--name"
-          i += 1
-          if i >= args.size
-            Webb.fatal("missing value for --name")
-          end
-          name = args[i]
-        when "--role"
-          i += 1
-          if i >= args.size
-            Webb.fatal("missing value for --role")
-          end
-          role = args[i]
-        when "--json"
-          json_output = true
-        else
-          Webb.fatal("unknown flag: #{args[i]}\nusage: webb ax-find [--name N] [--role R] [--json]")
-        end
-        i += 1
+      name = Webb::GoFlagSet::StringHandle.new("")
+      role = Webb::GoFlagSet::StringHandle.new("")
+      json_output = Webb::GoFlagSet::BoolHandle.new(false)
+      flags = Webb::GoFlagSet.new
+      flags.define_string("name", name)
+      flags.define_string("role", role)
+      flags.define_bool("json", json_output)
+      if flags.parse(args)
+        Webb.fatal("unknown flag: #{Webb::GoFlagSet.find_unknown_flag(args, flags)}\nusage: webb ax-find [--name N] [--role R] [--json]")
+      end
+      if flags.narg > 0
+        Webb.fatal("unknown flag: #{flags.arg(0)}\nusage: webb ax-find [--name N] [--role R] [--json]")
       end
 
       _, _, page = Webb.with_page
       nodes = begin
-        Webb.query_ax_nodes(page, name, role)
+        Webb.query_ax_nodes(page, name.value, role.value)
       rescue ex
         Webb.fatal("query failed: #{ex.message}")
       end
@@ -1451,7 +1393,7 @@ module Webb
         exit(1)
       end
 
-      if json_output
+      if json_output.value?
         puts nodes.to_pretty_json
       else
         print Webb.format_ax_node_list(nodes)
@@ -1459,22 +1401,25 @@ module Webb
     end
 
     private def self.cmd_ax_node(args : Array(String))
+      # Go pre-extracts the exact --json token before flag parsing so it may
+      # appear after the positional selector (main.go:1570-1595).
       json_output = false
-      positional = [] of String
-
+      filtered = [] of String
       args.each do |arg|
-        case arg
-        when "--json"
+        if arg == "--json"
           json_output = true
         else
-          positional << arg
+          filtered << arg
         end
       end
 
-      if positional.size < 1
+      flags = Webb::GoFlagSet.new
+      # Go ignores fs.Parse's error here (there are no registered flags).
+      flags.parse(filtered)
+      if flags.narg < 1
         Webb.fatal("usage: webb ax-node <selector> [--json]")
       end
-      selector = positional[0]
+      selector = flags.arg(0)
 
       _, _, page = Webb.with_page
       node = begin

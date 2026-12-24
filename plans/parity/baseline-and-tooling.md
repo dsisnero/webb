@@ -8,19 +8,21 @@
 
 | Metric | Value |
 |---|---|
-| Porting ledger rows | 220 rows: 145 `ported` (82 declarations + 63 tests) + 73 `missing` (newly discovered test-file helpers and notes examples; see below) + 2 `intentional_divergence` |
+| Upstream pin | `vendor/rodney` `a842432246f39775ccb14f0de72565b2c216b5b6` (`v0.4.0-2-g`, two commits after `v0.4.0`: `--show` fix and Go `flag.FlagSet` argument parsing) |
+| Porting ledger rows | 234 rows: 154 `ported` (85 declarations + 69 tests) + 79 `missing` (newly discovered test-file helpers/notes examples and the 6 new `TestParseStartArgs_*` function rows; see below) + 1 `intentional_divergence` |
 | Legacy ledger | 146 rows in `plans/inventory/go_port_inventory.tsv` (83 declarations + 63 tests); the combined `init` row became two occurrence rows during import (147 reviewed rows) |
 | Porting CLI | `v0.1.6` verified via the installed `porting-parity` resolver; capabilities: `native_discovery`, `typed_extraction`, `sqlite`, `typed_reconcile`, `process_backend`, `process_verification` all true; protocol v1 |
-| Porting store | `plans/project/` (gitignored), project `ba372b3e26d6bc048521ef1f01c464ef`, revision 0 |
-| Export / seed | `plans/inventory/go_baseline.json` (220 rows); planning scope inline in `porting.json`, mirrored in `plans/inventory/go_scope.json` |
-| Audit (`--include-tests`) | PASS: 220 rows, 220 discovered, 0 missing, 0 stale, 0 errors, 0 warnings |
-| Typed reconcile (`--include-tests`, `--target-include src`) | status `analyzed`, 220 mappings (74 matched, 2 ambiguous, 144 unmapped_source), 151 surfaces, 0 diagnostics; one warning (4 test-provider reports failed) |
-| Crystal specs | 2 files, 239 examples, 0 failures, 0 pending (2026-12-23) |
+| Porting store | `plans/project/` (gitignored), project `8153c3e62cd485d5a5f12378b06a3fce`, revision 0 |
+| Export / seed | `plans/inventory/go_baseline.json` (234 rows); planning scope inline in `porting.json`, mirrored in `plans/inventory/go_scope.json` |
+| Audit (`--include-tests`) | PASS: 234 rows, 234 discovered, 0 missing, 0 stale, 0 errors, 0 warnings |
+| Typed reconcile (`--include-tests`, `--target-include src`) | status `analyzed`, 234 mappings (76 matched, 2 ambiguous, 156 unmapped_source), 159 surfaces, 0 diagnostics; one warning (5 test-provider reports failed) |
+| Crystal specs | 2 files, 245 examples, 0 failures, 0 pending (2026-12-23) |
 
-The 73 `missing` rows are declarations the Porting CLI discovered outside the
-legacy curated scope: all 63 `main_test.go::function::Test*` rows (the legacy
-ledger tracked only their `::test::` counterparts), 7 `main_test.go` fixture
-handlers (`handle*`, `navigateTo`), `main_test.go::type::testEnv`, and the two
+The 79 `missing` rows are declarations the Porting CLI discovered outside the
+legacy curated scope: all 69 `main_test.go::function::Test*` rows (the legacy
+ledger tracked only their `::test::` counterparts, including the six new
+`TestParseStartArgs_*` functions), 7 `main_test.go` fixture handlers (`handle*`,
+`navigateTo`), `main_test.go::type::testEnv`, and the two
 `notes/gvisor-screenshots/screenshot_test.go` helpers. They are not unported
 commands; `worklist` lists them as structural gaps if the scope is widened.
 
@@ -59,15 +61,49 @@ import-repair workflow:
   documentation reference (not by downgrading statuses), then exported and
   compared with the seed: same 220 IDs, statuses and notes; only those two rows
   gained the documentation reference.
-- Live store seeded from the exported manifest (`plans/porting_init.json`),
-  then `make porting-inventory`, `make porting-audit`, and
-  `make porting-reconcile` were run; the adopted store passed and `porting.json`
-  records the reconciliation paths. A fresh export matches the committed
-  manifest byte-for-byte.
 - Rules (`plans/parity_rules.yml`): `match_owner: true`, `match_inherited: true`.
   The legacy TSV and old parity snapshots/scripts are retired; the frozen TSV,
   reviewed copy, merged seed and import report are retained only as provenance
   and are not gate inputs.
+
+## Vendor baseline refresh (`a842432`, 2026-12-23)
+
+After pulling `vendor/rodney` to `a842432` (`d9c0373` + `a842432`):
+
+- Kept the previous 220-row export as
+  `plans/inventory/go_baseline.prev.json` (SHA-256
+  `7d1fff5de7366aede8dd151335dd31ceb151e7eb4dfd5d4bdcd39b0f13111707`).
+- Ran `porting vendor-diff --from 9e7ae93 --to a842432 --include-tests
+  --include-added --emit-refresh plans/generated/parity/go/refresh-a842432/`
+  and applied the generated scope/refresh block with `porting scope --from`.
+  The refresh artifacts (`old_manifest.json`, `new_manifest.json`,
+  `proposal.json`, `scope.json`, `migrate-request.json`, `stale-completion.json`)
+  are committed under `plans/generated/parity/go/refresh-a842432/`.
+- The refresh reported 218 survivors, 2 retirements (the old `init` occurrence
+  IDs re-keyed because the source spans moved), and 16 additions (2 new
+  `init` occurrence IDs, `parseStartArgs`, `findUnknownFlag`, and 6
+  `TestParseStartArgs_*` functions + 6 test rows). A temporary
+  `reviewed_migration` store was seeded from the previous export and migrated
+  with explicit reviewed mappings for both `init` occurrence pairs; the merged
+  decisions were exported and verified against the seed.
+- Upstream `d9c0373` resolved the former `cmdStart` `--show` divergence, and the
+  new declarations/tests were ported in this branch. Since Porting CLI v0.1.6
+  cannot reassign terminal `intentional_divergence` or newly added rows to
+  `ported` through ordinary `update` without a completion policy, the promotion
+  was recorded as a full reviewed TSV import over the fresh 234-row baseline:
+  `plans/inventory/go_a842432_reviewed.tsv` (155 non-missing decisions,
+  SHA-256 `2e9528d0a7910b630f213a06785ce8675ab55b83581fc74e2d81e73927df1841`),
+  report `plans/inventory/go_a842432_import_report.json` (`migration_complete:
+  true`, 155/155 transferred), and merged seed
+  `plans/inventory/go_a842432_baseline.merged.json` (identical bytes to the
+  final export, SHA-256
+  `ca606bb6fe7d04392a1726f7e3b1cb0204849ccb5064f16ad01adad2134d4873`). The
+  live store was re-seeded from that manifest; `plans/porting_init.json` seeds
+  fresh clones from the final export.
+- `cmdStart` now has no documentation reference and `ported` status;
+  `proc_unix.go::function::setSysProcAttr` remains the sole
+  `intentional_divergence` row and keeps its reference to
+  [divergences.md](divergences.md).
 
 ## Structural divergences (accepted idioms, no action)
 
@@ -82,6 +118,11 @@ import-repair workflow:
   `Unable to get file info: '<path>': No such file or directory`.
 - `webb axtree`/`axfind`/`axnode` still work as unadvertised aliases (Go
   rejects them as unknown commands); the usage text uses Go's hyphenated names.
+- `src/go_flag_set.cr` mirrors the subset of Go's `flag.FlagSet` semantics used
+  by rodney (`start`, `reload`, `screenshot`, `ax-tree`, `ax-find`, `ax-node`):
+  single/double dashes, `=value` forms, bool flags not consuming the next arg,
+  parsing stopping at the first positional or `--`, and Go's error text. It is
+  an implementation mirror of the Go stdlib, not a copied parity library.
 - The documented behavioral divergences (and their pinned specs) live in
   [divergences.md](divergences.md).
 
