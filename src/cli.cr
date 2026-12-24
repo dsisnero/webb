@@ -2,6 +2,16 @@ require "./webb"
 
 module Webb
   class CLI
+    # Go's fmt ignores write errors (for example EPIPE on a closed stdout);
+    # delegate to Webb's helpers so every CLI stream write behaves the same way.
+    def self.puts(*args) : Nil
+      Webb.puts(*args)
+    end
+
+    def self.print(*args) : Nil
+      Webb.print(*args)
+    end
+
     # ameba:disable Metrics/CyclomaticComplexity
     def self.run(args : Array(String)) : Nil
       if args.empty?
@@ -109,16 +119,16 @@ module Webb
         cmd_visible(cmd_args)
       when "assert"
         cmd_assert(cmd_args)
-      when "axtree", "ax-tree"
+      when "ax-tree"
         cmd_ax_tree(cmd_args)
-      when "axfind", "ax-find"
+      when "ax-find"
         cmd_ax_find(cmd_args)
-      when "axnode", "ax-node"
+      when "ax-node"
         cmd_ax_node(cmd_args)
       when "_proxy"
         cmd_internal_proxy(cmd_args) # hidden: runs the auth proxy helper
       else
-        STDERR.puts "unknown command: #{cmd}"
+        Webb.err_puts("unknown command: #{cmd}")
         print_usage
         exit 2
       end
@@ -867,7 +877,7 @@ module Webb
 
       # Go: `fatal("failed to set file: %v", err)` (main.go:827-829).
       begin
-        el.set_files([File.expand_path(file_path)])
+        el.set_files([file_path])
       rescue ex
         Webb.fatal("failed to set file: #{ex.message}")
       end
@@ -928,7 +938,7 @@ module Webb
       end
 
       if out_file == "-"
-        STDOUT.write(data)
+        Webb.write_stdout(data)
         return
       end
 
@@ -1389,7 +1399,7 @@ module Webb
       end
 
       if nodes.empty?
-        STDERR.puts "No matching nodes"
+        Webb.err_puts("No matching nodes")
         exit(1)
       end
 

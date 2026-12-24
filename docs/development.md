@@ -113,11 +113,11 @@ allowed differences are:
 - Crystal language idioms (method naming, type system, error handling)
 - The documented divergences in
   [plans/parity/divergences.md](../plans/parity/divergences.md) and summarized
-  in the README's **Differences from Rodney**:
-  - `File.expand_path` for `webb file` upload paths (relative paths work)
-  - a closed stdout exits 0 instead of finishing the command
-  - the detached `_proxy` helper runs without `Setsid`
-  - `axtree`/`axfind`/`axnode` aliases exist
+  in the README's **Differences from Rodney**. A divergence is allowed only
+  when Crystal can do it better (generics/macros) or cannot express the Go
+  behavior at all. The only current behavioral divergence is:
+  - the detached `_proxy` helper runs without `Setsid` (`Process.new` has no
+    setsid)
 
 The Porting ledger records **234 rows**: 154 `ported` (85 declarations and all
 69 upstream tests), 1 `intentional_divergence` (`setSysProcAttr`), and 79
@@ -131,7 +131,7 @@ reviewed promotion are documented in
 
 | Path | Purpose |
 |---|---|
-| `src/main.cr` | Entry point (SIGPIPE-tolerant `CLI.run` wrapper) |
+| `src/main.cr` | Entry point (`Webb::CLI.run(ARGV)`) |
 | `src/webb.cr` | Core module: state, asserts, accessibility, downloads, proxy, OS errors |
 | `src/cli.cr` | CLI command implementations |
 | `src/go_flag_set.cr` | Go `flag.FlagSet` semantics used by the command parsers |

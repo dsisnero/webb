@@ -473,7 +473,7 @@
       },
       "decision": {
         "recorded_status": "ported",
-        "notes": "Matches Go: usage fatal, `element not found: <cause>` for a failed lookup (main.go:800-803), the `-` branch draining stdin into a prefixed temp file with `failed to read stdin:` / `failed to create temp file:` / `failed to write temp file:` fatals (main.go:805-818), the stat branch printing the *PathError text `stat <path>: no such file or directory` through Webb.go_path_error (main.go:819-825), `failed to set file: <cause>` (main.go:827-829), and `Set file: <arg>` echoing the argument even for `-`. Covered by spec/cli_spec.cr (relative-path upload read back from the page change handler, stdin bytes through the temp file, usage, missing selector via ROD_TIMEOUT, and Go's exact stat message) plus Webb.go_path_error unit examples; the read/create/write temp-file fatals need an injected IO failure and stay structural. Divergence: the path reaches Chrome through File.expand_path so relative paths work (plans/parity.md)"
+        "notes": "Matches Go: usage fatal, `element not found: <cause>` for a failed lookup (main.go:800-803), the `-` branch draining stdin into a prefixed temp file with `failed to read stdin:` / `failed to create temp file:` / `failed to write temp file:` fatals (main.go:805-818), the stat branch printing the *PathError text `stat <path>: no such file or directory` through Webb.go_path_error (main.go:819-825), `failed to set file: <cause>` (main.go:827-829), and `Set file: <arg>` echoing the argument even for `-`. The path is passed to Chrome verbatim like Go (no File.expand_path); spec/cli_spec.cr uploads an absolute path, plus stdin bytes, usage, missing selector via ROD_TIMEOUT, and Go's exact stat message, and Webb.go_path_error unit examples. The read/create/write temp-file fatals need an injected IO failure and stay structural"
       },
       "references": [
         {
@@ -1631,7 +1631,7 @@
       },
       "decision": {
         "recorded_status": "ported",
-        "notes": "Matches both Go init functions: ROD_TIMEOUT is parsed like strconv.ParseFloat with the 30s default on unset/unparsable input (main.go:291-297), and SIGPIPE is ignored (main.go:1492-1494) by turning off Crystal's exit(141) emulation for STDOUT/STDERR. Covered by spec/cli_spec.cr (a closed stdout finishes with exit 0; an unset or garbage ROD_TIMEOUT keeps a live lookup running past 1.5s; a valid 0.5 override returns within 10s). Divergence: a broken stdout exits 0 rather than replaying the command's own status (plans/parity.md)"
+        "notes": "Matches both Go init functions: ROD_TIMEOUT is parsed like strconv.ParseFloat with the 30s default on unset/unparsable input (main.go:291-297), and SIGPIPE is ignored (main.go:1492-1494) by turning off Crystal's exit(141) emulation for STDOUT/STDERR; output helpers swallow EPIPE like Go's ignored fmt errors so a closed stdout keeps the command's own exit status. Covered by spec/cli_spec.cr (closed stdout help exits 0 and no-args usage exits 2; an unset or garbage ROD_TIMEOUT keeps a live lookup running past 1.5s; a valid 0.5 override returns within 10s)"
       },
       "references": [
         {
@@ -1664,7 +1664,7 @@
       },
       "decision": {
         "recorded_status": "ported",
-        "notes": "Matches both Go init functions: ROD_TIMEOUT is parsed like strconv.ParseFloat with the 30s default on unset/unparsable input (main.go:291-297), and SIGPIPE is ignored (main.go:1492-1494) by turning off Crystal's exit(141) emulation for STDOUT/STDERR. Covered by spec/cli_spec.cr (a closed stdout finishes with exit 0; an unset or garbage ROD_TIMEOUT keeps a live lookup running past 1.5s; a valid 0.5 override returns within 10s). Divergence: a broken stdout exits 0 rather than replaying the command's own status (plans/parity.md)"
+        "notes": "Matches both Go init functions: ROD_TIMEOUT is parsed like strconv.ParseFloat with the 30s default on unset/unparsable input (main.go:291-297), and SIGPIPE is ignored (main.go:1492-1494) by turning off Crystal's exit(141) emulation for STDOUT/STDERR; output helpers swallow EPIPE like Go's ignored fmt errors so a closed stdout keeps the command's own exit status. Covered by spec/cli_spec.cr (closed stdout help exits 0 and no-args usage exits 2; an unset or garbage ROD_TIMEOUT keeps a live lookup running past 1.5s; a valid 0.5 override returns within 10s)"
       },
       "references": [
         {

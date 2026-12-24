@@ -776,21 +776,20 @@ implementation details:
   `*PathError` text (`stat <path>: no such file or directory`,
   `open <path>: ...`)
 - **SIGPIPE is ignored** like upstream's `init()`, so `webb ... | head` does not
-  die on a closed stdout
+  die on a closed stdout; output write errors are discarded like Go's `fmt`,
+  and the command keeps its own exit status
 
 ## Differences from Rodney
 
 The port keeps upstream's command names, flags, output, exit codes, and error
-text. The documented differences are:
+text. A behavioral divergence is allowed only when Crystal can do it better
+(generics/macros) or cannot express the Go behavior at all. The documented
+differences are:
 
 | Difference | Detail |
 |---|---|
 | Binary name | `webb` instead of `rodney`; usage/error lines and the upload temp prefix use `webb` |
-| Short aliases | `axtree`, `axfind`, and `axnode` work as unadvertised aliases; the help text uses the hyphenated names |
-| Upload paths | `webb file` resolves relative paths with `File.expand_path`, so a relative path works from any cwd; Go forwards the argument verbatim |
-| Closed stdout | A broken stdout exits 0 without a stack trace; Go finishes the command and keeps its own status |
-| Proxy helper | The detached `_proxy` helper runs without `Setsid`; it still outlives `start`, but Ctrl-C during `start` reaches it too |
-| Write causes | Wrapped `File.write` failures print Go's `open <path>: <cause>` text through `Webb.go_path_error` |
+| Proxy helper | Crystal's `Process.new` has no `setsid`, so the detached `_proxy` helper runs without `Setsid`; it still outlives `start`, but Ctrl-C during `start` reaches it too |
 
 Everything else is a port bug rather than a design choice — see
 [docs/coding-guidelines.md](docs/coding-guidelines.md).

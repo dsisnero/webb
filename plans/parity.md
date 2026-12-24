@@ -17,11 +17,14 @@ committed seed/export `plans/inventory/go_baseline.json`; keep this file a
   `flag.FlagSet` (`start`, `reload`, `screenshot`, `ax-tree`, `ax-find`,
   `ax-node`) — ported here with `src/go_flag_set.cr` plus all six new
   upstream `TestParseStartArgs_*` tests. The former `cmdStart` `--show`
-  divergence is gone (`cmdStart` is now `ported`). `rod` tracks release tag
-  **v0.8.1** with no webb code change needed. The parity ledger runs on the
-  canonical **Porting CLI / SQLite** workflow (`porting.json`, store
-  `plans/project/`, export `plans/inventory/go_baseline.json`). What remains
-  waits on a rodney release.
+  divergence is gone (`cmdStart` is now `ported`). Under the divergence policy
+  (Crystal must do it better or cannot express it), the short AX aliases,
+  `File.expand_path` upload rewriting, and broken-stdout exit-0 behavior were
+  also removed; only `setSysProcAttr`'s missing `setsid` remains a documented
+  divergence. `rod` tracks release tag **v0.8.1** with no webb code change
+  needed. The parity ledger runs on the canonical **Porting CLI / SQLite**
+  workflow (`porting.json`, store `plans/project/`, export
+  `plans/inventory/go_baseline.json`). What remains waits on a rodney release.
 - **Next up (in order)** — details and commands in **Open work** below:
   1. Re-base / migrate the Porting ledger when `vendor/rodney` moves off
      `a842432` (blocked upstream).
@@ -41,7 +44,7 @@ committed seed/export `plans/inventory/go_baseline.json`; keep this file a
     scope, plus the six new `TestParseStartArgs_*` function rows; see
     [baseline and tooling](parity/baseline-and-tooling.md)).
   - **Porting store:** `plans/project/`, project
-    `8153c3e62cd485d5a5f12378b06a3fce`, revision 0; seed/export
+    `8153c3e62cd485d5a5f12378b06a3fce`, revision 3; seed/export
     `plans/inventory/go_baseline.json` at `a842432`; planning scope inline in
     `porting.json` (mirrored in `plans/inventory/go_scope.json`).
   - **Porting gates (2026-12-23, CLI v0.1.6):** `inventory` 234 rows ·

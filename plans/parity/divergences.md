@@ -5,45 +5,40 @@
 > upstream `simonw/rodney` `main` (`a842432`). The live handoff is
 > [plans/parity.md](../parity.md).
 
+## Policy
+
+A behavioral divergence is allowed only when Crystal can do the same thing
+better (generics, macros, or another language feature) or Crystal cannot
+express the Go behavior at all. Anything else — including convenience
+extensions or accidentally different edge behavior — is a port bug and must
+match Go instead.
+
 The ledger row that carries this document as its `documentation` reference is
-`proc_unix.go::function::setSysProcAttr`. Other documented behavioral
-differences below are pinned by specs and notes on their `ported` rows.
+`proc_unix.go::function::setSysProcAttr`.
 
-Upstream commit `d9c0373` fixed `start --show` (via `parseStartArgs`), so the
-former `cmdStart` divergence is gone and its row is now `ported`.
+Removed under this policy:
 
-## `webb axtree`/`axfind`/`axnode` aliases
-
-These are accepted as unadvertised command aliases; Go only knows the
-hyphenated command names. The usage text uses Go's hyphenated names.
-
-## Broken stdout exits 0
-
-A broken stdout is silent but exits 0: Crystal raises `IO::Error` on an EPIPE
-write, so `src/main.cr` turns it into `exit 0` instead of finishing the command
-like Go (whose ignored `fmt` errors keep the command's own status). Pinned by
-`spec/cli_spec.cr` → "finishes normally when stdout is closed, like Go's
-ignored SIGPIPE". This is the residual divergence on Go's
-`main.go::function::init` (SIGPIPE handling).
+- `start --show` was already fixed upstream in `d9c0373` (`cmdStart` is
+  `ported`).
+- The unadvertised `axtree`/`axfind`/`axnode` aliases were removed; only Go's
+  hyphenated names dispatch.
+- `webb file` no longer expands relative paths with `File.expand_path`; it
+  forwards the argument verbatim like Go.
+- Broken stdout no longer forces exit 0: the output helpers swallow only EPIPE
+  like Go's ignored `fmt` errors, so the command keeps its own exit status.
 
 ## Detached `_proxy` helper has no `setsid`
 
 Go's `proc_unix.go::setSysProcAttr` gives the detached `_proxy` helper its own
 session (`SysProcAttr{Setsid: true}`). Crystal's `Process.new` has no setsid
-option, and `start_auth_proxy` spawns the helper with closed stdin and
-`/dev/null` output, so it already outlives `start`; the auth-proxy spec sees its
-PID alive after the parent exits and gone after `stop`. Residual difference: a
-signal to the parent's process group (Ctrl-C during `start`) reaches the helper
-too, where Go's Setsid shields it. Ledger row:
-`proc_unix.go::function::setSysProcAttr` (`intentional_divergence`).
-
-## `webb file` expands relative paths
-
-`webb file` resolves the upload path with `File.expand_path` before handing it
-to Chrome, so a relative path works from any cwd; Go forwards `args[1]`
-verbatim and Chrome resolves it against its own process. Pinned by
-`spec/cli_spec.cr` → "sets a file input and echoes the argument" (the file
-lives in the harness workdir, which is not Chrome's cwd).
+option, so Crystal cannot express that half of the helper launch. The helper
+still outlives `start`: `start_auth_proxy` spawns it with closed stdin and
+`/dev/null` output, so it holds no pipes and the exiting parent does not reap
+it; the auth-proxy spec sees its PID alive after the parent exits and gone
+after `stop`. Residual difference: a signal to the parent's process group
+(Ctrl-C during `start`) reaches the helper too, where Go's Setsid shields it.
+Ledger row: `proc_unix.go::function::setSysProcAttr`
+(`intentional_divergence`).
 
 ## Shard patches
 

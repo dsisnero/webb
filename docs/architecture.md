@@ -12,8 +12,10 @@ Each `webb` CLI invocation is a **short-lived Crystal process** that:
 3. Gets the active page, executes one command, then disconnects
 4. Chrome keeps running independently; tabs persist between commands
 
-`src/main.cr` is the entry point: it runs `Webb::CLI.run(ARGV)` and turns a
-broken-pipe `IO::Error` into a clean exit (Go's `init()` ignores `SIGPIPE`).
+`src/main.cr` is the entry point: it runs `Webb::CLI.run(ARGV)`. Go's `init()`
+ignores `SIGPIPE`; `src/webb.cr` turns off Crystal's exit-141 broken-pipe
+emulation, and the output helpers swallow only EPIPE so a closed stdout keeps
+the command's own exit status like Go's ignored `fmt` errors.
 
 ## State Persistence
 
@@ -86,18 +88,12 @@ Command implementations that parse args and call into `Webb` functions and
   management, element checks, accessibility) plus the hidden `_proxy` helper
 - Exit codes: 0 = success, 1 = check failed, 2 = error
 
-### Entry point (`src/main.cr`, 13 lines)
+### Entry point (`src/main.cr`, 3 lines)
 
 ```crystal
 require "./cli"
 
-begin
-  Webb::CLI.run(ARGV)
-rescue ex : IO::Error
-  raise ex unless ex.os_error == Errno::EPIPE
-
-  exit 0
-end
+Webb::CLI.run(ARGV)
 ```
 
 ## Proxy Support

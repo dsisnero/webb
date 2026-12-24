@@ -11,11 +11,38 @@ module Webb
   # Go's second init() (main.go:1492-1494) ignores SIGPIPE so `rodney ... | head`
   # is not killed when the reader goes away. Crystal ignores the signal too, but
   # it emulates the old behaviour by exiting 141 on a broken STDOUT/STDERR write,
-  # so turn that emulation off; src/main.cr turns the resulting IO::Error into a
-  # clean exit.
+  # so turn that emulation off; the output helpers below swallow the resulting
+  # EPIPE like Go's ignored fmt errors and let the command keep its own status.
   Signal::PIPE.ignore
   STDOUT.exit_on_broken_pipe = false
   STDERR.exit_on_broken_pipe = false
+
+  # Go's fmt writes ignore errors (for example EPIPE when stdout/stderr is
+  # closed); Crystal raises IO::Error instead. These helpers preserve Go's
+  # behavior without changing the command's exit status.
+  def self.puts(*args) : Nil
+    STDOUT.puts(*args)
+  rescue ex : IO::Error
+    raise ex unless ex.os_error == Errno::EPIPE
+  end
+
+  def self.print(*args) : Nil
+    STDOUT.print(*args)
+  rescue ex : IO::Error
+    raise ex unless ex.os_error == Errno::EPIPE
+  end
+
+  def self.write_stdout(data : Bytes) : Nil
+    STDOUT.write(data)
+  rescue ex : IO::Error
+    raise ex unless ex.os_error == Errno::EPIPE
+  end
+
+  def self.err_puts(message : String) : Nil
+    STDERR.puts(message)
+  rescue ex : IO::Error
+    raise ex unless ex.os_error == Errno::EPIPE
+  end
 
   # Default timeout for element queries (seconds). Configurable via ROD_TIMEOUT env var.
   DEFAULT_TIMEOUT = begin
@@ -675,7 +702,7 @@ module Webb
       STDERR.puts "error: #{message}"
     rescue IO::Error
       # Go's fmt writes to a closed stderr are ignored, and the exit code stays
-      # the command's (main.cr would otherwise see the EPIPE and exit 0).
+      # the command's.
     end
     exit 2
   end

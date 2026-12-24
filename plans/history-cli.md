@@ -4,6 +4,33 @@
 > not need this file unless it is changing behavior described here; the live
 > ledger is the Porting store/export and `plans/parity.md` has the next work.
 
+## Divergence policy cleanup (done)
+
+- [x] **Keep only divergences where Crystal does it better or cannot express
+  Go** — removed the convenience/accidental differences:
+  - Short AX aliases (`axtree`/`axfind`/`axnode`) removed; only Go's
+    hyphenated command names dispatch, and other names report `unknown command`
+    like Go.
+  - `webb file` passes the path to Chrome verbatim (no `File.expand_path`),
+    matching Go; the CLI spec uploads an absolute path like upstream and still
+    echoes the argument.
+  - Broken stdout no longer forces exit 0: `src/main.cr` is a direct
+    `Webb::CLI.run(ARGV)`, and `Webb`/`CLI` output helpers swallow only EPIPE
+    like Go's ignored `fmt` errors, so a closed stdout keeps the command's own
+    exit status (the spec checks `help` exits 0 and no-args usage exits 2 with
+    stdout closed).
+  - Updated `cmdFile` and both `init` occurrence ledger notes via
+    `porting update`; audit/reconcile/export remain clean (revision 3).
+  - Only `setSysProcAttr` remains `intentional_divergence`: Crystal's
+    `Process.new` has no `setsid` option, so the session detach cannot be
+    expressed and the helper still outlives `start` without pipes.
+  - Updated README, coding guidelines, development/architecture docs,
+    `plans/parity/divergences.md`, and CHANGELOG.
+  - Gates: `make format`, `make lint`, `make test` (245 examples),
+    `make build`, `make porting-inventory`, `make porting-audit`,
+    `make porting-reconcile`, `make docs-lint`.
+  - Upstream: `simonw/rodney` `a842432` (two commits after `v0.4.0`).
+
 ## Vendor `a842432` — Go `flag.FlagSet` argument parsing (done)
 
 - [x] **Pull `vendor/rodney` to `a842432` and port both upstream commits** —

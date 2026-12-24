@@ -18,6 +18,22 @@
       "signature": null
     },
     {
+      "id": "src/cli.cr::method::Webb.CLI.puts",
+      "name": "puts",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.puts",
+      "signature": "(args) -> Nil"
+    },
+    {
+      "id": "src/cli.cr::method::Webb.CLI.print",
+      "name": "print",
+      "kind": "method",
+      "file": "src/cli.cr",
+      "qualified_name": "Webb.CLI.print",
+      "signature": "(args) -> Nil"
+    },
+    {
       "id": "src/cli.cr::method::Webb.CLI.run",
       "name": "run",
       "kind": "method",
@@ -744,6 +760,38 @@
       "file": "src/webb.cr",
       "qualified_name": "Webb.VERSION",
       "signature": null
+    },
+    {
+      "id": "src/webb.cr::method::Webb.puts",
+      "name": "puts",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.puts",
+      "signature": "(args) -> Nil"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.print",
+      "name": "print",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.print",
+      "signature": "(args) -> Nil"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.write_stdout",
+      "name": "write_stdout",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.write_stdout",
+      "signature": "(Bytes data) -> Nil"
+    },
+    {
+      "id": "src/webb.cr::method::Webb.err_puts",
+      "name": "err_puts",
+      "kind": "method",
+      "file": "src/webb.cr",
+      "qualified_name": "Webb.err_puts",
+      "signature": "(String message) -> Nil"
     },
     {
       "id": "src/webb.cr::constant::Webb.DEFAULT_TIMEOUT",

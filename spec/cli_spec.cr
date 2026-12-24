@@ -1565,10 +1565,10 @@ describe "CLI against a live browser" do
     path = File.join(CLISpecSupport.harness.workdir, "cli-spec-upload.txt")
     File.write(path, "uploaded")
     begin
-      result = run_cli_live("file", "#file-input", "cli-spec-upload.txt")
+      result = run_cli_live("file", "#file-input", path)
       result.status.should eq(0)
       result.stderr.should be_empty
-      result.stdout.should eq("Set file: cli-spec-upload.txt\n")
+      result.stdout.should eq("Set file: #{path}\n")
 
       summary = run_cli_live("text", "#file-summary")
       summary.stdout.should eq("cli-spec-upload.txt:8\n")
@@ -1629,28 +1629,31 @@ describe "CLI against a live browser" do
   end
 
   # Go's second init() ignores SIGPIPE (main.go:1492-1494), so a closed stdout
-  # is not fatal: fmt's write errors are discarded and the command finishes.
-  # Crystal turns SIGPIPE into an IO::Error once it is ignored, so main.cr must
-  # treat a broken pipe as the end of output instead of an exception.
-  it "finishes normally when stdout is closed, like Go's ignored SIGPIPE" do
+  # is not fatal: fmt's write errors are discarded and the command keeps its own
+  # exit status. Crystal raises IO::Error on EPIPE; the output helpers swallow
+  # only EPIPE, so both a success (help) and a failure (usage, exit 2) finish
+  # normally with their original status.
+  it "keeps the command status when stdout is closed, like Go's ignored SIGPIPE" do
     harness = CLISpecSupport.harness
-    process = Process.new(
-      harness.binary,
-      ["help"],
-      env: {"HOME" => harness.workdir, "RODNEY_HOME" => harness.workdir},
-      clear_env: true,
-      chdir: harness.workdir,
-      input: Process::Redirect::Close,
-      output: Process::Redirect::Pipe,
-      error: Process::Redirect::Close,
-    )
-    # Close the read end before the child can write: its first put lands on a
-    # broken pipe.
-    process.output.not_nil!.close
+    [{[] of String, 2}, {["help"], 0}].each do |args, expected_status|
+      process = Process.new(
+        harness.binary,
+        args,
+        env: {"HOME" => harness.workdir, "RODNEY_HOME" => harness.workdir},
+        clear_env: true,
+        chdir: harness.workdir,
+        input: Process::Redirect::Close,
+        output: Process::Redirect::Pipe,
+        error: Process::Redirect::Close,
+      )
+      # Close the read end before the child can write: its first put lands on a
+      # broken pipe.
+      process.output.not_nil!.close
 
-    status = process.wait
-    status.normal_exit?.should be_true
-    status.exit_code?.should eq(0)
+      status = process.wait
+      status.normal_exit?.should be_true
+      status.exit_code?.should eq(expected_status)
+    end
   end
 
   # Go's init() reads ROD_TIMEOUT with strconv.ParseFloat and keeps the 30s

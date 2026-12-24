@@ -25,39 +25,36 @@ source is the **source of truth** — Crystal is just the translation layer.
 
 ### Divergence Rule
 
-Port the Go behavior as-is. Diverge only when one of these holds:
+Port the Go behavior as-is. Diverge **only** when Crystal can do it better
+(generics, macros, or another language feature) or Crystal cannot express the
+Go behavior at all. Do not keep a divergence merely for convenience or an
+accidentally different edge case.
 
-1. Crystal cannot express it (e.g. `HTTP::Server` cannot hand a connection back
-   after `CONNECT`, so `_proxy` runs on a raw `TCPServer` to tunnel the way Go's
-   `http.Hijacker` does; the observable behavior still matches);
-2. the Crystal stdlib does the same thing with the same observable result (e.g.
-   `URI.parse` for URL handling);
-3. the Go algorithm needs primitives Crystal lacks, in which case translate Go's
-   own algorithm rather than inventing a new one (e.g. `net.SplitHostPort` in
-   `valid_host_port?`).
+If the Go algorithm needs primitives Crystal lacks, translate Go's own
+algorithm rather than inventing a new one (e.g. `net.SplitHostPort` in
+`valid_host_port?`). If Crystal's standard library does the same thing with the
+same observable result (e.g. `URI.parse` for URL handling), that is parity, not
+a divergence. A structural implementation choice such as `_proxy` using a raw
+`TCPServer` because Crystal's `HTTP::Server` cannot hand a connection back
+after `CONNECT` is parity, not a behavioral divergence.
 
-Everything else is a bug in the port, not a design choice. Classes vs structs,
-macros, and generics are implementation tools, not permission to change
-behavior: `State` stays a struct with Go's exact JSON keys, and the CLI stays an
-explicit `case` dispatch rather than a macro table. Any remaining divergence
+`State` stays a struct with Go's exact JSON keys, and the CLI stays an explicit
+`case` dispatch rather than a macro table. Any remaining behavioral divergence
 needs a plan note **and** a spec that pins the Crystal behavior, so it is
 visible instead of accidental. The open list lives in
 `plans/parity/divergences.md` and the README's **Differences from Rodney**.
 
-Current intentional divergences:
+Current intentional behavioral divergences:
 
 | Area | Why | Pinned by |
 |---|---|---|
-| `webb file` upload path | `File.expand_path` makes relative paths work; Go forwards the argument verbatim | `spec/cli_spec.cr` "sets a file input and echoes the argument" |
-| Closed stdout | Crystal raises `IO::Error` on EPIPE; `src/main.cr` exits 0 instead of finishing the command | `spec/cli_spec.cr` "finishes normally when stdout is closed…" |
-| Detached `_proxy` helper | `Process.new` has no `setsid`; the helper still outlives `start` | `spec/cli_spec.cr` "starts the auth proxy helper and stops it with the session" |
-| `axtree`/`axfind`/`axnode` | Upstream only knows the hyphenated command names; the short aliases are unadvertised conveniences | `spec/cli_spec.cr` |
+| Detached `_proxy` helper | `Process.new` has no `setsid`, so Crystal cannot set the helper's session; the helper still outlives `start` | `spec/cli_spec.cr` "starts the auth proxy helper and stops it with the session" |
 
 ## Code Organization
 
 | Concern | Location | Pattern |
 |---|---|---|
-| Entry point | `src/main.cr` | `require "./cli"` plus the SIGPIPE-tolerant `CLI.run` wrapper |
+| Entry point | `src/main.cr` | `require "./cli"` then `Webb::CLI.run(ARGV)`; output helpers swallow EPIPE like Go's ignored `fmt` errors |
 | Core logic (state, formatting, accessibility) | `src/webb.cr` | Module methods (`def self.method_name`) |
 | CLI commands (arg parsing, user interaction) | `src/cli.cr` | Class methods on `Webb::CLI` |
 

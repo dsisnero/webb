@@ -105,7 +105,7 @@ run_cli_live("open", CLISpecSupport.harness.fixture_url).stdout.should eq("CLI F
 | `CLI process contract` | 22 | Usage/help/version, unknown command, scope-only, exit statuses, arg diagnostics, `connect` validation and failures, `stop` paths |
 | `CLI auth proxy` | 3 | CONNECT tunneling, upstream 5xx, auth header injection |
 | `CLI start` | 4 | Session creation, stale state, `--insecure`, proxy helper lifecycle |
-| `CLI against a live browser` | 110 | Navigation, tabs, extraction, interaction, waits, screenshots, PDFs/downloads/uploads, AX commands, checks, state helpers, ROD_TIMEOUT cases, SIGPIPE |
+| `CLI against a live browser` | 110 | Navigation, tabs, extraction, interaction, waits, screenshots, PDFs/downloads/uploads, AX commands, checks, state helpers, ROD_TIMEOUT cases, closed-stdout status |
 
 ### Test Pattern
 

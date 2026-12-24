@@ -15,6 +15,14 @@ exit code, and error string matches upstream `a842432` (two commits after
 
 ### Changed
 
+- Tightened the divergence policy to match Go unless Crystal can do it better
+  (generics/macros) or cannot express it. Removed the unadvertised
+  `axtree`/`axfind`/`axnode` aliases, stopped rewriting upload paths with
+  `File.expand_path`, and replaced the broken-stdout exit-0 wrapper with output
+  helpers that swallow only EPIPE like Go's ignored `fmt` errors, so a closed
+  stdout preserves the command's own exit status. Only the detached `_proxy`
+  helper's missing `setsid` remains documented (Crystal's `Process.new` cannot
+  set the session). `cmdFile`/`init` ledger notes updated.
 - Moved `vendor/rodney` from `v0.4.0` (`9e7ae93`) to `a842432`: upstream fixed
   `start --show` (`d9c0373`) and migrated command argument parsing for `start`,
   `reload`, `screenshot`, `ax-tree`, `ax-find`, and `ax-node` to Go's

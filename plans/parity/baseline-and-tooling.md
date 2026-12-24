@@ -12,7 +12,7 @@
 | Porting ledger rows | 234 rows: 154 `ported` (85 declarations + 69 tests) + 79 `missing` (newly discovered test-file helpers/notes examples and the 6 new `TestParseStartArgs_*` function rows; see below) + 1 `intentional_divergence` |
 | Legacy ledger | 146 rows in `plans/inventory/go_port_inventory.tsv` (83 declarations + 63 tests); the combined `init` row became two occurrence rows during import (147 reviewed rows) |
 | Porting CLI | `v0.1.6` verified via the installed `porting-parity` resolver; capabilities: `native_discovery`, `typed_extraction`, `sqlite`, `typed_reconcile`, `process_backend`, `process_verification` all true; protocol v1 |
-| Porting store | `plans/project/` (gitignored), project `8153c3e62cd485d5a5f12378b06a3fce`, revision 0 |
+| Porting store | `plans/project/` (gitignored), project `8153c3e62cd485d5a5f12378b06a3fce`, revision 3 |
 | Export / seed | `plans/inventory/go_baseline.json` (234 rows); planning scope inline in `porting.json`, mirrored in `plans/inventory/go_scope.json` |
 | Audit (`--include-tests`) | PASS: 234 rows, 234 discovered, 0 missing, 0 stale, 0 errors, 0 warnings |
 | Typed reconcile (`--include-tests`, `--target-include src`) | status `analyzed`, 234 mappings (76 matched, 2 ambiguous, 156 unmapped_source), 159 surfaces, 0 diagnostics; one warning (5 test-provider reports failed) |
@@ -95,36 +95,40 @@ After pulling `vendor/rodney` to `a842432` (`d9c0373` + `a842432`):
   SHA-256 `2e9528d0a7910b630f213a06785ce8675ab55b83581fc74e2d81e73927df1841`),
   report `plans/inventory/go_a842432_import_report.json` (`migration_complete:
   true`, 155/155 transferred), and merged seed
-  `plans/inventory/go_a842432_baseline.merged.json` (identical bytes to the
-  final export, SHA-256
+  `plans/inventory/go_a842432_baseline.merged.json` (SHA-256
   `ca606bb6fe7d04392a1726f7e3b1cb0204849ccb5064f16ad01adad2134d4873`). The
-  live store was re-seeded from that manifest; `plans/porting_init.json` seeds
-  fresh clones from the final export.
+  live store was re-seeded from that manifest, then note-only `update` calls
+  refreshed the `cmdFile` and `init` prose (store revision 3, final export
+  SHA-256 `6f29321525891d0f6fa4087a9f479cdc338c0ba1dfdfb1a8e61f81387deb1f19`);
+  `plans/porting_init.json` seeds fresh clones from the final export.
 - `cmdStart` now has no documentation reference and `ported` status;
   `proc_unix.go::function::setSysProcAttr` remains the sole
   `intentional_divergence` row and keeps its reference to
   [divergences.md](divergences.md).
 
-## Structural divergences (accepted idioms, no action)
+## Structural choices and divergence policy
+
+A behavioral divergence is allowed only when Crystal can do it better
+(generics/macros) or cannot express the Go behavior at all; convenience
+extensions and accidental differences are port bugs. The only remaining
+behavioral divergence is the detached `_proxy` helper's missing `setsid`
+(Crystal's `Process.new` has no setsid option), documented with its pinned spec
+in [divergences.md](divergences.md).
 
 - `_proxy` is a raw `TCPServer`, not an `HTTP::Server`, because Go hijacks
   CONNECT (`main.go:1930-1943`) and Crystal's server cannot hand a connection
-  back. Do not "simplify" it into `HTTP::Server`; that is what produced the old
-  501.
+  back. This is a structural parity choice, not a behavioral divergence. Do
+  not "simplify" it into `HTTP::Server`; that is what produced the old 501.
 - OS-error fatals (cmdFile's stat branch and the wrapped `File.write` fatals in
   `pdf`, `download`, and `screenshot`) print Go's `*PathError` text through
-  `Webb.go_path_error` (`stat <path>: no such file or directory`). Do not revert
-  to `ex.message` there: Crystal's phrasing is
-  `Unable to get file info: '<path>': No such file or directory`.
-- `webb axtree`/`axfind`/`axnode` still work as unadvertised aliases (Go
-  rejects them as unknown commands); the usage text uses Go's hyphenated names.
+  `Webb.go_path_error` (`stat <path>: no such file or directory`). That is
+  parity for Go's wording; do not revert to `ex.message` there: Crystal's
+  phrasing is `Unable to get file info: '<path>': No such file or directory`.
 - `src/go_flag_set.cr` mirrors the subset of Go's `flag.FlagSet` semantics used
   by rodney (`start`, `reload`, `screenshot`, `ax-tree`, `ax-find`, `ax-node`):
   single/double dashes, `=value` forms, bool flags not consuming the next arg,
   parsing stopping at the first positional or `--`, and Go's error text. It is
   an implementation mirror of the Go stdlib, not a copied parity library.
-- The documented behavioral divergences (and their pinned specs) live in
-  [divergences.md](divergences.md).
 
 ## Guardrails
 
